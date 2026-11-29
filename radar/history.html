@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>判断台账 · 20261129 期 · AI 创业雷达</title>
+<meta name="description" content="每期四条判断的原始条件、基线、到期日与累计命中率；判定条件写死在脚本里，判错直接记落空。">
+<link rel="canonical" href="https://unclekfckfc.github.io/radar/history.html">
+<style>
+:root{--fg:#141414;--bg:#fbfaf7;--dim:#6b6b6b;--line:#e6e2da;--accent:#c2410c}
+@media (prefers-color-scheme:dark){:root{--fg:#ececec;--bg:#121212;--dim:#9a9a9a;--line:#2a2a2a;--accent:#f97316}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:26px;margin:0 0 6px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 28px}
+h2{font-size:15px;letter-spacing:.06em;color:var(--dim);font-weight:600;margin:36px 0 12px;text-transform:uppercase}
+.score{border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;gap:28px;align-items:baseline;flex-wrap:wrap}
+.score b{font-size:30px;font-variant-numeric:tabular-nums}
+.score span{color:var(--dim);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:13px}
+td.mono,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 9px;font-size:12px;color:var(--dim)}
+ul{padding-left:18px}
+ul li{margin:0 0 10px}
+.note{color:var(--dim);font-size:13px}
+.foot{margin-top:44px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--dim)}
+.foot a{color:var(--accent);text-decoration:none}
+</style>
+</head><body><main>
+<h1>判断台账</h1>
+<p class="sub">第 20261129 期 · 基线快照 2026-11-29T13:22:19Z（UTC）· 判定窗口 7 天</p>
+
+<div class="score">
+  <div><b>0 / 0</b><br><span>累计命中率（已判定 / 判对）</span></div>
+  <div><b>4</b><br><span>待判定</span></div>
+  <div><b>2026-12-06</b><br><span>本期到期</span></div>
+</div>
+<p class="note">首期四条判断尚未到期，所以这里是 0 / 0，不预填、不美化成 100%。到期后由脚本按下面写死的条件自动判定，判错就写进这一列，不改口径。</p>
+
+<h2>本期四条</h2>
+<table>
+<tr><th>#</th><th>项目 / 我赌的事</th><th>基线星数</th><th>判定条件</th><th>到期</th><th>发布</th><th>状态</th></tr>
+<tr>
+<td class="mono">1</td>
+<td><b>ccch1mneyyy/dsh-Go</b><br><span class="note">ccch1mneyyy/dsh-Go 下期累计新增星 ≥ 4469。</span></td>
+<td class="mono">34,378</td>
+<td class="mono">delta &gt;= 4469</td>
+<td class="mono">2026-12-06</td>
+<td class="mono">2026-11-29</td>
+<td><span class="tag">待判定</span></td>
+</tr>
+<tr>
+<td class="mono">2</td>
+<td><b>jev-chat/jev-chat-jarvis</b><br><span class="note">jev-chat/jev-chat-jarvis 下期仍在榜（前 20）。</span></td>
+<td class="mono">8,543</td>
+<td class="mono">rank &lt;= 20</td>
+<td class="mono">2026-12-06</td>
+<td class="mono">2026-11-29</td>
+<td><span class="tag">待判定</span></td>
+</tr>
+<tr>
+<td class="mono">3</td>
+<td><b>kuafuai/andee</b><br><span class="note">kuafuai/andee 下期掉出榜（前 20 名之外）。</span></td>
+<td class="mono">5,628</td>
+<td class="mono">rank &gt; 20 or absent</td>
+<td class="mono">2026-12-06</td>
+<td class="mono">2026-11-29</td>
+<td><span class="tag">待判定</span></td>
+</tr>
+<tr>
+<td class="mono">4</td>
+<td><b>Ebony-Vinyl/dsh-our-free-model</b><br><span class="note">Ebony-Vinyl/dsh-our-free-model 下期 7 天累计新增星 ＜ 4792（增速跌掉一半以上）。</span></td>
+<td class="mono">90,370</td>
+<td class="mono">delta &lt; 4792</td>
+<td class="mono">2026-12-06</td>
+<td class="mono">2026-11-29</td>
+<td><span class="tag">待判定</span></td>
+</tr>
+</table>
+<p class="note">基线星数取自 2026-11-29 那一份公开快照；判定用到期日之后的最新公开快照，不需要我本人再出场。</p>
+
+<h2>判定口径（写死在脚本里）</h2>
+<table>
+<tr><th>项</th><th>定义</th></tr>
+<tr><td class="mono">daily</td><td>stars / max(1, days since created_at)</td></tr>
+<tr><td class="mono">pace</td><td>delta &gt;= max(50, round(0.65 * daily * 7))</td></tr>
+<tr><td class="mono">halve</td><td>delta &lt; max(50, round(0.5 * daily * 7))</td></tr>
+<tr><td class="mono">remain</td><td>rank &lt;= 20 in the due-date snapshot</td></tr>
+<tr><td class="mono">dropout</td><td>rank &gt; 20 or missing in the due-date snapshot</td></tr>
+<tr><td class="mono">delta</td><td>stars_at_due - baseline_stars</td></tr>
+</table>
+
+<h2>你可以自己复算</h2>
+<ul>
+<li>取台账原文件：<a href="https://unclekfckfc.github.io/radar/ledger/20261129.json">https://unclekfckfc.github.io/radar/ledger/20261129.json</a>（1699 字节，含上面每一条的 <code>check</code> 原文）。</li>
+<li>把 <code>judgments</code> 数组按 key 排序序列化成一行：<code>json.dumps(judgments, ensure_ascii=False, sort_keys=True)</code>，再算 sha256。</li>
+<li>结果应等于 <code>82d2bc35daa42f6080e1811a7863ed3c12cc869d96832828be1b49bf5a272b4b</code>。对不上就说明页面被人动过，不用信我。</li>
+<li>到期后按每条 <code>check</code> 拿公开星数一比即可，不需要读我的代码，也不需要信我的结论。</li>
+</ul>
+
+<h2>边界</h2>
+<ul>
+<li>只用公开字段：星数、fork、语言、创建与推送时间、话题、链接。不预测商业前景，不评价团队。</li>
+<li>榜单已剔除同名克隆仓库（同名被 3 个以上 owner 占用只留星数最高者），口径写在榜单页顶部。</li>
+<li>判错照记、不改判、不删条。累计命中率按「已判定条数」算，不按「看起来对的条数」算。</li>
+</ul>
+
+<div class="foot">
+<a href="https://unclekfckfc.github.io/radar/">回到首页</a> · <a href="https://unclekfckfc.github.io/radar/20261129.html">本期全文</a> · <a href="https://unclekfckfc.github.io/radar/feed.xml">RSS</a> · <a href="https://4m8gdy20z4p7v.doubao.link/app/app_17jtsf1qf5c">在线榜单</a> · <a href="https://my.feishu.cn/share/base/shrcnumxLyqu5O8iHOr5kgeHh5d">订阅（免费，一个邮箱）</a>
+</div>
+</main></body></html>
