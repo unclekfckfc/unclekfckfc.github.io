@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI 创业雷达 · 每周四三条判断</title>
-<meta name="description" content="每周四一期：三条针对 AI 创业项目的可自动回查判断，下期用公开快照逐条核对，错了公开记落空。">
+<title>AI 创业雷达 · 每周一期，四条可回查判断</title>
+<meta name="description" content="每周一期：4 条针对 AI 创业项目的可自动回查判断，下期用公开快照逐条核对，错了公开记落空。">
 <link rel="alternate" type="application/rss+xml" title="AI 创业雷达" href="https://unclekfckfc.github.io/radar/feed.xml">
 <style>
 :root{--fg:#141414;--bg:#fbfaf7;--dim:#6b6b6b;--line:#e6e2da;--accent:#c2410c}
@@ -18,9 +18,10 @@ p.sub{color:var(--dim);font-size:15px;margin:0 0 28px}
 .fact span{color:var(--dim);font-size:13px}
 h2{font-size:18px;margin:36px 0 14px}
 ul.claims{list-style:none;padding:0;margin:0}
-ul.claims li{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 18px}
+ul.claims li{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin:0 0 20px}
 .claim{font-weight:650;font-size:15.5px;line-height:1.55}
-.basis{color:var(--dim);font-size:13px;margin-top:4px}
+.basis{color:var(--dim);font-size:13px;margin-top:5px}
+.wrong{color:var(--accent);font-size:13px;margin-top:3px;opacity:.85}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
 .cta a{display:inline-block;padding:10px 16px;border-radius:9px;text-decoration:none;font-size:14.5px;border:1px solid var(--line)}
 .cta a.main{background:var(--accent);color:#fff;border-color:var(--accent)}
@@ -29,16 +30,16 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:v
 footer a{color:var(--dim)}
 </style></head><body><main>
 <h1>AI 创业雷达</h1>
-<p class="sub">每周四一期。不列榜单，只下判断：三条关于 AI 创业项目的可判定结论，下期用公开快照逐条核对，判错了公开记落空。</p>
+<p class="sub">每周一期。不列榜单，只下判断：四条关于 AI 创业项目的可判定结论，下期用公开快照逐条核对，判错了公开记落空。</p>
 
 <div class="facts">
-  <div class="fact"><b>三条判断</b><span>星数增量、是否仍在榜、是否掉出榜</span></div>
+  <div class="fact"><b>四条判断</b><span>星数增量 / 增速腰斩 / 是否在榜 / 是否掉出前 20</span></div>
   <div class="fact"><b>自动回查</b><span>判定逻辑写死在脚本里，不由人工改口径</span></div>
   <div class="fact"><b>错就记落空</b><span>累计命中率放在每期开头，不挑好听的讲</span></div>
 </div>
 
-<h2>第 20261129 期：这三条我赌上</h2>
-<ul class="claims"><li><div class="claim">Ebony-Vinyl/dsh-our-free-model 下期累计新增星 ≥ 6230。</div><div class="basis">依据：当前 90370 星、创建 66 天，日均 1369.2 星；目标按 65% 保守折算 7 天。</div></li><li><div class="claim">jev-chat/jev-chat-jarvis 下期仍在榜（前 20）。</div><div class="basis">依据：现列第 10 名、8543 星，是前十中日均星数最低的一个（123.8 星/天）；星速低不等于会掉。</div></li><li><div class="claim">kuafuai/andee 下期掉出榜（前 20 名之外）。</div><div class="basis">依据：现列第 16 名、5628 星、日均 77.1 星，是前二十里星速偏低的尾部。</div></li></ul>
+<h2>第 20261129 期：这一期我赌上</h2>
+<ul class="claims"><li><div class="claim">ccch1mneyyy/dsh-Go 下期累计新增星 ≥ 4469。</div><div class="basis">依据：当前 34378 星、创建 35 天，日均 982.2 星；目标按 65% 保守折算 7 天。</div><div class="wrong">我错的样子：若项目已过曝光高峰（本周无新提交、无新讨论），增量会低于该值。</div></li><li><div class="claim">jev-chat/jev-chat-jarvis 下期仍在榜（前 20）。</div><div class="basis">依据：现列第 10 名、8543 星，是前十中日均星数最低的一个（123.8 星/天）；星速低不等于会掉。</div><div class="wrong">我错的样子：若本周出现集中曝光或大版本发布，星数会反超，判断即失效。</div></li><li><div class="claim">kuafuai/andee 下期掉出榜（前 20 名之外）。</div><div class="basis">依据：现列第 16 名、5628 星、日均 77.1 星，是前二十里星速偏低的尾部。</div><div class="wrong">我错的样子：若该项目本周被 HN 或社交媒体集中讨论，星数会把它顶回前 20。</div></li><li><div class="claim">Ebony-Vinyl/dsh-our-free-model 下期 7 天累计新增星 ＜ 4792（增速跌掉一半以上）。</div><div class="basis">依据：本期第 1 名、90370 星、日均 1369.2 星，按日均 × 7 × 50% 折算得 4792 星。这是反向判断：全场最热的那个，我赌它这一轮曝光已经见顶。</div><div class="wrong">我错的样子：若它本周继续被推荐、进了 GitHub trending 或 HN 首页，新增会重新拉回日均水平，实际 ≥ 4792 星，这条就是我看错。</div></li></ul>
 
 <div class="cta">
   <a class="main" href="https://unclekfckfc.github.io/radar/20261129.html">读本期全文 →</a>
