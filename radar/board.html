@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 创业雷达 · 星速榜 140 个项目（2026-11-29 快照）</title>
+<meta name="description" content="140 个 AI 创业相关开源项目的星数与日均星速，按星数排序。数据来自公开 GitHub API，可逐项核对。">
+<link rel="alternate" type="application/rss+xml" title="AI 创业雷达" href="https://unclekfckfc.github.io/radar/feed.xml">
+<style>
+:root{--fg:#141414;--bg:#fbfaf7;--dim:#6b6b6b;--line:#e6e2da;--accent:#c2410c}
+@media (prefers-color-scheme:dark){:root{--fg:#ececec;--bg:#121212;--dim:#9a9a9a;--line:#2a2a2a;--accent:#f97316}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:23px;line-height:1.4;margin:0 0 10px}
+p.meta{color:var(--dim);font-size:13px;margin:0 0 22px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;position:sticky;top:0;background:var(--bg)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+a{color:var(--accent);text-decoration:none}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--dim);font-size:13px}
+footer a{color:var(--dim)}
+</style></head><body><main>
+<h1>星速榜 · 140 个项目</h1>
+<p class="meta">快照 2026-11-29T13:22:19Z（UTC）｜按星数排序｜日均＝星数／星龄（创建至快照日）｜数据只来自公开 GitHub API，未跑过任何项目代码，不构成推荐。</p>
+<table><thead><tr><th class="n">#</th><th>项目</th><th class="n">星数</th><th class="n">日均</th><th class="n">星龄</th><th>语言</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="meta" id="cnt"></p>
+<footer>
+<p>判断刊：<a href="https://unclekfckfc.github.io/radar/">每期四条可回查的判断</a> · 本期：<a href="https://unclekfckfc.github.io/radar/20261129.html">20261129</a> · <a href="https://unclekfckfc.github.io/radar/ledger/20261129.json">判据台账</a> · <a href="https://unclekfckfc.github.io/radar/feed.xml">RSS</a> · <a href="https://my.feishu.cn/share/base/shrcnumxLyqu5O8iHOr5kgeHh5d">订阅每期（免费，一个邮箱）</a></p>
+<p>榜上名次只是星数排序，不代表质量；判断只针对公开数据变化，下期自动回查。</p>
+</footer>
+<script>
+var D=[DATA];
+var tb=document.getElementById("tb"),h="";
+for(var i=0;i<D.length;i++){var r=D[i];
+h+='<tr><td class="n">'+(i+1)+'</td><td><a href="https://github.com/'+r[0]+'">'+r[0]+'</a></td><td class="n">'+r[1].toLocaleString()+'</td><td class="n">'+r[2]+'</td><td class="n">'+r[3]+'d</td><td>'+r[4]+'</td></tr>';}
+tb.innerHTML=h;
+document.getElementById("cnt").textContent="共 "+D.length+" 个项目，按星数降序；点项目名进原仓库。快照 2026-11-29T13:22:19Z。";
+</script></body></html>
