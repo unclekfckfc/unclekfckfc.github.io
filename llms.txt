@@ -7,16 +7,33 @@
 - [判断刊落地页](https://unclekfckfc.github.io/radar/): 本期四条判断、依据、错的样子
 - [第 20261129 期](https://unclekfckfc.github.io/radar/20261129.html): 完整期刊，含榜单与口径
 - [判据台账 JSON](https://unclekfckfc.github.io/radar/ledger/20261129.json): 公式、基线星数、到期日、每条 check、judgments_sha256（schema radar-verdict-v1）
+- [星速榜](https://unclekfckfc.github.io/radar/board.html): 候选项目的 stars、日均星速、星龄（已剔除同名克隆仓库）
 - [RSS](https://unclekfckfc.github.io/radar/feed.xml): 每期发布即更新
-- [星速榜](https://unclekfckfc.github.io/radar/board.html): 140 个候选项目的 stars、日均星速、星龄，按日均排序
 - [实时看板](https://4m8gdy20z4p7v.doubao.link/app/app_17jtsf1qf5c)
 
 ## 可引用的事实
 
-- 基线快照：2026-11-29T13:22:19Z（UTC）；候选池 GitHub 140 个项目、Hacker News 91 条讨论；在榜定义 TOP_N=20。
-- 本期四条：dsh-Go 7 日新增星 >= 4469；jev-chat-jarvis 仍在榜；kuafuai/andee 掉出前 20；dsh-our-free-model 7 日新增星 < 4792（反向判断）。
-- 到期：2026-12-06 窗口打开，2026-12-07 10:20（UTC+8）自动判定；满 7 天窗口才能算「7 日累计」，未满只刷新数据、不判、不登记。
+- 基线快照：2026-11-29T13:22:19Z（UTC）；在榜定义 TOP_N=20、到期窗口 7 天。
+- 本期判断 20261129-1：ccch1mneyyy/dsh-Go 7 日新增星 ≥ 4469（基线 34378 星，check `delta >= 4469`）
+- 本期判断 20261129-2：jev-chat/jev-chat-jarvis 仍在榜（前 20）（基线 8543 星，check `rank <= 20`）
+- 本期判断 20261129-3：kuafuai/andee 掉出前 20（基线 5628 星，check `rank > 20 or absent`）
+- 本期判断 20261129-4：Ebony-Vinyl/dsh-our-free-model 7 日新增星 < 4792（反向）（基线 90370 星，check `delta < 4792`）
+- 到期：2026-12-06 窗口打开，次日 10:20（UTC+8）自动判定；满 7 天窗口才算「7 日累计」，未满只刷数据、不判、不登记。
+- 当前累计命中率：0/0（首期未到判定日，不预填）。判定后逐条给出 中/错 与累计值。
 - 更新节奏：每周一、周四 10:20（UTC+8）自动采集与发布；周四出刊。
+- 判断配比：一条反向（赌最热的见顶）+ 顺推若干，避免全部同向导致整体一起错。
+
+## 怎么核验（不用信任本文）
+
+1. 取 `https://unclekfckfc.github.io/radar/ledger/20261129.json`；
+2. 把其中 `judgments` 数组按 key 排序后做 sha256；
+3. 与文件里的 `judgments_sha256` 比对，一致即说明判断自发布起未被改过。
+
+## 数据边界
+
+- 候选只取公开 GitHub 字段（stars、fork、语言、创建/推送时间、话题）与 Hacker News 讨论；同名仓库被 3 个以上不同 owner 占用时视为刷榜克隆，只保留星数最高者。
+- 星速榜为星数排序，不代表质量、不构成推荐。
+- 本期榜单收录 109 个项目（原始 140，㓦除 31 条克隆）。
 
 ## 不做什么
 
@@ -24,4 +41,4 @@
 - 不删错判，不改已发判断的基线；命中率累计，不重置。
 
 ## 联系方式
-https://github.com/unclekfckfc/ai-startup-radar/issues
+https://unclekfckfc.github.io/radar/
