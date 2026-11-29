@@ -1,7 +1,7 @@
 {
  "schema": "radar-verdict-v1",
  "issue": "20261129",
- "baseline_at": "2026-11-29T13:22:19Z",
+ "baseline_at": "2026-11-29T18:40:02Z",
  "top_n": 20,
  "horizon_days": 7,
  "rules": {
