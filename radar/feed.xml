@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-<title>AI 创业雷达</title>
-<link>https://unclekfckfc.github.io/radar/</link>
-<description>每周一期：可自动回查的判断 + 星速榜单。判断错了公开记落空。</description>
-<language>zh-cn</language>
-  <item>
-    <title>AI 创业雷达 · 第 20261129 期</title>
-    <link>https://unclekfckfc.github.io/radar/20261129.html</link>
-    <guid isPermaLink="true">https://unclekfckfc.github.io/radar/20261129.html</guid>
-    <pubDate>Sun, 29 Nov 2026 13:22:19 +0000</pubDate>
-    <description>每周一期：可自动回查的判断 + 星速榜单。判断错了公开记落空。</description>
-  </item>
-</channel></rss>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>AI 创业雷达</title>
+    <link>https://unclekfckfc.github.io/radar/</link>
+    <description>每周一期，四条可自动回查的判断，判错公开记落空。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 29 Nov 2026 18:30:01 +0000</lastBuildDate>
+    <atom:link href="https://unclekfckfc.github.io/radar/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>第 20261129 期：四条判断已发布，到期 2026-12-06 自动回查</title>
+      <link>https://unclekfckfc.github.io/radar/20261129.html</link>
+      <guid>https://unclekfckfc.github.io/radar/20261129.html</guid>
+      <pubDate>Sun, 29 Nov 2026 13:22:19 +0000</pubDate>
+      <description>本期四条：ccch1mneyyy/dsh-Go 7 日新增星 ≥ 4469；jev-chat/jev-chat-jarvis 仍在榜；kuafuai/andee 掉出前 20；Ebony-Vinyl/dsh-our-free-model 7 日新增星 &lt; 4792（反向）。到期 2026-12-06 用公开快照自动回查，判错记落空。 台账：https://unclekfckfc.github.io/radar/ledger/20261129.json</description>
+    </item>
+  </channel>
+</rss>
