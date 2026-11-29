@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://unclekfckfc.github.io/sitemap.xml
