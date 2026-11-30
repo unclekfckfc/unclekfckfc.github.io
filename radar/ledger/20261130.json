@@ -1,0 +1,61 @@
+{
+ "schema": "radar-verdict-v1",
+ "issue": "20261130",
+ "baseline_at": "2026-11-30T02:20:40Z",
+ "top_n": 20,
+ "horizon_days": 7,
+ "rules": {
+  "daily": "stars / max(1, days since created_at)",
+  "pace": "delta >= max(50, round(0.65 * daily * 7))",
+  "halve": "delta < max(50, round(0.5 * daily * 7))",
+  "remain": "rank <= 20 in the due-date snapshot",
+  "dropout": "rank > 20 or missing in the due-date snapshot",
+  "delta": "stars_at_due - baseline_stars"
+ },
+ "judgments": [
+  {
+   "id": "20261129-1",
+   "type": "pace",
+   "repo": "ccch1mneyyy/dsh-Go",
+   "baseline_stars": 34378,
+   "issued_at": "2026-11-29T13:22:19Z",
+   "due_at": "2026-12-06",
+   "horizon_days": 7,
+   "target_delta": 4469,
+   "check": "delta >= 4469"
+  },
+  {
+   "id": "20261129-2",
+   "type": "remain",
+   "repo": "jev-chat/jev-chat-jarvis",
+   "baseline_stars": 8543,
+   "issued_at": "2026-11-29T13:22:19Z",
+   "due_at": "2026-12-06",
+   "horizon_days": 7,
+   "check": "rank <= 20"
+  },
+  {
+   "id": "20261129-3",
+   "type": "dropout",
+   "repo": "kuafuai/andee",
+   "baseline_stars": 5628,
+   "issued_at": "2026-11-29T13:22:19Z",
+   "due_at": "2026-12-06",
+   "horizon_days": 7,
+   "check": "rank > 20 or absent"
+  },
+  {
+   "id": "20261129-4",
+   "type": "halve",
+   "repo": "Ebony-Vinyl/dsh-our-free-model",
+   "baseline_stars": 90370,
+   "issued_at": "2026-11-29T13:22:19Z",
+   "due_at": "2026-12-06",
+   "horizon_days": 7,
+   "target_delta": 4792,
+   "check": "delta < 4792"
+  }
+ ],
+ "verify": "取 due_at 之后的一次公开快照，按每条 check 比对即可；不需要读我的脚本，也不需要信我的页面。",
+ "judgments_sha256": "82d2bc35daa42f6080e1811a7863ed3c12cc869d96832828be1b49bf5a272b4b"
+}
