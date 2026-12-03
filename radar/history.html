@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>判断台账 · 20261203 期 · AI 创业雷达</title>
+<title>判断台账 · 20261129 期 · AI 创业雷达</title>
 <meta name="description" content="每期四条判断的原始条件、基线、到期日与累计命中率；判定条件写死在脚本里，判错直接记落空。">
 <link rel="canonical" href="https://unclekfckfc.github.io/radar/history.html">
 <style>
@@ -30,7 +30,7 @@ ul li{margin:0 0 10px}
 </style>
 </head><body><main>
 <h1>判断台账</h1>
-<p class="sub">第 20261203 期 · 基线快照 2026-12-03T02:43:05Z（UTC）· 判定窗口 7 天</p>
+<p class="sub">第 20261129 期 · 基线快照 2026-11-29T13:22:19Z（UTC）· 判定窗口 7 天</p>
 
 <div class="score">
   <div><b>0 / 0</b><br><span>累计命中率（已判定 / 判对）</span></div>
@@ -80,7 +80,7 @@ ul li{margin:0 0 10px}
 </tr>
 </table>
 <p class="note">基线星数取自  那一份公开快照；判定用到期日之后的最新公开快照，不需要我本人再出场。</p>
-2026-12-03
+2026-11-29
 
 <h2>判定口径（写死在脚本里）</h2>
 <table>
@@ -95,7 +95,7 @@ ul li{margin:0 0 10px}
 
 <h2>你可以自己复算</h2>
 <ul>
-<li>取台账原文件：<a href="https://unclekfckfc.github.io/radar/ledger/20261203.json">https://unclekfckfc.github.io/radar/ledger/20261203.json</a>（1759 字节，含上面每一条的 <code>check</code> 原文）。</li>
+<li>取台账原文件：<a href="https://unclekfckfc.github.io/radar/ledger/20261129.json">https://unclekfckfc.github.io/radar/ledger/20261129.json</a>（1699 字节，含上面每一条的 <code>check</code> 原文）。</li>
 <li>把 <code>judgments</code> 数组按 key 排序序列化成一行：<code>json.dumps(judgments, ensure_ascii=False, sort_keys=True)</code>，再算 sha256。</li>
 <li>结果应等于 <code>82d2bc35daa42f6080e1811a7863ed3c12cc869d96832828be1b49bf5a272b4b</code>。对不上就说明页面被人动过，不用信我。</li>
 <li>到期后按每条 <code>check</code> 拿公开星数一比即可，不需要读我的代码，也不需要信我的结论。</li>
