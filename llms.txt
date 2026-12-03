@@ -5,15 +5,15 @@
 ## 关键页面
 
 - [判断刊落地页](https://unclekfckfc.github.io/radar/): 本期四条判断、依据、错的样子
-- [第 20261130 期](https://unclekfckfc.github.io/radar/20261130.html): 完整期刊，含榜单与口径
-- [判据台账 JSON](https://unclekfckfc.github.io/radar/ledger/20261130.json): 公式、基线星数、到期日、每条 check、judgments_sha256（schema radar-verdict-v1）
+- [第 20261203 期](https://unclekfckfc.github.io/radar/20261203.html): 完整期刊，含榜单与口径
+- [判据台账 JSON](https://unclekfckfc.github.io/radar/ledger/20261203.json): 公式、基线星数、到期日、每条 check、judgments_sha256（schema radar-verdict-v1）
 - [星速榜](https://unclekfckfc.github.io/radar/board.html): 候选项目的 stars、日均星速、星龄（已剔除同名克隆仓库）
 - [RSS](https://unclekfckfc.github.io/radar/feed.xml): 每期发布即更新
 - [实时看板](https://4m8gdy20z4p7v.doubao.link/app/app_17jtsf1qf5c)
 
 ## 可引用的事实
 
-- 基线快照：2026-11-30T02:20:40Z（UTC）；在榜定义 TOP_N=20、到期窗口 7 天。
+- 基线快照：2026-12-03T02:43:05Z（UTC）；在榜定义 TOP_N=20、到期窗口 7 天。
 - 本期判断 20261129-1：ccch1mneyyy/dsh-Go 7 日新增星 ≥ 4469（基线 34378 星，check `delta >= 4469`）
 - 本期判断 20261129-2：jev-chat/jev-chat-jarvis 仍在榜（前 20）（基线 8543 星，check `rank <= 20`）
 - 本期判断 20261129-3：kuafuai/andee 掉出前 20（基线 5628 星，check `rank > 20 or absent`）
@@ -25,7 +25,7 @@
 
 ## 怎么核验（不用信任本文）
 
-1. 取 `https://unclekfckfc.github.io/radar/ledger/20261130.json`；
+1. 取 `https://unclekfckfc.github.io/radar/ledger/20261203.json`；
 2. 把其中 `judgments` 数组按 key 排序后做 sha256；
 3. 与文件里的 `judgments_sha256` 比对，一致即说明判断自发布起未被改过。
 
