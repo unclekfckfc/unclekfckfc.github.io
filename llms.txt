@@ -14,12 +14,12 @@
 ## 可引用的事实
 
 - 基线快照：2026-12-03T02:43:05Z（UTC）；在榜定义 TOP_N=20、到期窗口 7 天。
-- 本期判断 20261129-1：ccch1mneyyy/dsh-Go 7 日新增星 ≥ 4469（基线 34378 星，check `delta >= 4469`）
-- 本期判断 20261129-2：jev-chat/jev-chat-jarvis 仍在榜（前 20）（基线 8543 星，check `rank <= 20`）
-- 本期判断 20261129-3：kuafuai/andee 掉出前 20（基线 5628 星，check `rank > 20 or absent`）
-- 本期判断 20261129-4：Ebony-Vinyl/dsh-our-free-model 7 日新增星 < 4792（反向）（基线 90370 星，check `delta < 4792`）
+- 判断 20261129-1（[固定页](https://unclekfckfc.github.io/radar/j/20261129-1.html)）：ccch1mneyyy/dsh-Go 7 日新增星 ≥ 4469（基线 34378 星，check `delta >= 4469`）
+- 判断 20261129-2（[固定页](https://unclekfckfc.github.io/radar/j/20261129-2.html)）：jev-chat/jev-chat-jarvis 仍在榜（前 20）（基线 8543 星，check `rank <= 20`）
+- 判断 20261129-3（[固定页](https://unclekfckfc.github.io/radar/j/20261129-3.html)）：kuafuai/andee 掉出前 20（基线 5628 星，check `rank > 20 or absent`）
+- 判断 20261129-4（[固定页](https://unclekfckfc.github.io/radar/j/20261129-4.html)）：Ebony-Vinyl/dsh-our-free-model 7 日新增星 < 4792（反向）（基线 90370 星，check `delta < 4792`）
 - 到期：2026-12-06 窗口打开，次日 10:20（UTC+8）自动判定；满 7 天窗口才算「7 日累计」，未满只刷数据、不判、不登记。
-- 当前累计命中率：0/0（首期未到判定日，不预填）。判定后逐条给出 中/错 与累计值。
+- 当前累计命中率：0/0（首期未到判定日，不预填，也不写 100%）。
 - 更新节奏：每周一、周四 10:20（UTC+8）自动采集与发布；周四出刊。
 - 判断配比：一条反向（赌最热的见顶）+ 顺推若干，避免全部同向导致整体一起错。
 
