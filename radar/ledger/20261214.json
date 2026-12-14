@@ -1,0 +1,61 @@
+{
+ "schema": "radar-verdict-v1",
+ "issue": "20261214",
+ "baseline_at": "2026-12-14T02:22:18Z",
+ "top_n": 20,
+ "horizon_days": 7,
+ "rules": {
+  "daily": "stars / max(1, days since created_at)",
+  "pace": "delta >= max(50, round(0.65 * daily * 7))",
+  "halve": "delta < max(50, round(0.5 * daily * 7))",
+  "remain": "rank <= 20 in the due-date snapshot",
+  "dropout": "rank > 20 or missing in the due-date snapshot",
+  "delta": "stars_at_due - baseline_stars"
+ },
+ "judgments": [
+  {
+   "id": "20261214-1",
+   "type": "pace",
+   "repo": "ccch1mneyyy/dsh-Go",
+   "baseline_stars": 51987,
+   "issued_at": "2026-12-14T02:22:18Z",
+   "due_at": "2026-12-21",
+   "horizon_days": 7,
+   "target_delta": 4731,
+   "check": "delta >= 4731"
+  },
+  {
+   "id": "20261214-2",
+   "type": "remain",
+   "repo": "microsoft/TokenEconomizer",
+   "baseline_stars": 9079,
+   "issued_at": "2026-12-14T02:22:18Z",
+   "due_at": "2026-12-21",
+   "horizon_days": 7,
+   "check": "rank <= 20"
+  },
+  {
+   "id": "20261214-3",
+   "type": "dropout",
+   "repo": "AienTech/dossier",
+   "baseline_stars": 5939,
+   "issued_at": "2026-12-14T02:22:18Z",
+   "due_at": "2026-12-21",
+   "horizon_days": 7,
+   "check": "rank > 20 or absent"
+  },
+  {
+   "id": "20261214-4",
+   "type": "halve",
+   "repo": "Ebony-Vinyl/dsh-our-free-model",
+   "baseline_stars": 98007,
+   "issued_at": "2026-12-14T02:22:18Z",
+   "due_at": "2026-12-21",
+   "horizon_days": 7,
+   "target_delta": 4235,
+   "check": "delta < 4235"
+  }
+ ],
+ "verify": "取 due_at 之后的一次公开快照，按每条 check 比对即可；不需要读我的脚本，也不需要信我的页面。",
+ "judgments_sha256": "bcba4488280251345b0f1828076a29086407ae535afb5194d2123e37e1481e2d"
+}
