@@ -71,6 +71,7 @@
    "due_at": "2026-12-06",
    "read_at": "2026-12-14",
    "read_source": "snapshot_at_run",
+   "reads_file": null,
    "late": true,
    "late_days": 7.5,
    "why": "目标 ≥4469 星，实际 +17609 星 ｜ 窗口 14.5 天 · 读数 12-14 · 迟到 7.5 天；口径 7 天，到期日 12-06 无当日读数"
@@ -88,6 +89,7 @@
    "due_at": "2026-12-06",
    "read_at": "2026-12-14",
    "read_source": "snapshot_at_run",
+   "reads_file": null,
    "late": true,
    "late_days": 7.5,
    "why": "本期第 11 名，共 142 个项目 ｜ 窗口 14.5 天 · 读数 12-14 · 迟到 7.5 天；口径 7 天，到期日 12-06 无当日读数"
@@ -105,6 +107,7 @@
    "due_at": "2026-12-06",
    "read_at": "2026-12-14",
    "read_source": "snapshot_at_run",
+   "reads_file": null,
    "late": true,
    "late_days": 7.5,
    "why": "本期第 21 名，共 142 个项目 ｜ 窗口 14.5 天 · 读数 12-14 · 迟到 7.5 天；口径 7 天，到期日 12-06 无当日读数"
@@ -122,13 +125,16 @@
    "due_at": "2026-12-06",
    "read_at": "2026-12-14",
    "read_source": "snapshot_at_run",
+   "reads_file": null,
    "late": true,
    "late_days": 7.5,
    "why": "目标 ＜4792 星，实际 +7637 星 ｜ 窗口 14.5 天 · 读数 12-14 · 迟到 7.5 天；口径 7 天，到期日 12-06 无当日读数"
   }
  ],
  "reads_source": "https://api.github.com/repos/{owner}/{repo} · stargazers_count",
+ "reads_published": "radar/reads/<YYYYMMDD>.json",
+ "reads_note": "read_source=due_read 的条，reads_file 指向已公开的当日读数文件，打开即可对 stars_judged；read_source=snapshot_at_run 的条没有当日文件（GitHub 不提供历史星数，缺的那天补不回来），reads_file 留空，这类条的 stars_judged 只能由运行日快照佐证，别当成当日读数。本期若一条 due_read 都没有，radar/reads/ 下就暂时没有文件——那不是链接坏了，是真的没有当日读数。",
  "verify": "取 due_at 当日 reads/<YYYYMMDD>.json（缺则用 due_at 之后首个运行日的快照）里的 stars，减去 baseline_stars 得 delta_window，再逐条比对 judgments 的 check；results 里已写的 verdict / stars_judged / window_days 可被同样步骤复算。",
  "judgments_sha256": "bcba4488280251345b0f1828076a29086407ae535afb5194d2123e37e1481e2d",
- "results_sha256": "e821eb06b68a47d56fa219f5746072f53f669b02ae8c5826f90c55da601c9fed"
+ "results_sha256": "087d99994cddb758a73deff5260e186daa5a6174531db5af905cfe5c89343092"
 }
