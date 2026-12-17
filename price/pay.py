@@ -7,14 +7,15 @@
   未配置时：数据授权默认指向爱发电订阅页（AFDIAN_URL），其余显示“申请付款链接”。
 输出：dist/pay.html、dist/pay/index.html、dist/subscribe/；并把 /pay/ 与 /subscribe/ 链进 sitemap.xml；
      同时给首页首屏挂上“免费 CSV + 订阅”两个入口。
+路径前缀 BASE_PATH 未注入时，直接从 SITE_URL 推导，避免 CI 漏传环境变量。
 """
 import html, json, os
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, 'dist')
 SITE = os.environ.get('SITE_URL', 'https://aimodelprice.com').rstrip('/')
-BASE = os.environ.get('BASE_PATH', '').rstrip('/')
+BASE = os.environ.get('BASE_PATH', '').rstrip('/') or urlparse(SITE).path.rstrip('/')
 GH_ISSUES = 'https://github.com/unclekfckfc/unclekfckfc.github.io/issues/new'
 MAIL = os.environ.get('CONTACT_MAIL', '330190191@qq.com')
 
@@ -226,7 +227,8 @@ def main():
         live.append('数据授权@afdian')
     print(json.dumps({'pay_page': 'dist/pay/index.html',
                       'online_rails': live or 'none (manual invoice)',
-                      'count': count, 'day': day, 'home_cta': home_cta}, ensure_ascii=False))
+                      'count': count, 'day': day, 'home_cta': home_cta,
+                      'base': BASE or '(root)'}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
