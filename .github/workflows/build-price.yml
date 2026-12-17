@@ -1,5 +1,5 @@
 name: deploy-price
-# 全链路：抓取 → 生成 → 次日复核 → 外联文案 → 机器接口（llms/API/下单页） → 发布 → IndexNow → 线上自检
+# 全链路：抓取 → 生成 → 次日复核 → 选型页 → 外联文案 → 机器接口 → 发布 → IndexNow → 线上自检
 
 on:
   workflow_dispatch:
@@ -13,6 +13,7 @@ on:
       - 'price/confirm.py'
       - 'price/outreach.py'
       - 'price/extra.py'
+      - 'price/picks.py'
       - 'price/app.tpl.html'
 
 permissions:
@@ -36,7 +37,7 @@ jobs:
 
       - name: Check generator in repo
         run: |
-          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/app.tpl.html; do
+          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/app.tpl.html; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
 
@@ -72,6 +73,16 @@ jobs:
         run: |
           cd price && python3 confirm.py
           test -f dist/confirmed.json && test -f dist/feed.xml && test -f dist/social/index.html
+
+      - name: Picks pages (cost per real workload)
+        env:
+          SITE_URL: https://unclekfckfc.github.io/price/site
+        run: |
+          ( cd price && python3 picks.py )
+          N=$(find price/dist/picks -name '*.html' | wc -l)
+          echo "picks_pages=$N"
+          test "$N" -ge 5 || { echo 'picks pages too few'; exit 1; }
+          grep -q '/picks/' price/dist/sitemap.xml || { echo 'picks not in sitemap'; exit 1; }
 
       - name: Outreach copy + IndexNow key
         env:
@@ -124,9 +135,12 @@ jobs:
           day = (datetime.now(timezone(timedelta(hours=8)))).strftime('%Y-%m-%d')
           host = 'unclekfckfc.github.io'
           base = f'https://{host}/price/site'
-          urls = [f'{base}/', f'{base}/changes.html', f'{base}/changes/', f'{base}/changes/{day}.html',
-                  f'{base}/pricing.html', f'{base}/new.html', f'{base}/feed.xml', f'{base}/data.html',
-                  f'{base}/llms.txt', f'{base}/api/', f'{base}/order.html']
+          picks = [f'{base}/picks/{s}.html' for s in
+                   ['customer-support', 'rag-qa', 'doc-summary', 'code-completion', 'long-context',
+                    'batch-classify', 'content-gen', 'translation', 'agent-loop']]
+          urls = [f'{base}/', f'{base}/picks/', f'{base}/changes.html', f'{base}/changes/',
+                  f'{base}/changes/{day}.html', f'{base}/pricing.html', f'{base}/new.html',
+                  f'{base}/feed.xml', f'{base}/llms.txt', f'{base}/api/', f'{base}/order.html'] + picks
           data = {'host': host, 'key': key,
                   'keyLocation': f'https://{host}/{key}.txt', 'urlList': urls}
           req = urllib.request.Request('https://api.indexnow.org/indexnow',
@@ -150,10 +164,11 @@ jobs:
             K=$(curl -s -o /dev/null -w '%{http_code}' "https://unclekfckfc.github.io/$IDX_KEY.txt")
             O=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/outreach/)
             L=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/llms.txt)
-            P=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/api/v1/models.json)
+            P=$(curl -s -o /dev/null -w '%{http_code}' https://unlekkfckfc.github.io/price/site/api/v1/models.json)
             D=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/order.html)
-            echo "try $i: index=$C sitemap=$S rss=$R key=$K outreach=$O llms=$L api=$P order=$D"
-            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$K" = "200" ] && [ "$O" = "200" ] && [ "$L" = "200" ] && [ "$P" = "200" ] && [ "$D" = "200" ]; then echo OK; exit 0; fi
+            Q=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/picks/)
+            echo "try $i: index=$C sitemap=$S rss=$R key=$K outreach=$O llms=$L api=$P order=$D picks=$Q"
+            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$K" = "200" ] && [ "$O" = "200" ] && [ "$L" = "200" ] && [ "$P" = "200" ] && [ "$D" = "200" ] && [ "$Q" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
           echo 'live check failed'; exit 1
