@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch generator source
         run: |
-          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/iQnHUzoYAf"
+          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/BkKsnX4qW1"
           mkdir -p /tmp/src && unzip -q -o /tmp/src.zip -d /tmp/src
           test -f /tmp/src/gen.py || { echo 'gen.py missing'; exit 1; }
 
@@ -35,10 +35,21 @@ jobs:
           if [ -d price/snapshots ]; then cp -v price/snapshots/*.json /tmp/src/data/snapshots/ 2>/dev/null || true; fi
           echo "snapshots=$(ls /tmp/src/data/snapshots | wc -l)"
 
-      - name: Fetch live prices
+      - name: Fetch live prices twice
         run: |
           curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o /tmp/src/data/or_raw.json https://openrouter.ai/api/v1/models
-          python3 -c "import json;d=json.load(open('/tmp/src/data/or_raw.json'))['data'];print('api_models',len(d));assert len(d)>400"
+          sleep 20
+          curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o /tmp/src/data/or_raw_2.json https://openrouter.ai/api/v1/models
+          python3 - <<'EOF'
+          import json
+          a=json.load(open('/tmp/src/data/or_raw.json'))['data']
+          b=json.load(open('/tmp/src/data/or_raw_2.json'))['data']
+          print('api_models', len(a), len(b))
+          assert len(a)>400 and len(b)>400
+          pa={m['id']:(m.get('pricing') or {}).get('prompt') for m in a}
+          jit=[k for m in b for k in [m['id']] if (m.get('pricing') or {}).get('prompt')!=pa.get(k)]
+          print('intra-run jitter models:', len(jit), jit[:5])
+          EOF
 
       - name: Build site
         env:
@@ -59,7 +70,12 @@ jobs:
         run: |
           rm -rf price/site && mkdir -p price
           cp -r /tmp/src/dist price/site
-          mkdir -p price/snapshots && cp -n /tmp/src/data/snapshots/*.json price/snapshots/ 2>/dev/null || true
+          mkdir -p price/snapshots
+          for f in /tmp/src/data/snapshots/*.json; do
+            b=$(basename "$f")
+            if [ -f "price/snapshots/$b" ] && [ "$b" != "$(TZ=Asia/Shanghai date +%F).json" ]; then continue; fi
+            cp "$f" "price/snapshots/$b"
+          done
           touch .nojekyll
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
