@@ -1,6 +1,6 @@
 name: deploy-price
 # 构建源：仓库内 price/gen.py + price/app.tpl.html（不再依赖外部源码包）
-# 门禁：页数≥2700、变动页/归档/RSS 存在、结构化数据存在、线上自检
+# 次日复核：price/confirm.py 只把“第二天仍成立”的调价写进 RSS 与分发文案
 
 on:
   workflow_dispatch:
@@ -11,6 +11,7 @@ on:
     paths:
       - '.github/workflows/build-price.yml'
       - 'price/gen.py'
+      - 'price/confirm.py'
       - 'price/app.tpl.html'
 
 permissions:
@@ -32,8 +33,8 @@ jobs:
       - name: Check generator in repo
         run: |
           test -f price/gen.py || { echo 'price/gen.py missing'; exit 1; }
-          test -f price/app.tpl.html || { echo 'price/app.tpl.html missing'; exit 1; }
-          echo "gen.py $(wc -c < price/gen.py) bytes"
+          test -f price/confirm.py || { echo 'price/confirm.py missing'; exit 1; }
+          echo "gen.py $(wc -c < price/gen.py) bytes, confirm.py $(wc -c < price/confirm.py) bytes"
 
       - name: Restore snapshots
         run: |
@@ -66,46 +67,21 @@ jobs:
           N=$(find dist -name '*.html' | wc -l)
           echo "built_pages=$N"
           test "$N" -ge 2700 || { echo 'built pages too low'; exit 1; }
-          for f in dist/changes.html dist/changes/index.html dist/feed.json dist/feed.xml; do
+          for f in dist/changes.html dist/changes/index.html dist/feed.json dist/feed.xml dist/social/index.html; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
           grep -q 'BreadcrumbList' dist/index.html || { echo 'breadcrumb missing'; exit 1; }
           grep -q 'FAQPage' dist/index.html || { echo 'faq schema missing'; exit 1; }
 
-      # 把“今天战公什么”变成成品：每日三版分发文案，直接复制粘贴
-      - name: Make daily social copy
+      # 次日复核 + 分发文案：只发布“第二天价格还是这个数”的变动
+      - name: Confirm changes overnight
+        env:
+          SITE_URL: https://unclekfckfc.github.io/price/site
         run: |
-          python3 - <<'EOF'
-          import re, os, datetime, html
-          day = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
-          feed = open('price/dist/feed.xml', encoding='utf-8').read()
-          items = re.findall(r'<item>.*?</item>', feed, re.S)
-          title = desc = ''
-          if items:
-              title = html.unescape(re.search(r'<title>(.*?)</title>', items[0], re.S).group(1))
-              desc = html.unescape(re.search(r'<description>(.*?)</description>', items[0], re.S).group(1))
-          site = 'https://unclekfckfc.github.io/price/site'
-          if items:
-              x = f"{title}\n{desc}\n每日快照与完整变动记录：{site}/changes/"
-              jk = (f"{title}\n\n{desc}\n\n我把自己常用的 AI 模型价格做了每日快照，"
-                    f"涨跌自己记，阈值 0.5% 以下算噪声。\n全部 473 个模型可搜可排：{site}/\n变动归档：{site}/changes/")
-              hn = (f"Show HN: Daily price-change log for {473} LLM APIs\n\n"
-                    f"{desc}\n\nI snapshot OpenRouter public list prices once a day and diff them. "
-                    f"Posted prices only, not blended effective rates; changes under 0.5% treated as noise.\n{site}/changes/")
-          else:
-              x = jk = hn = f"{day}：无价格变动（473 个模型、阈值 0.5%）。{site}/changes/"
-          os.makedirs('price/dist/social', exist_ok=True)
-          open(f'price/dist/social/{day}.txt', 'w', encoding='utf-8').write(
-              f"=== X ===\n{x}\n\n=== 即刻 ===\n{jk}\n\n=== HN ===\n{hn}\n")
-          rows = ''.join(f"<li><a href='/{d}.txt'>{d}</a></li>" for d in
-                         sorted([f[:-4] for f in os.listdir('price/dist/social') if f.endswith('.txt')], reverse=True)[:60])
-          open('price/dist/social/index.html', 'w', encoding='utf-8').write(
-              "<!doctype html><html lang=zh-CN><meta charset=utf-8><title>每日分发文案</title>"
-              "<body style='font:15px/1.7 system-ui;max-width:720px;margin:40px auto;padding:0 20px;background:#0B0F14;color:#E6EDF7'>"
-              "<h1>每日分发文案</h1><p style='color:#8A99AC'>每天构建自动生成，直接复制发到 X / 即刻 / HN。</p>"
-              f"<ul>{rows}</ul><p><a style='color:#7DD3FC' href='/'>返回价格库</a></p></body></html>")
-          print('social copy written for', day, 'items', len(items))
-          EOF
+          cd price && python3 confirm.py
+          test -f dist/confirmed.json || { echo 'confirmed.json missing'; exit 1; }
+          python3 -c "import json;d=json.load(open('dist/confirmed.json'));print('confirmed',len(d['confirmed']),'source_day',d['source_day'])"
+          test -f "dist/social/$(TZ=Asia/Shanghai date +%F).txt" || { echo 'social copy missing'; exit 1; }
 
       - name: Publish
         run: |
@@ -123,7 +99,7 @@ jobs:
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
           git add -A price/site price/snapshots .nojekyll
-          git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l)" || echo no-changes
+          git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l) confirmed=$(python3 -c \"import json;print(len(json.load(open('price/site/confirmed.json'))['confirmed']))\")" || echo no-changes
           git pull --rebase --autostash origin main || true
           git push origin main
 
