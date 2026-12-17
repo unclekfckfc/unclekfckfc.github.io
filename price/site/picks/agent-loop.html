@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多轮 Agent / 工具调用用哪个模型最省：2026-12-18 实测排价</title>
+<meta name="description" content="多轮 Agent / 工具调用按每次 12000 输入 / 1500 输出 token、月 20000 次调用计算，2026-12-18 挂牌价下最省的是 inclusionAI: Ling 3.0 Flash（月 $6.9）。含 12 个候选每月成本对照。">
+<link rel="canonical" href="https://unclekfckfc.github.io/price/site/picks/agent-loop.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"AI 模型价格库","item":"https://unclekfckfc.github.io/price/site/"},
+{"@type":"ListItem","position":2,"name":"选型","item":"https://unclekfckfc.github.io/price/site/picks/"},
+{"@type":"ListItem","position":3,"name":"多轮 Agent / 工具调用","item":"https://unclekfckfc.github.io/price/site/picks/agent-loop.html"}]}</script>
+<style>
+body{background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:960px;margin:0 auto;padding:36px 20px}
+a{color:#5AB0FF;text-decoration:none}h1{font-size:26px;line-height:1.35}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #1E2733}
+th{color:#8A99AC;font-weight:500;font-size:13px}
+.box{background:#121821;border:1px solid #1E2733;border-radius:10px;padding:14px 18px;margin:16px 0}
+.muted{color:#8A99AC;font-size:13px}
+</style></head><body>
+<p class="muted"><a href="/">AI 模型价格库</a> / <a href="/picks/">选型</a> / 多轮 Agent / 工具调用</p>
+<h1>多轮 Agent / 工具调用用哪个模型最省：inclusionAI: Ling 3.0 Flash，月 $6.9</h1>
+<p class="muted">按 2026-12-18 的挂牌价算：月成本从 $6.9 到 $12.6k。
+差距主要来自输出价和上下文要求，不是单价排名。</p>
+<div class="box"><strong>计算假设</strong>
+<table><tbody>
+<tr><td>每次输入</td><td>12,000 token</td></tr>
+<tr><td>每次输出</td><td>1,500 token</td></tr>
+<tr><td>月调用</td><td>20,000 次</td></tr>
+<tr><td>依据</td><td>带历史的多轮，上下文累积</td></tr>
+<tr><td>上下文下限</td><td>12,000 token（装不下就不进候选）</td></tr>
+</tbody></table></div>
+<h2 style="font-size:19px">12 个候选的月成本</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>模型</th><th>月成本</th>
+<th>每千次</th><th>输入 $/M</th><th>输出 $/M</th><th>上下文</th></tr></thead><tbody><tr><td>1</td><td><a href="/static/models/inclusionai-ling-3-0-flash.html">inclusionAI: Ling 3.0 Flash</a></td><td>$6.9</td><td>$0.35</td><td>$0.021</td><td>$0.063</td><td>262k</td></tr><tr><td>2</td><td><a href="/static/models/z-ai-glm-5-3-flash-batch.html">Z.ai: GLM 5.3 Flash (batch)</a></td><td>$7.6</td><td>$0.38</td><td>$0.023</td><td>$0.068</td><td>1048k</td></tr><tr><td>3</td><td><a href="/static/models/mistralai-mistral-nemo.html">Mistral: Mistral Nemo</a></td><td>$7.9</td><td>$0.39</td><td>$0.029</td><td>$0.030</td><td>131k</td></tr><tr><td>4</td><td><a href="/static/models/thinkingmachines-inkling-2-mini-tee.html">Thinking Machines: Inkling 2 Mini (TEE)</a></td><td>$8.7</td><td>$0.43</td><td>$0.024</td><td>$0.097</td><td>262k</td></tr><tr><td>5</td><td><a href="/static/models/openai-gpt-oss-20b-batch.html">OpenAI: gpt-oss-20b (batch)</a></td><td>$9.1</td><td>$0.46</td><td>$0.024</td><td>$0.112</td><td>131k</td></tr><tr><td>6</td><td><a href="/static/models/qwen-qwen4-35b-a3b.html">Qwen: Qwen4 35B A3B</a></td><td>$9.3</td><td>$0.47</td><td>$0.020</td><td>$0.150</td><td>1048k</td></tr><tr><td>7</td><td><a href="/static/models/upstage-solar-mini-4-5.html">Upstage: Solar Mini 4.5</a></td><td>$10.8</td><td>$0.54</td><td>$0.030</td><td>$0.120</td><td>524k</td></tr><tr><td>8</td><td><a href="/static/models/qwen-qwen3-7-flash.html">Qwen: Qwen3.7 Flash</a></td><td>$11.1</td><td>$0.55</td><td>$0.030</td><td>$0.130</td><td>1000k</td></tr><tr><td>9</td><td><a href="/static/models/openai-gpt-oss-20b.html">OpenAI: gpt-oss-20b</a></td><td>$11.1</td><td>$0.55</td><td>$0.030</td><td>$0.130</td><td>131k</td></tr><tr><td>10</td><td><a href="/static/models/openai-gpt-oss-120b-batch.html">OpenAI: gpt-oss-120b (batch)</a></td><td>$11.2</td><td>$0.56</td><td>$0.030</td><td>$0.136</td><td>131k</td></tr><tr><td>11</td><td><a href="/static/models/google-gemma-4-26b-a4b-it-tee.html">Google: Gemma 4 26B A4B  (TEE)</a></td><td>$11.2</td><td>$0.56</td><td>$0.032</td><td>$0.117</td><td>262k</td></tr><tr><td>12</td><td><a href="/static/models/inference-net-schematron-v2-turbo.html">Inference.net: Schematron V2 Turbo</a></td><td>$11.7</td><td>$0.58</td><td>$0.030</td><td>$0.150</td><td>128k</td></tr></tbody></table></div>
+<h2 style="font-size:19px">怎么读这张表</h2>
+<div class="box">
+<p><strong>最省：</strong>inclusionAI: Ling 3.0 Flash，月 $6.9；
+<strong>最贵：</strong>OpenAI: GPT-5.4 Pro，$12.6k。</p>
+<p><strong>要开放权重：</strong>Z.ai: GLM 5.3 Flash (batch)，月成本 $7.6，比最省贵 $0.63。</p>
+<p class="muted">只按付费挂牌价算：免费档（$0）不参与排序，因为额度与限速不可比；
+也不含缓存命中与批处理折扣——各家规则不同，混进来会让对比失真。</p>
+</div>
+<h2 style="font-size:19px">价格随源站每天变</h2>
+<p>本页每天 09:17 自动重算：抓价 → 按同一套假设重排 → 重新生成。历史变动见
+<a href="/changes/">变动归档</a>，只记录“次日复核仍成立”的调价。自己改参数算：
+<a href="/calculator.html">成本计算器</a>；全量清单：<a href="/pricing.html">价格总榜</a>。</p>
+<p class="muted">数据源 OpenRouter 公开接口 · 快照 2026-12-18 · 共 439 个候选满足上下文要求</p>
+</body></html>
