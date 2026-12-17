@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""付款页：固定金额、交付物、SLA、退款规则都写死在页面里。
+
+支付通道由环境变量切换，不必改代码：
+  PAY_URL_DATA / PAY_URL_CUSTOM / PAY_URL_MONITOR = 微信/支付宝/Stripe/收款链接
+  未配置时显示“申请付款链接”（issue 或邮件，人工开具一次一付）。
+输出：dist/pay.html、dist/pay/index.html；并把 /pay/ 链进 order.html 与 sitemap.xml。
+"""
+import html, json, os
+from urllib.parse import quote
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(HERE, 'dist')
+SITE = os.environ.get('SITE_URL', 'https://aimodelprice.com').rstrip('/')
+GH_ISSUES = 'https://github.com/unclekfckfc/unclekfckfc.github.io/issues/new'
+MAIL = os.environ.get('CONTACT_MAIL', '330190191@qq.com')
+
+DARK = ("background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,"
+        "Segoe UI,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px")
+A = 'color:#5AB0FF;text-decoration:none'
+CARD = 'background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0'
+BTN = ('display:inline-block;background:#1F6FEB;color:#fff;padding:10px 18px;border-radius:8px;'
+       'text-decoration:none;font-size:14px')
+
+TIERS = [
+    ('数据授权', '$220', '每月', 'PAY_URL_DATA',
+     ['每日 diff（feed.json / api）+ 历史变动归档',
+      '可嵌入自有产品与对外 API，不可转售原始数据',
+      '每工作日更新；变动只发布次日复核通过的条目',
+      '按月起停，未使用天数按比例退'], '数据授权'),
+    ('定制对比 / 内容共建', '$420', '每篇', 'PAY_URL_CUSTOM',
+     ['指定 5–20 个模型或场景，出数据与页面',
+      '5 个工作日内交付，可署名共建',
+      '一次交付，7 天内可要求一次修改'], '定制对比'),
+    ('涨价监控', '$120', '每月', 'PAY_URL_MONITOR',
+     ['你给的模型清单，变动 2 小时内推送（Webhook / 邮件）',
+      '含变动幅度与前后价对比', '按月起停'], '涨价监控'),
+]
+
+
+def stats():
+    try:
+        d = json.load(open(os.path.join(DIST, 'feed.json'), encoding='utf-8'))
+        return d.get('generated_at'), len(d.get('models', []))
+    except Exception:
+        return None, None
+
+
+def card(name, price, per, env, bullets, slug):
+    url = (os.environ.get(env) or '').strip()
+    lis = ''.join(f'<li>{html.escape(b)}</li>' for b in bullets)
+    if url:
+        action = f'<a style="{BTN}" href="{html.escape(url)}">在线支付 {price}</a>'
+        rail = '在线支付：微信 / 支付宝 / 银行卡，付完当天开通'
+    else:
+        title = quote(f'[付款] {name} {price}/{per}', safe='')
+        body = quote(f'档位：{name}（{price}/{per}）\n开票信息：\n'
+                     f'付款方式偏好（微信/支付宝/对公转账）：\n用途一句话：\n', safe='')
+        action = (f'<a style="{BTN}" href="{GH_ISSUES}?title={title}&amp;body={body}'
+                  f'&amp;labels=business">申请付款链接</a>'
+                  f'<a style="margin-left:12px;font-size:13px;{A}" '
+                  f'href="mailto:{MAIL}?subject={title}">或发邮件</a>')
+        rail = '人工开具：提交后 1 个工作日内发一次性付款链接（微信 / 支付宝 / 对公转账）'
+    return f"""<div style="{CARD}">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+<strong style="font-size:17px">{html.escape(name)}</strong>
+<span style="font-size:22px;font-weight:600">{price}<span style="font-size:13px;color:#8A99AC">/{per}</span></span></div>
+<ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">{lis}</ul>
+<p style="margin:0 0 12px;color:#8A99AC;font-size:13px">{rail}</p>
+{action}</div>"""
+
+
+def main():
+    day, count = stats()
+    head = (f'数据每天 {day} 更新，当前 {count} 个模型。' if day and count else '数据每日更新。')
+    cards = ''.join(card(*t) for t in TIERS)
+    page = f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>付款 · AI 模型价格库</title>
+<meta name="description" content="数据授权 $220/月、定制对比 $420/篇、涨价监控 $120/月。金额、交付物、SLA 与退款规则写在页面上，付款后按约定开通。">
+<link rel="canonical" href="{SITE}/pay/">
+</head><body style="{DARK}">
+<p><a style="{A}" href="/">← 返回价格库</a></p>
+<h1>付款</h1>
+<p>价格是公开的，不用谈。{head}三档都是固定金额，付款前可以先要样例。</p>
+{cards}
+<h2>付款后怎么开通</h2>
+<ul style="color:#C6D2E1">
+<li>在线支付：付款成功当天开通，同时把推送地址与授权码发到你留的邮箱。</li>
+<li>人工开具：收到付款链接当天完成支付，24 小时内开通；对公转账以到账为准。</li>
+<li>开通内容：每日 diff 的 JSON 地址 + 历史归档 + 变动 RSS，可自建缓存。</li>
+<li>退款：首次付款 7 天内不满意，按未使用天数全额退，不需要理由。</li>
+</ul>
+<h2>不会发生的事</h2>
+<ul style="color:#C6D2E1">
+<li>不索要你的账号、密码、API Key，也不需要预充值到余额。</li>
+<li>不承诺源站价格本身准确：所有数字标注抓取时间与来源，变动只发布次日复核通过的条目。</li>
+</ul>
+<p style="color:#6F7F93;font-size:13px">免费先用：<a style="{A}" href="/api/v1/models.json">全量 JSON</a> ·
+<a style="{A}" href="/picks/">按真实用量算月成本</a> · <a style="{A}" href="/order.html">档位说明</a></p>
+</body></html>"""
+    os.makedirs(os.path.join(DIST, 'pay'), exist_ok=True)
+    for p in ('pay.html', 'pay/index.html'):
+        open(os.path.join(DIST, p), 'w', encoding='utf-8').write(page)
+
+    # order.html 里加一个“看固定金额”的入口
+    op = os.path.join(DIST, 'order.html')
+    if os.path.exists(op):
+        s = open(op, encoding='utf-8').read()
+        if '/pay/' not in s:
+            s = s.replace('<h2>付款与交付</h2>',
+                          '<p><a style="display:inline-block;border:1px solid #2B3A4D;color:#E6EDF7;'
+                          'padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px" '
+                          'href="/pay/">看固定金额与付款方式 →</a></p>\n<h2>付款与交付</h2>', 1)
+            open(op, 'w', encoding='utf-8').write(s)
+
+    # sitemap 补一条 /pay/
+    sp = os.path.join(DIST, 'sitemap.xml')
+    if os.path.exists(sp):
+        sm = open(sp, encoding='utf-8').read()
+        if '/pay/' not in sm:
+            sm = sm.replace('</urlset>',
+                            f'<url><loc>{SITE}/pay/</loc><changefreq>monthly</changefreq></url></urlset>')
+            open(sp, 'w', encoding='utf-8').write(sm)
+
+    live = [t[0] for t in TIERS if (os.environ.get(t[3]) or '').strip()]
+    print(json.dumps({'pay_page': 'dist/pay/index.html',
+                      'online_rails': live or 'none (manual invoice)',
+                      'count': count, 'day': day}, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()
