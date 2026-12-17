@@ -1,0 +1,21 @@
+=== X ===
+2026-12-18：3 个模型调价，2 个降价
+降幅最大：Qwen: Qwen3.6 35B A3B 0.12 → 0.117 /M（-2.5%）。共 3 条变动。
+每日快照与完整变动记录：https://unclekfckfc.github.io/price/site/changes/
+
+=== 即刻 ===
+2026-12-18：3 个模型调价，2 个降价
+
+降幅最大：Qwen: Qwen3.6 35B A3B 0.12 → 0.117 /M（-2.5%）。共 3 条变动。
+
+我把自己常用的 AI 模型价格做了每日快照，涨跌自己记，阈值 0.5% 以下算噪声。
+全部 473 个模型可搜可排：https://unclekfckfc.github.io/price/site/
+变动归档：https://unclekfckfc.github.io/price/site/changes/
+
+=== HN ===
+Show HN: Daily price-change log for 473 LLM APIs
+
+降幅最大：Qwen: Qwen3.6 35B A3B 0.12 → 0.117 /M（-2.5%）。共 3 条变动。
+
+I snapshot OpenRouter public list prices once a day and diff them. Posted prices only, not blended effective rates; changes under 0.5% treated as noise.
+https://unclekfckfc.github.io/price/site/changes/
