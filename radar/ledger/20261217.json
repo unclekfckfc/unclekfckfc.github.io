@@ -58,6 +58,7 @@
   }
  ],
  "results": [],
+ "results_note": "本期没有新结算，results 为空——本期是加更，判断沿用上期、核对窗口未开。上期结算的判定结果在 radar/ledger/20261214.json 的 results 数组里，累计成绩在 radar/history.html。",
  "reads_source": "https://api.github.com/repos/{owner}/{repo} · stargazers_count",
  "reads_published": "radar/reads/<YYYYMMDD>.json",
  "reads_note": "read_source=due_read 的条，reads_file 指向已公开的当日读数文件，打开即可对 stars_judged；read_source=snapshot_at_run 的条没有当日文件（GitHub 不提供历史星数，缺的那天补不回来），reads_file 留空——这类条的 stars_judged 可在当期 radar/board.html 的同名行核对（同一份快照的数），别把运行日快照当成到期日读数。本期若一条 due_read 都没有，radar/reads/ 下就暂时没有文件——那不是链接坏了，是真的没有当日读数。",
