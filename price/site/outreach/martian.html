@@ -40,4 +40,12 @@ diff feed ($220/mo) or a one-off comparison page ($420). Happy to send the last
 function cp(){navigator.clipboard.writeText(document.getElementById('t').textContent)
  .then(function(){document.getElementById('ok').style.display='block';});}
 </script>
-</body></html>
+<script data-pv="1">(function(){try{
+var k='pv_sid',s=localStorage.getItem(k);
+if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,s);}
+var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+var b={path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120),sid:s};
+fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/pageviews',{method:'POST',keepalive:true,
+headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
+body:JSON.stringify(b)}).catch(function(){});
+}catch(e){}})();</script></body></html>
