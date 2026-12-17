@@ -4,7 +4,7 @@
 
 支付通道由环境变量切换，不必改代码：
   PAY_URL_DATA / PAY_URL_CUSTOM / PAY_URL_MONITOR = 微信/支付宝/Stripe/收款链接
-  未配置时显示“申请付款链接”（issue 或邮件，人工开具一次一付）。
+  未配置时：数据授权默认指向爱发电订阅页（AFDIAN_URL），其余显示“申请付款链接”。
 输出：dist/pay.html、dist/pay/index.html；并把 /pay/ 链进 order.html 与 sitemap.xml。
 """
 import html, json, os
@@ -13,6 +13,7 @@ from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, 'dist')
 SITE = os.environ.get('SITE_URL', 'https://aimodelprice.com').rstrip('/')
+BASE = os.environ.get('BASE_PATH', '').rstrip('/')
 GH_ISSUES = 'https://github.com/unclekfckfc/unclekfckfc.github.io/issues/new'
 MAIL = os.environ.get('CONTACT_MAIL', '330190191@qq.com')
 
@@ -23,17 +24,19 @@ CARD = 'background:#121821;border:1px solid #1E2733;border-radius:10px;padding:1
 BTN = ('display:inline-block;background:#1F6FEB;color:#fff;padding:10px 18px;border-radius:8px;'
        'text-decoration:none;font-size:14px')
 
+AFDIAN = os.environ.get('AFDIAN_URL', 'https://afdian.com/a/ai-model-prices').strip()
+
 TIERS = [
-    ('数据授权', '$220', '每月', 'PAY_URL_DATA',
-     ['每日 diff（feed.json / api）+ 历史变动归档',
-      '可嵌入自有产品与对外 API，不可转售原始数据',
-      '每工作日更新；变动只发布次日复核通过的条目',
+    ('数据授权', '¥68', '月', 'PAY_URL_DATA',
+     ['每日更新的 CSV / JSON 价目表（473 个模型，链接不变）',
+      '每周变更摘要：本周谁涨价、谁降价、幅度多少',
+      '可商用（CC BY 4.0）；不转售原始数据',
       '按月起停，未使用天数按比例退'], '数据授权'),
-    ('定制对比 / 内容共建', '$420', '每篇', 'PAY_URL_CUSTOM',
+    ('定制对比 / 内容共建', '$420', '篇', 'PAY_URL_CUSTOM',
      ['指定 5–20 个模型或场景，出数据与页面',
       '5 个工作日内交付，可署名共建',
       '一次交付，7 天内可要求一次修改'], '定制对比'),
-    ('涨价监控', '$120', '每月', 'PAY_URL_MONITOR',
+    ('涨价监控', '$120', '月', 'PAY_URL_MONITOR',
      ['你给的模型清单，变动 2 小时内推送（Webhook / 邮件）',
       '含变动幅度与前后价对比', '按月起停'], '涨价监控'),
 ]
@@ -49,10 +52,12 @@ def stats():
 
 def card(name, price, per, env, bullets, slug):
     url = (os.environ.get(env) or '').strip()
+    if not url and env == 'PAY_URL_DATA' and AFDIAN:
+        url = AFDIAN
     lis = ''.join(f'<li>{html.escape(b)}</li>' for b in bullets)
     if url:
         action = f'<a style="{BTN}" href="{html.escape(url)}">在线支付 {price}</a>'
-        rail = '在线支付：微信 / 支付宝 / 银行卡，付完当天开通'
+        rail = '在线支付：爱发电（微信 / 支付宝），付款即刻生效，链接不变'
     else:
         title = quote(f'[付款] {name} {price}/{per}', safe='')
         body = quote(f'档位：{name}（{price}/{per}）\n开票信息：\n'
@@ -79,18 +84,18 @@ def main():
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>付款 · AI 模型价格库</title>
-<meta name="description" content="数据授权 $220/月、定制对比 $420/篇、涨价监控 $120/月。金额、交付物、SLA 与退款规则写在页面上，付款后按约定开通。">
+<meta name="description" content="数据授权 ¥68/月、定制对比 $420/篇、涨价监控 $120/月。金额、交付物、SLA 与退款规则写在页面上，付款后按约定开通。">
 <link rel="canonical" href="{SITE}/pay/">
 </head><body style="{DARK}">
-<p><a style="{A}" href="/">← 返回价格库</a></p>
+<p><a style="{A}" href="{BASE}/">← 返回价格库</a></p>
 <h1>付款</h1>
 <p>价格是公开的，不用谈。{head}三档都是固定金额，付款前可以先要样例。</p>
 {cards}
 <h2>付款后怎么开通</h2>
 <ul style="color:#C6D2E1">
-<li>在线支付：付款成功当天开通，同时把推送地址与授权码发到你留的邮箱。</li>
+<li>在线支付（爱发电）：付款成功即刻生效，交付就是页面上那份固定 CSV / JSON 地址，链接不变，随时取。</li>
 <li>人工开具：收到付款链接当天完成支付，24 小时内开通；对公转账以到账为准。</li>
-<li>开通内容：每日 diff 的 JSON 地址 + 历史归档 + 变动 RSS，可自建缓存。</li>
+<li>开通内容：每日更新的 CSV / JSON 价目表 + 每周变更摘要（发在你的订阅动态里）。</li>
 <li>退款：首次付款 7 天内不满意，按未使用天数全额退，不需要理由。</li>
 </ul>
 <h2>不会发生的事</h2>
@@ -98,8 +103,8 @@ def main():
 <li>不索要你的账号、密码、API Key，也不需要预充值到余额。</li>
 <li>不承诺源站价格本身准确：所有数字标注抓取时间与来源，变动只发布次日复核通过的条目。</li>
 </ul>
-<p style="color:#6F7F93;font-size:13px">免费先用：<a style="{A}" href="/api/v1/models.json">全量 JSON</a> ·
-<a style="{A}" href="/picks/">按真实用量算月成本</a> · <a style="{A}" href="/order.html">档位说明</a></p>
+<p style="color:#6F7F93;font-size:13px">免费先用：<a style="{A}" href="{BASE}/api/v1/models.json">全量 JSON</a> ·
+<a style="{A}" href="{BASE}/picks/">按真实用量算月成本</a> · <a style="{A}" href="{BASE}/order.html">档位说明</a></p>
 </body></html>"""
     os.makedirs(os.path.join(DIST, 'pay'), exist_ok=True)
     for p in ('pay.html', 'pay/index.html'):
@@ -113,7 +118,7 @@ def main():
             s = s.replace('<h2>付款与交付</h2>',
                           '<p><a style="display:inline-block;border:1px solid #2B3A4D;color:#E6EDF7;'
                           'padding:9px 16px;border-radius:8px;text-decoration:none;font-size:14px" '
-                          'href="/pay/">看固定金额与付款方式 →</a></p>\n<h2>付款与交付</h2>', 1)
+                          f'href="{BASE}/pay/">看固定金额与付款方式 →</a></p>\n<h2>付款与交付</h2>', 1)
             open(op, 'w', encoding='utf-8').write(s)
 
     # sitemap 补一条 /pay/
@@ -126,6 +131,8 @@ def main():
             open(sp, 'w', encoding='utf-8').write(sm)
 
     live = [t[0] for t in TIERS if (os.environ.get(t[3]) or '').strip()]
+    if AFDIAN and '数据授权' not in live:
+        live.append('数据授权@afdian')
     print(json.dumps({'pay_page': 'dist/pay/index.html',
                       'online_rails': live or 'none (manual invoice)',
                       'count': count, 'day': day}, ensure_ascii=False))
