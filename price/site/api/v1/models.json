@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 04:18",
+ "generated_at": "2026-12-18 04:22",
  "count": 473,
  "currency": "USD",
  "unit": "per_million_tokens",
@@ -3108,8 +3108,8 @@
    "id": "qwen/qwen3.5-9b",
    "name": "Qwen: Qwen3.5-9B",
    "vendor": "qwen",
-   "input_usd_per_mtok": 0.076,
-   "output_usd_per_mtok": 0.112,
+   "input_usd_per_mtok": 0.085,
+   "output_usd_per_mtok": 0.125,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
