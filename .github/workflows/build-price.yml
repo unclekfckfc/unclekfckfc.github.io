@@ -157,16 +157,17 @@ jobs:
       - name: Verify live
         run: |
           sleep 45
+          BASE=https://unclekfckfc.github.io/price/site
           for i in 1 2 3 4 5 6; do
-            C=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/index.html)
-            S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
-            R=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.xml)
+            C=$(curl -s -o /dev/null -w '%{http_code}' $BASE/index.html)
+            S=$(curl -s $BASE/sitemap.xml | grep -c '<loc>' || true)
+            R=$(curl -s -o /dev/null -w '%{http_code}' $BASE/feed.xml)
             K=$(curl -s -o /dev/null -w '%{http_code}' "https://unclekfckfc.github.io/$IDX_KEY.txt")
-            O=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/outreach/)
-            L=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/llms.txt)
-            P=$(curl -s -o /dev/null -w '%{http_code}' https://unlekkfckfc.github.io/price/site/api/v1/models.json)
-            D=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/order.html)
-            Q=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/picks/)
+            O=$(curl -s -o /dev/null -w '%{http_code}' $BASE/outreach/)
+            L=$(curl -s -o /dev/null -w '%{http_code}' $BASE/llms.txt)
+            P=$(curl -s -o /dev/null -w '%{http_code}' $BASE/api/v1/models.json)
+            D=$(curl -s -o /dev/null -w '%{http_code}' $BASE/order.html)
+            Q=$(curl -s -o /dev/null -w '%{http_code}' $BASE/picks/)
             echo "try $i: index=$C sitemap=$S rss=$R key=$K outreach=$O llms=$L api=$P order=$D picks=$Q"
             if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$K" = "200" ] && [ "$O" = "200" ] && [ "$L" = "200" ] && [ "$P" = "200" ] && [ "$D" = "200" ] && [ "$Q" = "200" ]; then echo OK; exit 0; fi
             sleep 30
