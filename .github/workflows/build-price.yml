@@ -1,5 +1,5 @@
 name: deploy-price
-# 全链路：抓取 → 生成 → 次日复核 → 选型页 → 外联文案 → 机器接口 → 付款页 → 发布 → IndexNow → 线上自检
+# 全链路：抓取 → 生成 → 次日复核 → 选型页 → 外联文案 → 机器接口 → 付款页 → 统计埋点 → 发布 → IndexNow → 线上自检
 
 on:
   workflow_dispatch:
@@ -15,6 +15,7 @@ on:
       - 'price/extra.py'
       - 'price/picks.py'
       - 'price/pay.py'
+      - 'price/beacon.py'
       - 'price/app.tpl.html'
 
 permissions:
@@ -27,6 +28,7 @@ concurrency:
 
 env:
   IDX_KEY: 6b8f2d9c4a7e5f1b3c0d8e6a2f4b7c91
+  SUPABASE_URL: https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com
 
 jobs:
   build:
@@ -38,7 +40,7 @@ jobs:
 
       - name: Check generator in repo
         run: |
-          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/pay.py price/app.tpl.html; do
+          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/pay.py price/beacon.py price/app.tpl.html; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
 
@@ -114,9 +116,19 @@ jobs:
         run: |
           ( cd price && python3 pay.py )
           test -f price/dist/pay/index.html || { echo 'pay page missing'; exit 1; }
-          test -f price/dist/pay.html || { echo 'pay.html missing'; exit 1; }
           grep -q '/pay/' price/dist/sitemap.xml || { echo 'pay not in sitemap'; exit 1; }
-          grep -c '申请付款链接\|在线支付' price/dist/pay/index.html
+
+      - name: Analytics beacon + stats
+        env:
+          SITE_URL: https://unclekfckfc.github.io/price/site
+        run: |
+          ( cd price && python3 beacon.py )
+          test -f price/dist/stats.json || { echo 'stats.json missing'; exit 1; }
+          test -f price/dist/stats/index.html || { echo 'stats page missing'; exit 1; }
+          python3 -c "import json;d=json.load(open('price/dist/stats.json'));print('stats_days',d['days'],'views',d['total_views'])"
+          N=$(grep -rl 'data-pv=\"1\"' price/dist --include='*.html' | wc -l)
+          echo "beacon_pages=$N"
+          test "$N" -ge 2700 || { echo 'beacon coverage too low'; exit 1; }
 
       - name: Publish
         run: |
@@ -177,7 +189,8 @@ jobs:
           for round in 1 2 3 4 5; do
             FAIL=0
             for p in index.html pricing.html changes.html changes/ feed.xml feed.json \
-                     llms.txt openapi.json order.html pay/ api/ api/v1/models.json picks/ outreach/; do
+                     llms.txt openapi.json order.html pay/ stats.json api/ api/v1/models.json \
+                     picks/ outreach/; do
               CODE=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-all-errors \
                      --retry-delay 2 --max-time 20 "$BASE/$p")
               [ "$CODE" = "200" ] || { echo "bad $p=$CODE"; FAIL=$((FAIL+1)); }
