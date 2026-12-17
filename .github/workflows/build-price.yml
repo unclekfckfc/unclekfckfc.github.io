@@ -21,7 +21,7 @@ jobs:
 
       - name: Fetch site bundle
         run: |
-          curl -sSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://aka.doubaocdn.com/s/rXQcXZujPf"
+          curl -sSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://aka.doubaocdn.com/s/Qbs3PrcF6D"
           unzip -q -o /tmp/site.zip -d /tmp/site
           N=$(find /tmp/site -name '*.html' | wc -l)
           echo "pages=$N"
@@ -45,8 +45,8 @@ jobs:
           for i in 1 2 3 4 5 6; do
             C=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/index.html)
             S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
-            F=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.json)
-            echo "try $i: index=$C sitemap=$S feed=$F"
+            F=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/changes.html)
+            echo "try $i: index=$C sitemap=$S changes=$F"
             if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$F" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
