@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开放 API · AI 模型价格库</title>
+<meta name="description" content="AI 模型价格快照 API：473 个模型的输入/输出单价，静态 JSON，无需鉴权。">
+<link rel="canonical" href="https://unclekfckfc.github.io/price/site/api/">
+</head><body style="background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,Segoe UI,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px">
+<p><a style="color:#5AB0FF;text-decoration:none" href="/">← 返回价格库</a></p>
+<h1>开放 API</h1>
+<p>每日构建后更新的静态 JSON，无需 API key、无速率限制（GitHub Pages 边缘缓存）。</p>
+<div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0"><code>GET https://unclekfckfc.github.io/price/site/api/v1/models.json</code></div>
+<pre style="background:#0E141B;border:1px solid #1E2733;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px">curl -s https://unclekfckfc.github.io/price/site/api/v1/models.json \
+  | jq '.models[] | select(.input_usd_per_mtok != null) | {id, input_usd_per_mtok}' \
+  | head</pre>
+<h2>字段</h2>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px">
+<thead><tr><th align="left">字段</th><th align="left">说明</th></tr></thead><tbody><tr><td><code>id</code></td><td>模型 ID（与源站一致，如 openai/gpt-5.2）</td></tr><tr><td><code>name</code></td><td>展示名</td></tr><tr><td><code>vendor</code></td><td>厂商前缀</td></tr><tr><td><code>input_usd_per_mtok</code></td><td>输入价，美元/百万 token；免费为 0，按量计费为 null</td></tr><tr><td><code>output_usd_per_mtok</code></td><td>输出价，同上</td></tr><tr><td><code>context</code></td><td>上下文窗口（token），未知为 null</td></tr><tr><td><code>modality</code></td><td>输入→输出模态</td></tr><tr><td><code>open_weight</code></td><td>是否开放权重</td></tr></tbody></table></div>
+<h2>授权</h2>
+<p>个人引用注明来源即可。把数据嵌入产品、对外提供 API 或再分发，需要数据授权
+（$220/月，含每日 diff）。<a style="color:#5AB0FF;text-decoration:none" href="/partners.html">查看档位</a> ·
+<a style="color:#5AB0FF;text-decoration:none" href="/order.html">直接下单</a></p>
+<p style="color:#6F7F93;font-size:13px">快照日期 2026-12-18 01:46 · 共 473 个模型 ·
+<a style="color:#5AB0FF;text-decoration:none" href="/openapi.json">OpenAPI 描述</a></p>
+</body></html>

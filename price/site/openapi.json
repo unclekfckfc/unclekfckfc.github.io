@@ -1,0 +1,90 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "AI Model Price Index API",
+  "version": "2026-12-18 01:46",
+  "description": "每日快照的 AI 模型挂牌价（美元/百万 token）。静态 JSON，无需鉴权；商业再分发需授权。"
+ },
+ "servers": [
+  {
+   "url": "https://unclekfckfc.github.io/price/site"
+  }
+ ],
+ "paths": {
+  "/api/v1/models.json": {
+   "get": {
+    "summary": "全量模型价格快照",
+    "responses": {
+     "200": {
+      "description": "OK",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "generated_at": {
+           "type": "string"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "currency": {
+           "type": "string"
+          },
+          "unit": {
+           "type": "string"
+          },
+          "models": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "id": {
+              "type": "string"
+             },
+             "name": {
+              "type": "string"
+             },
+             "vendor": {
+              "type": "string"
+             },
+             "input_usd_per_mtok": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "output_usd_per_mtok": {
+              "type": [
+               "number",
+               "null"
+              ]
+             },
+             "context": {
+              "type": [
+               "integer",
+               "null"
+              ]
+             },
+             "modality": {
+              "type": "string"
+             },
+             "open_weight": {
+              "type": [
+               "boolean",
+               "null"
+              ]
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}
