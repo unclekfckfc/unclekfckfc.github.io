@@ -3,15 +3,18 @@
 """按真实用量算月成本的「选型页」：/picks/<场景>.html
 
 每页一个具体工作负载（输入/输出 token、月调用次数明示为假设），用当日挂牌价排出
-月成本最低的 12 个模型。同一套假设 + 每天变化的价格，是价格库别人抄不走的部分。
+月成本最低的 12 个模型。这是价格库唯一别人抄不走的内容：同一套假设 + 每天变化的价格。
 
 生成后把新 URL 追加进 dist/sitemap.xml（gen.py 生成 sitemap 在它之前）。
+路径前缀 BASE_PATH 未注入时，直接从 SITE_URL 推导，避免 CI 漏传环境变量。
 """
 import json, os, re, html, datetime
+from urllib.parse import urlparse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, 'dist')
 SITE = os.environ.get('SITE_URL', 'https://aimodelprice.com').rstrip('/')
+BASE = os.environ.get('BASE_PATH', '').rstrip('/') or urlparse(SITE).path.rstrip('/')
 
 # slug, 名称, 每次输入 token, 每次输出 token, 月调用次数, 为什么是这个量级
 SCENARIOS = [
@@ -83,13 +86,14 @@ def page(slug, name, tin, tout, calls, why, rows, day):
         m = r['m']
         ms = slugify(m['id'])
         f = os.path.join(DIST, 'static', 'models', ms + '.html')
-        link = f'<a href="/static/models/{ms}.html">{html.escape(m["name"])}</a>' \
+        link = f'<a href="{BASE}/static/models/{ms}.html">{html.escape(m["name"])}</a>' \
             if os.path.isfile(f) else html.escape(m['name'])
         trs += (f'<tr><td>{i}</td><td>{link}</td><td>{money(r["month"])}</td>'
                 f'<td>{money(r["per_call"] * 1000)}</td>'
                 f'<td>${m["input_per_mtok_usd"]:.3f}</td>'
                 f'<td>${m["output_per_mtok_usd"]:.3f}</td>'
                 f'<td>{(m.get("context") or 0)//1000}k</td></tr>')
+    ratio = dear['month'] / cheapest['month'] if cheapest['month'] else 1
     ow = (f"<p><strong>要开放权重：</strong>{html.escape(openw['m']['name'])}，"
           f"月成本 {money(openw['month'])}，比最省贵 {money(openw['month'] - cheapest['month'])}。</p>"
           if openw else '')
@@ -98,20 +102,20 @@ def page(slug, name, tin, tout, calls, why, rows, day):
 <title>{name}用哪个模型最省：{day} 实测排价</title>
 <meta name="description" content="{name}按每次 {tin} 输入 / {tout} 输出 token、月 {calls} 次调用计算，{day} 挂牌价下最省的是 {html.escape(cheapest['m']['name'])}（月 {money(cheapest['month'])}）。含 12 个候选每月成本对照。">
 <link rel="canonical" href="{SITE}/picks/{slug}.html">
-<script type="application/ld+json">{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
-{{"@type":"ListItem","position":1,"name":"AI 模型价格库","item":"{SITE}/"}},
-{{"@type":"ListItem","position":2,"name":"选型","item":"{SITE}/picks/"}},
-{{"@type":"ListItem","position":3,"name":"{name}","item":"{SITE}/picks/{slug}.html"}}]}}</script>
+<script type="application/ld+json">{{{{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{{"{{"@type":"ListItem","position":1,"name":"AI 模型价格库","item":"{SITE}/"}},
+{{"{{"@type":"ListItem","position":2,"name":"选型","item":"{SITE}/picks/"}},
+{{"{{"@type":"ListItem","position":3,"name":"{name}","item":"{SITE}/picks/{slug}.html"}}]}}</script>
 <style>
-body{{background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:960px;margin:0 auto;padding:36px 20px}}
-a{{color:#5AB0FF;text-decoration:none}}h1{{font-size:26px;line-height:1.35}}
-table{{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}}
-th,td{{text-align:left;padding:8px 6px;border-bottom:1px solid #1E2733}}
-th{{color:#8A99AC;font-weight:500;font-size:13px}}
-.box{{background:#121821;border:1px solid #1E2733;border-radius:10px;padding:14px 18px;margin:16px 0}}
-.muted{{color:#8A99AC;font-size:13px}}
+body{{{{background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:960px;margin:0 auto;padding:36px 20px}}}}
+a{{{{color:#5AB0FF;text-decoration:none}}}}h1{{{{font-size:26px;line-height:1.35}}}}
+table{{{{width:100%;border-collapse:collapse;font-size:14px;margin:16px 0}}}}
+th,td{{{{text-align:left;padding:8px 6px;border-bottom:1px solid #1E2733}}}}
+th{{{{color:#8A99AC;font-weight:500;font-size:13px}}}}
+.box{{{{background:#121821;border:1px solid #1E2733;border-radius:10px;padding:14px 18px;margin:16px 0}}}}
+.muted{{{{color:#8A99AC;font-size:13px}}}}
 </style></head><body>
-<p class="muted"><a href="/">AI 模型价格库</a> / <a href="/picks/">选型</a> / {name}</p>
+<p class="muted"><a href="{BASE}/">AI 模型价格库</a> / <a href="{BASE}/picks/">选型</a> / {name}</p>
 <h1>{name}用哪个模型最省：{html.escape(cheapest['m']['name'])}，月 {money(cheapest['month'])}</h1>
 <p class="muted">按 {day} 的挂牌价算：月成本从 {money(cheapest['month'])} 到 {money(dear['month'])}。
 差距主要来自输出价和上下文要求，不是单价排名。</p>
@@ -136,8 +140,8 @@ th{{color:#8A99AC;font-weight:500;font-size:13px}}
 </div>
 <h2 style="font-size:19px">价格随源站每天变</h2>
 <p>本页每天 09:17 自动重算：抓价 → 按同一套假设重排 → 重新生成。历史变动见
-<a href="/changes/">变动归档</a>，只记录“次日复核仍成立”的调价。自己改参数算：
-<a href="/calculator.html">成本计算器</a>；全量清单：<a href="/pricing.html">价格总榜</a>。</p>
+<a href="{BASE}/changes/">变动归档</a>，只记录“次日复核仍成立”的调价。自己改参数算：
+<a href="{BASE}/calculator.html">成本计算器</a>；全量清单：<a href="{BASE}/pricing.html">价格总榜</a>。</p>
 <p class="muted">数据源 OpenRouter 公开接口 · 快照 {day} · 共 {len(rows)} 个候选满足上下文要求</p>
 </body></html>"""
 
@@ -157,7 +161,7 @@ def main():
             page(slug, name, tin, tout, calls, why, rows, day))
         urls.append(f'{SITE}/picks/{slug}.html')
         c = rows[0]
-        cards.append(f"<li style='margin:12px 0'><a href='/{slug}.html'>{name}</a>"
+        cards.append(f"<li style='margin:12px 0'><a href='{BASE}/picks/{slug}.html'>{name}</a>"
                      f"<span class='muted'> · 最省 {html.escape(c['m']['name'])} · 月 {money(c['month'])}</span></li>")
         made += 1
 
@@ -167,16 +171,16 @@ def main():
 <title>选型：按真实用量算月成本 · AI 模型价格库</title>
 <meta name="description" content="9 个常见工作负载，按每次输入/输出 token 与月调用量算出各模型月成本，{day} 更新。">
 <link rel="canonical" href="{SITE}/picks/">
-<style>body{{background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;margin:0 auto;padding:36px 20px}}
-a{{color:#5AB0FF;text-decoration:none}}.muted{{color:#8A99AC;font-size:13px}}</style>
+<style>body{{{{background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:900px;margin:0 auto;padding:36px 20px}}}}
+a{{{{color:#5AB0FF;text-decoration:none}}}}.muted{{{{color:#8A99AC;font-size:13px}}}}</style>
 </head><body>
-<p class="muted"><a href="/">AI 模型价格库</a> / 选型</p>
+<p class="muted"><a href="{BASE}/">AI 模型价格库</a> / 选型</p>
 <h1>按真实用量算：你的场景该用哪个模型</h1>
 <p class="muted">每个场景都写明了输入/输出 token 和月调用量的假设，不是“最低单价”榜。
 单价最低的模型经常不是月账单最低的——输出价和上下文要求会改写排序。{day} 更新。</p>
 <ul style="font-size:16px">{''.join(cards)}</ul>
-<p class="muted">想按自己的量算：<a href="/calculator.html">成本计算器</a> ·
-<a href="/pricing.html">价格总榜</a> · <a href="/changes/">变动归档</a></p>
+<p class="muted">想按自己的量算：<a href="{BASE}/calculator.html">成本计算器</a> ·
+<a href="{BASE}/pricing.html">价格总榜</a> · <a href="{BASE}/changes/">变动归档</a></p>
 </body></html>""")
     urls.insert(0, f'{SITE}/picks/')
 
