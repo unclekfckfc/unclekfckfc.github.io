@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   deploy:
@@ -20,7 +21,7 @@ jobs:
 
       - name: Fetch site bundle
         run: |
-          curl -sSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://aka.doubaocdn.com/s/iqXG2ZAlot"
+          curl -sSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://aka.doubaocdn.com/s/rXQcXZujPf"
           unzip -q -o /tmp/site.zip -d /tmp/site
           N=$(find /tmp/site -name '*.html' | wc -l)
           echo "pages=$N"
@@ -44,8 +45,23 @@ jobs:
           for i in 1 2 3 4 5 6; do
             C=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/index.html)
             S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
-            echo "try $i: index=$C sitemap_urls=$S"
-            if [ "$C" = "200" ] && [ "$S" -ge 2700 ]; then echo OK; exit 0; fi
+            F=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.json)
+            echo "try $i: index=$C sitemap=$S feed=$F"
+            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$F" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
           echo 'live check failed'; exit 1
+
+      - name: Drift check (data freshness)
+        run: |
+          API=$(curl -s --max-time 30 https://openrouter.ai/api/v1/models | python3 -c "import sys,json;print(len(json.load(sys.stdin)['data']))" || echo 0)
+          SITE=$(curl -s --max-time 30 https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '/static/models/' || true)
+          echo "api_models=$API site_models=$SITE"
+          if [ "$API" -le 0 ]; then echo 'api unreachable, skip'; exit 0; fi
+          DIFF=$((API - SITE))
+          echo "diff=$DIFF"
+          if [ "$DIFF" -ge 5 ] || [ "$DIFF" -le -5 ]; then
+            gh issue create --title "价格数据已漂移：API $API vs 站点 $SITE" \
+              --body "定时任务检测到模型数量差异 $DIFF。需要重跑生成器并重新上传站点包。" || true
+            echo 'drift reported'
+          fi
