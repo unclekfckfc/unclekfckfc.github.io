@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 03:02",
+ "generated_at": "2026-12-18 03:56",
  "count": 473,
  "currency": "USD",
  "unit": "per_million_tokens",
@@ -2878,8 +2878,8 @@
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Google: Gemma 4 26B A4B ",
    "vendor": "google",
-   "input_usd_per_mtok": 0.09,
-   "output_usd_per_mtok": 0.27,
+   "input_usd_per_mtok": 0.0765,
+   "output_usd_per_mtok": 0.2295,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
