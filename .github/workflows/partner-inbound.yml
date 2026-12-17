@@ -1,0 +1,102 @@
+name: partner-inbound
+# 自动谈合作：任何人从 /order.html 提交需求（会开一个 issue），机器人在 1 分钟内回复、报价、问关键问题并记录线索
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    if: >-
+      !contains(github.event.issue.title, '构建失败')
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Draft reply from issue body
+        id: draft
+        env:
+          BODY: ${{ github.event.issue.body }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          python3 - <<'EOF'
+          import os, re, json
+          body = os.environ.get('BODY') or ''
+          title = os.environ.get('TITLE') or ''
+          low = (title + '\n' + body).lower()
+
+          # 自动归类：授权 / 单篇 / 监控 / 其他
+          if any(k in low for k in ['授权', 'license', 'api', '数据集']): product = '数据授权'
+          elif any(k in low for k in ['报告', 'report', '对比', '评测']): product = '单篇报告'
+          elif any(k in low for k in ['监控', '变动', 'alert', '涨价']): product = '涨价监控'
+          else: product = '待确认'
+
+          emails = re.findall(r'[\w.+-]+@[\w-]+\.[\w.]+', body)
+          email = emails[0] if emails else ''
+          # 去掉标题/表单固定词后估算信息量
+          core = re.sub(r'\s+', '', body)
+          thin = len(core) < 60
+
+          prices = {
+              '数据授权': 'US$220/月（全量 473 模型日更快照 + 变动历史 + API 直读，含商用许可）',
+              '单篇报告': 'US$420/篇（指定 5–20 个模型的真实成本测算，48 小时交付）',
+              '涨价监控': 'US$120/月（你关注的模型列表，变动 2 小时内邮件/Webhook 推送）',
+              '待确认': '数据授权 US$220/月（可先看免费样张）',
+          }
+
+          q = []
+          if not email: q.append('回一个可收发票/合同的邮箱')
+          if thin: q.append('用 1–2 句说清：要哪些模型、大致调用量（或只要全量）、用途是内部选型还是对外产品')
+          if product == '待确认': q.append('你想要的是「全量价格数据」「某几个模型的成本测算」还是「涨价监控」？')
+
+          lines = [
+              '收到，已进自动处理流程（无需等待人工）。',
+              '',
+              f'**我理解你要的是：{product}**',
+              f'**对应报价：{prices[product]}**',
+              '',
+              '你会拿到什么：',
+              '- 每日抓取自 OpenRouter 公开接口，含 `id / 上下文 / 输入价 / 输出价 / 上架时间 / 变动历史`',
+              '- 免费先用：https://unclekfckfc.github.io/price/site/api/v1/models.json （473 条，JSON，无需注册）',
+              '- 机器可读入口：https://unclekfckfc.github.io/price/site/llms.txt （含字段说明、授权范围、引用格式）',
+              '- 实时样张：https://unclekfckfc.github.io/price/site/picks/ （按真实用量算月成本）',
+              '',
+              '流程：确认需求 → 我回书面报价与样例数据 → 你对公转账/开票 → 当天开通 API Key 与每日增量推送。',
+          ]
+          if q:
+              lines += ['', '**还需要你补一句：**'] + [f'- {x}' for x in q]
+          lines += ['', '如只是想要免费数据，直接拉上面的 JSON 即可，不用付款。']
+
+          open('reply.md','w').write('\n'.join(lines))
+          json.dump({'product': product, 'email': email, 'thin': thin, 'number': os.environ.get('NUMBER','')},
+                    open('meta.json','w'))
+          print(product, '| email:', email or '-', '| thin:', thin)
+          EOF
+
+      - name: Post reply + label + log lead
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NUM: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUM" --body-file reply.md
+          gh issue edit "$NUM" --add-label "partner-inquiry" || true
+          python3 - <<'EOF'
+          import json, os, datetime
+          m = json.load(open('meta.json'))
+          m.update({'issue': os.environ['NUM'],
+                    'title': os.environ.get('GITHUB_EVENT_ISSUE_TITLE',''),
+                    'at': datetime.datetime.utcnow().isoformat(timespec='seconds') + 'Z'})
+          os.makedirs('leads', exist_ok=True)
+          with open('leads/leads.jsonl','a') as f:
+              f.write(json.dumps(m, ensure_ascii=False) + '\n')
+          EOF
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add leads/leads.jsonl
+          git commit -m "lead: issue #$NUM $(python3 -c "import json;print(json.load(open('meta.json'))['product'])")" || echo no-change
+          git pull --rebase --autostash origin main || true
+          git push origin main || true
