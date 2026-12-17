@@ -1,0 +1,34 @@
+name: deploy-price
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/build-price.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch site bundle
+        run: |
+          curl -sSL --retry 3 -o /tmp/site.zip "https://aka.doubaocdn.com/s/hPf12L99cV"
+          ls -l /tmp/site.zip
+          unzip -q /tmp/site.zip -d /tmp/site
+          find /tmp/site -name '*.html' | wc -l
+
+      - name: Publish
+        run: |
+          rm -rf price/site
+          mkdir -p price
+          cp -r /tmp/site price/site
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add price/site
+          git commit -m "build: price site ($(date -u +%F))" || echo "no changes"
+          git push
