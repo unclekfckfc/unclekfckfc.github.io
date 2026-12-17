@@ -5,7 +5,8 @@
 支付通道由环境变量切换，不必改代码：
   PAY_URL_DATA / PAY_URL_CUSTOM / PAY_URL_MONITOR = 微信/支付宝/Stripe/收款链接
   未配置时：数据授权默认指向爱发电订阅页（AFDIAN_URL），其余显示“申请付款链接”。
-输出：dist/pay.html、dist/pay/index.html；并把 /pay/ 链进 order.html 与 sitemap.xml。
+输出：dist/pay.html、dist/pay/index.html；并把 /pay/ 链进 order.html 与 sitemap.xml；
+     同时给首页首屏挂上“免费 CSV + 订阅”两个入口。
 """
 import html, json, os
 from urllib.parse import quote
@@ -76,6 +77,33 @@ def card(name, price, per, env, bullets, slug):
 {action}</div>"""
 
 
+CTA_MARK = 'data-cta="sub"'
+CTA = ('<div data-cta="sub" style="margin:16px 0 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+       '<a href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv" '
+       'style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 16px;border-radius:8px;'
+       'text-decoration:none;font-size:14px">免费下载 CSV</a>'
+       '<a href="{base}/pay/" style="display:inline-block;border:1px solid #2B3A4D;color:#E6EDF7;'
+       'padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px">订阅每日变更 ¥68/月</a>'
+       '<span style="font-size:13px;color:#8A99AC">变更只在次日复核通过后发布，不把小时级抖动当调价。</span>'
+       '</div>')
+
+
+def inject_home_cta():
+    """在首页首屏挂上“免费 CSV + 订阅”两个入口；重复构建不会叠加。"""
+    hp = os.path.join(DIST, 'index.html')
+    if not os.path.exists(hp):
+        return False
+    s = open(hp, encoding='utf-8').read()
+    if CTA_MARK in s:
+        return False
+    anchor = '<div class="cards">'
+    if anchor not in s:
+        return False
+    s = s.replace(anchor, CTA.format(base=BASE) + anchor, 1)
+    open(hp, 'w', encoding='utf-8').write(s)
+    return True
+
+
 def main():
     day, count = stats()
     head = (f'数据每天 {day} 更新，当前 {count} 个模型。' if day and count else '数据每日更新。')
@@ -106,6 +134,7 @@ def main():
 <p style="color:#6F7F93;font-size:13px">免费先用：<a style="{A}" href="{BASE}/api/v1/models.json">全量 JSON</a> ·
 <a style="{A}" href="{BASE}/picks/">按真实用量算月成本</a> · <a style="{A}" href="{BASE}/order.html">档位说明</a></p>
 </body></html>"""
+    home_cta = inject_home_cta()
     os.makedirs(os.path.join(DIST, 'pay'), exist_ok=True)
     for p in ('pay.html', 'pay/index.html'):
         open(os.path.join(DIST, p), 'w', encoding='utf-8').write(page)
@@ -135,7 +164,7 @@ def main():
         live.append('数据授权@afdian')
     print(json.dumps({'pay_page': 'dist/pay/index.html',
                       'online_rails': live or 'none (manual invoice)',
-                      'count': count, 'day': day}, ensure_ascii=False))
+                      'count': count, 'day': day, 'home_cta': home_cta}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
