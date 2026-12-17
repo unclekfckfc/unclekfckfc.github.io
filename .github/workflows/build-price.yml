@@ -1,5 +1,5 @@
 name: deploy-price
-# 全链路：抓取 → 生成 → 次日复核 → 外联文案 → IndexNow 推送 → 发布 → 线上自检
+# 全链路：抓取 → 生成 → 次日复核 → 外联文案 → 发布 → IndexNow 推送 → 线上自检
 
 on:
   workflow_dispatch:
@@ -76,10 +76,11 @@ jobs:
         env:
           SITE_URL: https://unclekfckfc.github.io/price/site
         run: |
-          cd price && python3 outreach.py
-          test -f dist/outreach/index.html || { echo 'outreach index missing'; exit 1; }
-          echo "$IDX_KEY" > "dist/$IDX_KEY.txt"
-          test -f "dist/$IDX_KEY.txt" || { echo 'indexnow key file missing'; exit 1; }
+          ( cd price && python3 outreach.py )
+          test -f price/dist/outreach/index.html || { echo 'outreach index missing'; exit 1; }
+          printf '%s\n' "$IDX_KEY" > "$IDX_KEY.txt"
+          cp "$IDX_KEY.txt" price/dist/
+          test -f "$IDX_KEY.txt" || { echo 'indexnow key missing'; exit 1; }
 
       - name: Publish
         run: |
@@ -97,31 +98,36 @@ jobs:
           touch .nojekyll
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add -A price/site price/snapshots .nojekyll
+          git add -A price/site price/snapshots .nojekyll "$IDX_KEY.txt"
           git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l) confirmed=$CONFIRMED" || echo no-changes
           git pull --rebase --autostash origin main || true
           git push origin main
 
       - name: IndexNow push
         run: |
+          # key 文件必须在主机根目录，keyLocation 指向根目录文件；api.indexnow.org 才会返回 202
           python3 - <<'EOF'
           import json, os, urllib.request
           from datetime import datetime, timezone, timedelta
           key = os.environ['IDX_KEY']
           day = (datetime.now(timezone(timedelta(hours=8)))).strftime('%Y-%m-%d')
-          base = 'https://unclekfckfc.github.io/price/site'
+          host = 'unclekfckfc.github.io'
+          base = f'https://{host}/price/site'
           urls = [f'{base}/', f'{base}/changes.html', f'{base}/changes/', f'{base}/changes/{day}.html',
                   f'{base}/pricing.html', f'{base}/new.html', f'{base}/feed.xml', f'{base}/data.html']
-          data = {'host': 'unclekfckfc.github.io', 'key': key,
-                  'keyLocation': f'{base}/{key}.txt', 'urlList': urls}
+          data = {'host': host, 'key': key,
+                  'keyLocation': f'https://{host}/{key}.txt', 'urlList': urls}
           req = urllib.request.Request('https://api.indexnow.org/indexnow',
-                                       data=json.dumps(data).encode(),
+                                       data=json.dumps(data).encode('utf-8'),
                                        headers={'Content-Type': 'application/json; charset=utf-8'})
           try:
               r = urllib.request.urlopen(req, timeout=30)
               print('indexnow', r.status, len(urls), 'urls')
-          except Exception as e:
-              print('indexnow failed (non-fatal):', e)
+          except urllib.error.HTTPError as e:
+              print('indexnow http error:', e.code, e.read()[:200])
+              raise
+          finally:
+              pass
           EOF
 
       - name: Verify live
@@ -131,7 +137,7 @@ jobs:
             C=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/index.html)
             S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
             R=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.xml)
-            K=$(curl -s -o /dev/null -w '%{http_code}' "https://unclekfckfc.github.io/price/site/$IDX_KEY.txt")
+            K=$(curl -s -o /dev/null -w '%{http_code}' "https://unclekfckfc.github.io/$IDX_KEY.txt")
             O=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/outreach/)
             echo "try $i: index=$C sitemap=$S rss=$R key=$K outreach=$O"
             if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$K" = "200" ] && [ "$O" = "200" ]; then echo OK; exit 0; fi
