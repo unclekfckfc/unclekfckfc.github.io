@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch generator source
         run: |
-          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/BkKsnX4qW1"
+          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/MLLHtY63r2"
           mkdir -p /tmp/src && unzip -q -o /tmp/src.zip -d /tmp/src
           test -f /tmp/src/gen.py || { echo 'gen.py missing'; exit 1; }
 
@@ -47,7 +47,7 @@ jobs:
           print('api_models', len(a), len(b))
           assert len(a)>400 and len(b)>400
           pa={m['id']:(m.get('pricing') or {}).get('prompt') for m in a}
-          jit=[k for m in b for k in [m['id']] if (m.get('pricing') or {}).get('prompt')!=pa.get(k)]
+          jit=[m['id'] for m in b if (m.get('pricing') or {}).get('prompt')!=pa.get(m['id'])]
           print('intra-run jitter models:', len(jit), jit[:5])
           EOF
 
@@ -71,9 +71,10 @@ jobs:
           rm -rf price/site && mkdir -p price
           cp -r /tmp/src/dist price/site
           mkdir -p price/snapshots
+          TODAY=$(TZ=Asia/Shanghai date +%F).json
           for f in /tmp/src/data/snapshots/*.json; do
             b=$(basename "$f")
-            if [ -f "price/snapshots/$b" ] && [ "$b" != "$(TZ=Asia/Shanghai date +%F).json" ]; then continue; fi
+            if [ -f "price/snapshots/$b" ] && [ "$b" != "$TODAY" ]; then continue; fi
             cp "$f" "price/snapshots/$b"
           done
           touch .nojekyll
