@@ -23,27 +23,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch generator source
+      # 一次性引导：把生成器落进仓库（之后构建直接读 price/gen.py）
+      - name: Bootstrap generator into repo
+        if: hashFiles('price/gen.py') == ''
         run: |
           curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/MLLHtY63r2"
           mkdir -p /tmp/src && unzip -q -o /tmp/src.zip -d /tmp/src
-          test -f /tmp/src/gen.py || { echo 'gen.py missing'; exit 1; }
+          mkdir -p price
+          cp /tmp/src/gen.py /tmp/src/app.tpl.html price/
+          test -f price/gen.py || { echo 'bootstrap failed'; exit 1; }
+          echo "gen.py $(wc -c < price/gen.py) bytes"
 
       - name: Restore snapshots from repo
         run: |
-          mkdir -p /tmp/src/data/snapshots
-          if [ -d price/snapshots ]; then cp -v price/snapshots/*.json /tmp/src/data/snapshots/ 2>/dev/null || true; fi
-          echo "snapshots=$(ls /tmp/src/data/snapshots | wc -l)"
+          mkdir -p price/data/snapshots
+          cp price/snapshots/*.json price/data/snapshots/ 2>/dev/null || true
+          echo "snapshots=$(ls price/data/snapshots | wc -l)"
 
       - name: Fetch live prices twice
         run: |
-          curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o /tmp/src/data/or_raw.json https://openrouter.ai/api/v1/models
+          curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o price/data/or_raw.json https://openrouter.ai/api/v1/models
           sleep 20
-          curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o /tmp/src/data/or_raw_2.json https://openrouter.ai/api/v1/models
+          curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o price/data/or_raw_2.json https://openrouter.ai/api/v1/models
           python3 - <<'EOF'
           import json
-          a=json.load(open('/tmp/src/data/or_raw.json'))['data']
-          b=json.load(open('/tmp/src/data/or_raw_2.json'))['data']
+          a=json.load(open('price/data/or_raw.json'))['data']
+          b=json.load(open('price/data/or_raw_2.json'))['data']
           print('api_models', len(a), len(b))
           assert len(a)>400 and len(b)>400
           pa={m['id']:(m.get('pricing') or {}).get('prompt') for m in a}
@@ -56,7 +61,7 @@ jobs:
           SITE_URL: https://unclekfckfc.github.io/price/site
           BASE_PATH: /price/site
         run: |
-          cd /tmp/src && python3 gen.py
+          cd price && python3 gen.py
           N=$(find dist -name '*.html' | wc -l)
           echo "built_pages=$N"
           test "$N" -ge 2700 || { echo 'built pages too low'; exit 1; }
@@ -68,19 +73,20 @@ jobs:
 
       - name: Publish
         run: |
-          rm -rf price/site && mkdir -p price
-          cp -r /tmp/src/dist price/site
-          mkdir -p price/snapshots
           TODAY=$(TZ=Asia/Shanghai date +%F).json
-          for f in /tmp/src/data/snapshots/*.json; do
+          rm -rf price/site
+          mv price/dist price/site
+          mkdir -p price/snapshots
+          for f in price/data/snapshots/*.json; do
             b=$(basename "$f")
             if [ -f "price/snapshots/$b" ] && [ "$b" != "$TODAY" ]; then continue; fi
             cp "$f" "price/snapshots/$b"
           done
+          rm -rf price/data
           touch .nojekyll
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add -A price/site price/snapshots .nojekyll
+          git add -A price/site price/snapshots price/gen.py price/app.tpl.html .nojekyll
           git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l)" || echo no-changes
           git push origin main
 
