@@ -4,14 +4,8 @@
 
 规则
   candidate = 昨天相对前天的差异（D-1 vs D-2）
-  confirmed = candidate 中，今天价格与昨天一致的条目（说明这个价站住了）
+  confirmed = candidate 中，今天价格与昨天一致的条目
   反转的（今天又回来了）直接丢掉，不对外发布。
-
-输入：price/data/snapshots/*.json（键为 slug，值为 [输入价/M, 输出价/M]）
-      price/data/models.json（slug -> 模型名，由 gen.py 生成）
-输出：price/dist/feed.xml        只含 confirmed 条目
-      price/dist/social/<D>.txt  三版文案，只写 confirmed
-      price/dist/confirmed.json  机器可读的确认清单
 """
 import json, os, glob, datetime, html
 
@@ -19,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SNAP = os.path.join(HERE, 'data', 'snapshots')
 DIST = os.path.join(HERE, 'dist')
 SITE = os.environ.get('SITE_URL', 'https://aimodelprice.com').rstrip('/')
-THRESH = 0.005  # 0.5% 以下视为噪声
+THRESH = 0.005
 
 
 def money(x):
@@ -75,12 +69,11 @@ def main():
     if len(snaps) >= 3:
         (d0, s0), (d1, s1), (d2, s2) = snaps[-3], snaps[-2], snaps[-1]
         d_src = d1
-        cand = diff(s0, s1)
-        for k, (op, np, pct) in cand.items():
+        for k, (op, np, pct) in diff(s0, s1).items():
             now = (s2.get(k) or [None])[0]
             if now is None or np is None:
                 continue
-            if abs(now - np) <= max(1e-6, np * THRESH):  # 第二天仍成立
+            if abs(now - np) <= max(1e-6, np * THRESH):
                 confirmed.append({'slug': k, 'name': nm.get(k, k), 'from': op, 'to': np, 'pct': pct})
         confirmed.sort(key=lambda z: z['pct'])
     else:
@@ -118,8 +111,8 @@ def main():
                          for c in confirmed[:3])
         x = ('%s 确认调价 %d 条（%d 降 %d 涨）\n%s\n次日复核过才发，源站短时波动不算。\n%s/changes/'
              % (d_src, len(confirmed), len(down), len(up), lines, SITE))
-        jk = ('%s 确认调价 %d 条\n\n%s\n\n口径：只发“第二天价格还是这个数”的变动，'
-              '当日快照差异只留档不发布。\n全部 473 个模型：%s/\n变动归档：%s/changes/'
+        jk = ('%s 确认调价 %d 条\n\n%s\n\n口径：只发第二天价格还是这个数的变动，'
+              '当日快照差异只留档不发布。\n全部模型：%s/\n变动归档：%s/changes/'
               % (d_src, len(confirmed), lines, SITE, SITE))
         hn = ('Confirmed LLM price changes, %s (%d models)\n\n%s\n\n'
               'Rule: a change is published only if the price still holds the next day, '
@@ -129,6 +122,15 @@ def main():
         x = jk = hn = ('%s 无已确认调价（候选差异未通过次日复核）。%s/changes/' % (today, SITE))
     open(os.path.join(DIST, 'social', today + '.txt'), 'w', encoding='utf-8').write(
         '=== X ===\n%s\n\n=== 即刻 ===\n%s\n\n=== HN ===\n%s\n' % (x, jk, hn))
+
+    days = sorted([f[:-4] for f in os.listdir(os.path.join(DIST, 'social')) if f.endswith('.txt')], reverse=True)[:60]
+    rows = ''.join("<li><a href='/%s.txt'>%s</a></li>" % (d, d) for d in days)
+    open(os.path.join(DIST, 'social', 'index.html'), 'w', encoding='utf-8').write(
+        "<!doctype html><html lang=zh-CN><meta charset=utf-8><title>每日分发文案</title>"
+        "<meta name=viewport content='width=device-width,initial-scale=1'>"
+        "<body style='font:15px/1.7 system-ui;max-width:720px;margin:40px auto;padding:0 20px;background:#0B0F14;color:#E6EDF7'>"
+        "<h1>每日分发文案</h1><p style='color:#8A99AC'>每天构建自动生成，只含已次日复核的调价；直接复制发到 X / 即刻 / HN。</p>"
+        "<ul>%s</ul><p><a style='color:#7DD3FC' href='/'>返回价格库</a></p></body></html>" % rows)
 
     json.dump({'generated_at': today, 'source_day': d_src, 'confirmed': confirmed},
               open(os.path.join(DIST, 'confirmed.json'), 'w', encoding='utf-8'),
