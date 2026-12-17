@@ -1,0 +1,12 @@
+{
+  "title": "AI Model Prices — Daily Verified",
+  "short_description": "Per-1M-token prices for 473 models, refreshed twice daily, with a next-day confirmation gate on every change.",
+  "base_url": "https://unclekfckfc.github.io/price/site",
+  "openapi": "https://unclekfckfc.github.io/price/site/openapi.json",
+  "fields": ["id", "name", "vendor", "input_usd_per_mtok", "output_usd_per_mtok", "context", "modality"],
+  "tiers": [
+    {"name": "Basic", "price_usd_month": 0, "quota_per_day": 100, "includes": "today snapshot"},
+    {"name": "Pro", "price_usd_month": 9, "quota_per_day": 10000, "includes": "full CSV + daily updates"},
+    {"name": "Ultra", "price_usd_month": 49, "quota_per_day": -1, "includes": "change feed + 90d history + custom export"}
+  ]
+}
