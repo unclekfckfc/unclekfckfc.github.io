@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订阅 AI 模型价格表 · 免费 CSV / ¥68 每月变更摘要</title>
+<meta name="description" content="473 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含每周变更摘要与定制导出。变更只在次日复核通过后发布。">
+<link rel="canonical" href="https://unclekfckfc.github.io/price/site/subscribe/">
+</head><body style="background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,Segoe UI,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px">
+<p><a style="color:#5AB0FF;text-decoration:none" href="/">← 返回价格库</a></p>
+<h1>先免费拿，再决定要不要订阅</h1>
+<p>473 个模型，单位是每百万 token 的美元价，每天重新抓取。下面两条路都不用注册。</p>
+
+<div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0">
+<strong style="font-size:17px">一、免费</strong>
+<ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
+<li>全量 CSV / JSON，链接固定不变，可以直接写进脚本</li>
+<li>每天更新，变动记录公开可查</li>
+</ul>
+<a style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px" href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv">下载 CSV</a>
+<a style="margin-left:12px;font-size:13px;color:#5AB0FF;text-decoration:none" href="/api/v1/models.json">或取 JSON</a>
+</div>
+
+<div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0">
+<strong style="font-size:17px">二、¥68/月 订阅</strong>
+<ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
+<li>每周变更摘要：本周谁涨价、谁降价、幅度多少</li>
+<li>定制导出：按你的字段和口径出表，48 小时内交付</li>
+<li>退款：首次付款 7 天内按未使用天数全额退，不需要理由</li>
+</ul>
+<a style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px" href="https://afdian.com/a/ai-model-prices">去订阅 ¥68/月</a>
+<span style="margin-left:12px;font-size:13px;color:#8A99AC">微信 / 支付宝</span>
+</div>
+
+<h2>为什么值得看这份数</h2>
+<ul style="color:#C6D2E1">
+<li>大多数价格站直接把接口当前值刷出去，厂商在两小时里抖动 3% 就显示成「降价」。</li>
+<li>这里取昨天相对前天的差异，再看今天是否仍等于昨天，一致才发布；不一致就不发布。</li>
+<li>所以大部分日子变更列表是空的——这本来就是目的，不是没人维护。</li>
+</ul>
+<p style="color:#6F7F93;font-size:13px">数据 CC BY 4.0，署名即可商用；
+<a style="color:#5AB0FF;text-decoration:none" href="/changes/">看历史变更</a> ·
+<a style="color:#5AB0FF;text-decoration:none" href="/picks/">按真实用量算月成本</a> ·
+<a style="color:#5AB0FF;text-decoration:none" href="/data.html">字段与接口</a></p>
+<script data-pv="1">(function(){try{
+var k='pv_sid',s=localStorage.getItem(k);
+if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,s);}
+var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+var b={path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120),sid:s};
+fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/pageviews',{method:'POST',keepalive:true,
+headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
+body:JSON.stringify(b)}).catch(function(){});
+}catch(e){}})();</script></body></html>
