@@ -1,5 +1,5 @@
 name: deploy-price
-# 全链路：抓取 → 生成 → 次日复核 → 选型页 → 外联文案 → 机器接口 → 发布 → IndexNow → 线上自检
+# 全链路：抓取 → 生成 → 次日复核 → 选型页 → 外联文案 → 机器接口 → 付款页 → 发布 → IndexNow → 线上自检
 
 on:
   workflow_dispatch:
@@ -14,6 +14,7 @@ on:
       - 'price/outreach.py'
       - 'price/extra.py'
       - 'price/picks.py'
+      - 'price/pay.py'
       - 'price/app.tpl.html'
 
 permissions:
@@ -37,7 +38,7 @@ jobs:
 
       - name: Check generator in repo
         run: |
-          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/app.tpl.html; do
+          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/pay.py price/app.tpl.html; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
 
@@ -104,6 +105,19 @@ jobs:
           done
           python3 -c "import json;d=json.load(open('price/dist/api/v1/models.json'));assert d['count']>400;print('api_models',d['count'])"
 
+      - name: Pay page
+        env:
+          SITE_URL: https://unclekfckfc.github.io/price/site
+          PAY_URL_DATA: ${{ vars.PAY_URL_DATA }}
+          PAY_URL_CUSTOM: ${{ vars.PAY_URL_CUSTOM }}
+          PAY_URL_MONITOR: ${{ vars.PAY_URL_MONITOR }}
+        run: |
+          ( cd price && python3 pay.py )
+          test -f price/dist/pay/index.html || { echo 'pay page missing'; exit 1; }
+          test -f price/dist/pay.html || { echo 'pay.html missing'; exit 1; }
+          grep -q '/pay/' price/dist/sitemap.xml || { echo 'pay not in sitemap'; exit 1; }
+          grep -c '申请付款链接\|在线支付' price/dist/pay/index.html
+
       - name: Publish
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F).json
@@ -140,7 +154,8 @@ jobs:
                     'batch-classify', 'content-gen', 'translation', 'agent-loop']]
           urls = [f'{base}/', f'{base}/picks/', f'{base}/changes.html', f'{base}/changes/',
                   f'{base}/changes/{day}.html', f'{base}/pricing.html', f'{base}/new.html',
-                  f'{base}/feed.xml', f'{base}/llms.txt', f'{base}/api/', f'{base}/order.html'] + picks
+                  f'{base}/feed.xml', f'{base}/llms.txt', f'{base}/api/', f'{base}/order.html',
+                  f'{base}/pay/'] + picks
           data = {'host': host, 'key': key,
                   'keyLocation': f'https://{host}/{key}.txt', 'urlList': urls}
           req = urllib.request.Request('https://api.indexnow.org/indexnow',
@@ -162,7 +177,7 @@ jobs:
           for round in 1 2 3 4 5; do
             FAIL=0
             for p in index.html pricing.html changes.html changes/ feed.xml feed.json \
-                     llms.txt openapi.json order.html api/ api/v1/models.json picks/ outreach/; do
+                     llms.txt openapi.json order.html pay/ api/ api/v1/models.json picks/ outreach/; do
               CODE=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-all-errors \
                      --retry-delay 2 --max-time 20 "$BASE/$p")
               [ "$CODE" = "200" ] || { echo "bad $p=$CODE"; FAIL=$((FAIL+1)); }
