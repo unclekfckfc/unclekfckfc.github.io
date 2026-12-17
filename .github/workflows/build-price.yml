@@ -1,5 +1,5 @@
 name: deploy-price
-# 全链路：抓取 → 生成 → 次日复核 → 选型页 → 外联文案 → 机器接口 → 付款页 → 统计埋点 → 发布 → IndexNow → 线上自检
+# 全链路：抓取 → 生成 → 次日复核 → 选型页 → 外联文案 → 机器接口 → 付款页 → 统计埋点 → 发布 → 每日外联提醒 → IndexNow → 线上自检
 
 on:
   workflow_dispatch:
@@ -16,6 +16,7 @@ on:
       - 'price/picks.py'
       - 'price/pay.py'
       - 'price/beacon.py'
+      - 'price/today.py'
       - 'price/app.tpl.html'
 
 permissions:
@@ -40,7 +41,7 @@ jobs:
 
       - name: Check generator in repo
         run: |
-          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/pay.py price/beacon.py price/app.tpl.html; do
+          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/pay.py price/beacon.py price/today.py price/app.tpl.html; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
 
@@ -93,6 +94,9 @@ jobs:
         run: |
           ( cd price && python3 outreach.py )
           test -f price/dist/outreach/index.html || { echo 'outreach index missing'; exit 1; }
+          ( cd price && python3 today.py )
+          test -f price/dist/outreach/today.json || { echo 'today.json missing'; exit 1; }
+          python3 -c "import json;d=json.load(open('price/dist/outreach/today.json'));assert d['count']==5, d['count'];print('today',d['day'],d['count'])"
           printf '%s\n' "$IDX_KEY" > "$IDX_KEY.txt"
           cp "$IDX_KEY.txt" price/dist/
           test -f "$IDX_KEY.txt" || { echo 'indexnow key missing'; exit 1; }
@@ -151,6 +155,22 @@ jobs:
           git pull --rebase --autostash origin main || true
           git push origin main
 
+      - name: Daily outreach reminder issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DAY=$(TZ=Asia/Shanghai date +%F)
+          BODY=price/site/outreach/today.md
+          test -f "$BODY" || { echo 'today.md missing'; exit 1; }
+          gh label create outreach --color 0B7A3B --description "每日 5 封外联" 2>/dev/null || true
+          EXISTS=$(gh issue list --state open --search "外联 · 今天发这 5 封 · $DAY in:title" \
+                     --json number --jq 'length')
+          if [ "$EXISTS" -gt 0 ]; then echo "issue for $DAY already open"; exit 0; fi
+          for n in $(gh issue list --label outreach --state open --json number --jq '.[].number'); do
+            gh issue close "$n" -c "已被 $DAY 的提醒取代" || true
+          done
+          gh issue create --title "外联 · 今天发这 5 封 · $DAY" --label outreach --body-file "$BODY"
+
       - name: IndexNow push
         run: |
           # key 文件必须在主机根目录，keyLocation 指向根目录文件；api.indexnow.org 才会返回 202
@@ -190,7 +210,7 @@ jobs:
             FAIL=0
             for p in index.html pricing.html changes.html changes/ feed.xml feed.json \
                      llms.txt openapi.json order.html pay/ stats.json api/ api/v1/models.json \
-                     picks/ outreach/; do
+                     picks/ outreach/ outreach/today.json; do
               CODE=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-all-errors \
                      --retry-delay 2 --max-time 20 "$BASE/$p")
               [ "$CODE" = "200" ] || { echo "bad $p=$CODE"; FAIL=$((FAIL+1)); }
