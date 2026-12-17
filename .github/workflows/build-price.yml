@@ -53,9 +53,6 @@ jobs:
           b=json.load(open('price/data/or_raw_2.json'))['data']
           print('api_models', len(a), len(b))
           assert len(a)>400 and len(b)>400
-          pa={m['id']:(m.get('pricing') or {}).get('prompt') for m in a}
-          jit=[m['id'] for m in b if (m.get('pricing') or {}).get('prompt')!=pa.get(m['id'])]
-          print('intra-run jitter models:', len(jit), jit[:5])
           EOF
 
       - name: Build site
@@ -67,7 +64,7 @@ jobs:
           N=$(find dist -name '*.html' | wc -l)
           echo "built_pages=$N"
           test "$N" -ge 2700 || { echo 'built pages too low'; exit 1; }
-          for f in dist/changes.html dist/changes/index.html dist/feed.json dist/feed.xml dist/social/index.html; do
+          for f in dist/changes.html dist/changes/index.html dist/feed.json dist/feed.xml; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
           grep -q 'BreadcrumbList' dist/index.html || { echo 'breadcrumb missing'; exit 1; }
@@ -80,12 +77,14 @@ jobs:
         run: |
           cd price && python3 confirm.py
           test -f dist/confirmed.json || { echo 'confirmed.json missing'; exit 1; }
-          python3 -c "import json;d=json.load(open('dist/confirmed.json'));print('confirmed',len(d['confirmed']),'source_day',d['source_day'])"
+          test -f dist/feed.xml || { echo 'feed.xml missing'; exit 1; }
           test -f "dist/social/$(TZ=Asia/Shanghai date +%F).txt" || { echo 'social copy missing'; exit 1; }
+          test -f dist/social/index.html || { echo 'social index missing'; exit 1; }
 
       - name: Publish
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F).json
+          CONFIRMED=$(python3 -c "import json;print(len(json.load(open('price/dist/confirmed.json'))['confirmed']))")
           rm -rf price/site
           mv price/dist price/site
           mkdir -p price/snapshots
@@ -99,7 +98,7 @@ jobs:
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
           git add -A price/site price/snapshots .nojekyll
-          git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l) confirmed=$(python3 -c \"import json;print(len(json.load(open('price/site/confirmed.json'))['confirmed']))\")" || echo no-changes
+          git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l) confirmed=$CONFIRMED" || echo no-changes
           git pull --rebase --autostash origin main || true
           git push origin main
 
