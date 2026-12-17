@@ -8,6 +8,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/build-price.yml'
+      - 'price/gen.py'
+      - 'price/app.tpl.html'
 
 permissions:
   contents: write
@@ -23,18 +25,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 一次性引导：把生成器落进仓库（之后构建直接读 price/gen.py）
-      - name: Bootstrap generator into repo
-        if: hashFiles('price/gen.py') == ''
+      - name: Check generator in repo
         run: |
-          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/MLLHtY63r2"
-          mkdir -p /tmp/src && unzip -q -o /tmp/src.zip -d /tmp/src
-          mkdir -p price
-          cp /tmp/src/gen.py /tmp/src/app.tpl.html price/
-          test -f price/gen.py || { echo 'bootstrap failed'; exit 1; }
+          test -f price/gen.py || { echo 'price/gen.py missing'; exit 1; }
+          test -f price/app.tpl.html || { echo 'price/app.tpl.html missing'; exit 1; }
           echo "gen.py $(wc -c < price/gen.py) bytes"
 
-      - name: Restore snapshots from repo
+      - name: Restore snapshots
         run: |
           mkdir -p price/data/snapshots
           cp price/snapshots/*.json price/data/snapshots/ 2>/dev/null || true
@@ -86,7 +83,7 @@ jobs:
           touch .nojekyll
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add -A price/site price/snapshots price/gen.py price/app.tpl.html .nojekyll
+          git add -A price/site price/snapshots .nojekyll
           git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l)" || echo no-changes
           git push origin main
 
