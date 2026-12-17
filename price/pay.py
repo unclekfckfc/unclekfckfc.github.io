@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""付款页：固定金额、交付物、SLA、退款规则都写死在页面里。
+"""付款页 + 订阅落页。
 
 支付通道由环境变量切换，不必改代码：
   PAY_URL_DATA / PAY_URL_CUSTOM / PAY_URL_MONITOR = 微信/支付宝/Stripe/收款链接
   未配置时：数据授权默认指向爱发电订阅页（AFDIAN_URL），其余显示“申请付款链接”。
-输出：dist/pay.html、dist/pay/index.html；并把 /pay/ 链进 order.html 与 sitemap.xml；
+输出：dist/pay.html、dist/pay/index.html、dist/subscribe/；并把 /pay/ 与 /subscribe/ 链进 sitemap.xml；
      同时给首页首屏挂上“免费 CSV + 订阅”两个入口。
 """
 import html, json, os
@@ -82,7 +82,7 @@ CTA = ('<div data-cta="sub" style="margin:16px 0 4px;display:flex;gap:10px;flex-
        '<a href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv" '
        'style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 16px;border-radius:8px;'
        'text-decoration:none;font-size:14px">免费下载 CSV</a>'
-       '<a href="{base}/pay/" style="display:inline-block;border:1px solid #2B3A4D;color:#E6EDF7;'
+       '<a href="{base}/subscribe/" style="display:inline-block;border:1px solid #2B3A4D;color:#E6EDF7;'
        'padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px">订阅每日变更 ¥68/月</a>'
        '<span style="font-size:13px;color:#8A99AC">变更只在次日复核通过后发布，不把小时级抖动当调价。</span>'
        '</div>')
@@ -101,6 +101,67 @@ def inject_home_cta():
         return False
     s = s.replace(anchor, CTA.format(base=BASE) + anchor, 1)
     open(hp, 'w', encoding='utf-8').write(s)
+    return True
+
+
+def build_subscribe():
+    """外部帖子/简介用的落页：一个页面说清“免费拿什么、付费买什么、不满意怎么退”。"""
+    day, count = stats()
+    csv_url = 'https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv'
+    page = f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订阅 AI 模型价格表 · 免费 CSV / ¥68 每月变更摘要</title>
+<meta name="description" content="473 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含每周变更摘要与定制导出。变更只在次日复核通过后发布。">
+<link rel="canonical" href="{SITE}/subscribe/">
+</head><body style="{DARK}">
+<p><a style="{A}" href="{BASE}/">← 返回价格库</a></p>
+<h1>先免费拿，再决定要不要订阅</h1>
+<p>{count} 个模型，单位是每百万 token 的美元价，每天重新抓取。下面两条路都不用注册。</p>
+
+<div style="{CARD}">
+<strong style="font-size:17px">一、免费</strong>
+<ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
+<li>全量 CSV / JSON，链接固定不变，可以直接写进脚本</li>
+<li>每天更新，变动记录公开可查</li>
+</ul>
+<a style="{BTN}" href="{csv_url}">下载 CSV</a>
+<a style="margin-left:12px;font-size:13px;{A}" href="{BASE}/api/v1/models.json">或取 JSON</a>
+</div>
+
+<div style="{CARD}">
+<strong style="font-size:17px">二、¥68/月 订阅</strong>
+<ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
+<li>每周变更摘要：本周谁涨价、谁降价、幅度多少</li>
+<li>定制导出：按你的字段和口径出表，48 小时内交付</li>
+<li>退款：首次付款 7 天内按未使用天数全额退，不需要理由</li>
+</ul>
+<a style="{BTN}" href="{AFDIAN or (BASE + '/pay/')}">去订阅 ¥68/月</a>
+<span style="margin-left:12px;font-size:13px;color:#8A99AC">微信 / 支付宝</span>
+</div>
+
+<h2>为什么值得看这份数</h2>
+<ul style="color:#C6D2E1">
+<li>大多数价格站直接把接口当前值刷出去，厂商在两小时里抖动 3% 就显示成「降价」。</li>
+<li>这里取昨天相对前天的差异，再看今天是否仍等于昨天，一致才发布；不一致就不发布。</li>
+<li>所以大部分日子变更列表是空的——这本来就是目的，不是没人维护。</li>
+</ul>
+<p style="color:#6F7F93;font-size:13px">数据 CC BY 4.0，署名即可商用；
+<a style="{A}" href="{BASE}/changes/">看历史变更</a> ·
+<a style="{A}" href="{BASE}/picks/">按真实用量算月成本</a> ·
+<a style="{A}" href="{BASE}/data.html">字段与接口</a></p>
+</body></html>"""
+    os.makedirs(os.path.join(DIST, 'subscribe'), exist_ok=True)
+    for p in ('subscribe.html', 'subscribe/index.html'):
+        open(os.path.join(DIST, p), 'w', encoding='utf-8').write(page)
+
+    sp = os.path.join(DIST, 'sitemap.xml')
+    if os.path.exists(sp):
+        sm = open(sp, encoding='utf-8').read()
+        if '/subscribe/' not in sm:
+            sm = sm.replace('</urlset>',
+                            f'<url><loc>{SITE}/subscribe/</loc><changefreq>weekly</changefreq></url></urlset>')
+            open(sp, 'w', encoding='utf-8').write(sm)
     return True
 
 
@@ -135,6 +196,7 @@ def main():
 <a style="{A}" href="{BASE}/picks/">按真实用量算月成本</a> · <a style="{A}" href="{BASE}/order.html">档位说明</a></p>
 </body></html>"""
     home_cta = inject_home_cta()
+    build_subscribe()
     os.makedirs(os.path.join(DIST, 'pay'), exist_ok=True)
     for p in ('pay.html', 'pay/index.html'):
         open(os.path.join(DIST, p), 'w', encoding='utf-8').write(page)
