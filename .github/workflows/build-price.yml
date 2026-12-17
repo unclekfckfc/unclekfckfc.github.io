@@ -72,6 +72,41 @@ jobs:
           grep -q 'BreadcrumbList' dist/index.html || { echo 'breadcrumb missing'; exit 1; }
           grep -q 'FAQPage' dist/index.html || { echo 'faq schema missing'; exit 1; }
 
+      # 把“今天战公什么”变成成品：每日三版分发文案，直接复制粘贴
+      - name: Make daily social copy
+        run: |
+          python3 - <<'EOF'
+          import re, os, datetime, html
+          day = (datetime.datetime.utcnow() + datetime.timedelta(hours=8)).strftime('%Y-%m-%d')
+          feed = open('price/dist/feed.xml', encoding='utf-8').read()
+          items = re.findall(r'<item>.*?</item>', feed, re.S)
+          title = desc = ''
+          if items:
+              title = html.unescape(re.search(r'<title>(.*?)</title>', items[0], re.S).group(1))
+              desc = html.unescape(re.search(r'<description>(.*?)</description>', items[0], re.S).group(1))
+          site = 'https://unclekfckfc.github.io/price/site'
+          if items:
+              x = f"{title}\n{desc}\n每日快照与完整变动记录：{site}/changes/"
+              jk = (f"{title}\n\n{desc}\n\n我把自己常用的 AI 模型价格做了每日快照，"
+                    f"涨跌自己记，阈值 0.5% 以下算噪声。\n全部 473 个模型可搜可排：{site}/\n变动归档：{site}/changes/")
+              hn = (f"Show HN: Daily price-change log for {473} LLM APIs\n\n"
+                    f"{desc}\n\nI snapshot OpenRouter public list prices once a day and diff them. "
+                    f"Posted prices only, not blended effective rates; changes under 0.5% treated as noise.\n{site}/changes/")
+          else:
+              x = jk = hn = f"{day}：无价格变动（473 个模型、阈值 0.5%）。{site}/changes/"
+          os.makedirs('price/dist/social', exist_ok=True)
+          open(f'price/dist/social/{day}.txt', 'w', encoding='utf-8').write(
+              f"=== X ===\n{x}\n\n=== 即刻 ===\n{jk}\n\n=== HN ===\n{hn}\n")
+          rows = ''.join(f"<li><a href='/{d}.txt'>{d}</a></li>" for d in
+                         sorted([f[:-4] for f in os.listdir('price/dist/social') if f.endswith('.txt')], reverse=True)[:60])
+          open('price/dist/social/index.html', 'w', encoding='utf-8').write(
+              "<!doctype html><html lang=zh-CN><meta charset=utf-8><title>每日分发文案</title>"
+              "<body style='font:15px/1.7 system-ui;max-width:720px;margin:40px auto;padding:0 20px;background:#0B0F14;color:#E6EDF7'>"
+              "<h1>每日分发文案</h1><p style='color:#8A99AC'>每天构建自动生成，直接复制发到 X / 即刻 / HN。</p>"
+              f"<ul>{rows}</ul><p><a style='color:#7DD3FC' href='/'>返回价格库</a></p></body></html>")
+          print('social copy written for', day, 'items', len(items))
+          EOF
+
       - name: Publish
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F).json
@@ -100,8 +135,9 @@ jobs:
             S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
             R=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.xml)
             A=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/changes/)
-            echo "try $i: index=$C sitemap=$S rss=$R archive=$A"
-            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$A" = "200" ]; then echo OK; exit 0; fi
+            O=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/social/)
+            echo "try $i: index=$C sitemap=$S rss=$R archive=$A social=$O"
+            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$A" = "200" ] && [ "$O" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
           echo 'live check failed'; exit 1
