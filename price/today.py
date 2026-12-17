@@ -4,6 +4,8 @@
 
 outreach.py 已经每天按优先级轮换选 5 家，这里只做抽取，不改选人逻辑。
 产物供每日 issue 使用：人只要点开链接、复制、发送。
+
+注：本文件在 workflow 的 paths 里，改动它会触发一次整站重建（手动重跑用）。
 """
 import json, os, re, html
 
@@ -37,8 +39,7 @@ def main():
     for it in items:
         lines.append(f"- [ ] **{it['name']}**（{it['type']}，{it['route']}）— "
                      f"[打开]({it['page']}) · [纯文本]({it['md']})")
-    lines += ['', f"全量 20 家与话术：{SITE}/outreach/",
-              f"线索状态：{GH}/blob/main/leads/leads.jsonl"]
+    lines += ['', f"全量 20 家与话术：{SITE}/outreach/", f"线索状态：{GH}/blob/main/leads/leads.jsonl"]
     open(os.path.join(OUT, 'today.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     print(json.dumps({'day': day, 'items': len(items)}, ensure_ascii=False))
 
