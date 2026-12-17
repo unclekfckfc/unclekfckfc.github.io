@@ -1,4 +1,6 @@
 name: deploy-price
+# 构建源：仓库内 price/gen.py + price/app.tpl.html（不再依赖外部源码包）
+# 门禁：页数≥2700、变动页/归档/RSS 存在、结构化数据存在、线上自检
 
 on:
   workflow_dispatch:
@@ -24,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Check generator in repo
         run: |
@@ -85,6 +89,7 @@ jobs:
           git config user.email "price-bot@users.noreply.github.com"
           git add -A price/site price/snapshots .nojekyll
           git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l)" || echo no-changes
+          git pull --rebase --autostash origin main || true
           git push origin main
 
       - name: Verify live
@@ -104,5 +109,5 @@ jobs:
       - name: Alert on failure
         if: failure()
         run: |
-          gh issue create --title "价格站自动构建失败：$(date -u +%F)" \
+          gh issue create --title "价格站自动构建失败：$(date -u +%F) $(date -u +%H:%M)" \
             --body "运行 $GITHUB_RUN_NUMBER 失败：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
