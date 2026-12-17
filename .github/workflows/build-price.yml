@@ -25,7 +25,7 @@ jobs:
 
       - name: Fetch generator source
         run: |
-          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/AY5VJBWjHn"
+          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/eeZ3LcxaHd"
           mkdir -p /tmp/src && unzip -q -o /tmp/src.zip -d /tmp/src
           test -f /tmp/src/gen.py || { echo 'gen.py missing'; exit 1; }
 
@@ -33,7 +33,7 @@ jobs:
         run: |
           mkdir -p /tmp/src/data/snapshots
           if [ -d price/snapshots ]; then cp -v price/snapshots/*.json /tmp/src/data/snapshots/ 2>/dev/null || true; fi
-          ls /tmp/src/data/snapshots | tail -5; echo "snapshots=$(ls /tmp/src/data/snapshots | wc -l)"
+          echo "snapshots=$(ls /tmp/src/data/snapshots | wc -l)"
 
       - name: Fetch live prices
         run: |
@@ -49,8 +49,9 @@ jobs:
           N=$(find dist -name '*.html' | wc -l)
           echo "built_pages=$N"
           test "$N" -ge 2700 || { echo 'built pages too low'; exit 1; }
-          test -f dist/changes.html || { echo 'changes page missing'; exit 1; }
-          test -f dist/feed.json || { echo 'feed missing'; exit 1; }
+          test -f dist/changes.html || { echo 'changes missing'; exit 1; }
+          test -f dist/feed.json || { echo 'feed.json missing'; exit 1; }
+          test -f dist/feed.xml || { echo 'feed.xml missing'; exit 1; }
 
       - name: Publish
         run: |
@@ -70,10 +71,9 @@ jobs:
           for i in 1 2 3 4 5 6; do
             C=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/index.html)
             S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
-            H=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/changes.html)
-            F=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.json)
-            echo "try $i: index=$C sitemap=$S changes=$H feed=$F"
-            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$H" = "200" ] && [ "$F" = "200" ]; then echo OK; exit 0; fi
+            R=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.xml)
+            echo "try $i: index=$C sitemap=$S rss=$R"
+            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
           echo 'live check failed'; exit 1
@@ -82,4 +82,4 @@ jobs:
         if: failure()
         run: |
           gh issue create --title "价格站自动构建失败：$(date -u +%F)" \
-            --body "工作流 $GITHUB_WORKFLOW 第 $GITHUB_RUN_NUMBER 次运行失败，请查看 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
+            --body "运行 $GITHUB_RUN_NUMBER 失败：$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
