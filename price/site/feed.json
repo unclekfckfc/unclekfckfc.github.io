@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18 00:49",
+ "generated_at": "2026-12-18 01:02",
  "source": "OpenRouter public models API",
  "currency": "USD",
  "unit": "per 1,000,000 tokens",
@@ -3056,7 +3056,7 @@
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "vendor": "deepseek",
-   "input_per_mtok_usd": 0.8451,
+   "input_per_mtok_usd": 0.8435,
    "output_per_mtok_usd": 1.5381,
    "context": 1048576,
    "modality": "text->text",
