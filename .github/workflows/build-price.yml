@@ -1,5 +1,5 @@
 name: deploy-price
-# 全链路：抓取 → 生成 → 次日复核 → 外联文案 → 发布 → IndexNow 推送 → 线上自检
+# 全链路：抓取 → 生成 → 次日复核 → 外联文案 → 机器接口（llms/API/下单页） → 发布 → IndexNow → 线上自检
 
 on:
   workflow_dispatch:
@@ -12,6 +12,7 @@ on:
       - 'price/gen.py'
       - 'price/confirm.py'
       - 'price/outreach.py'
+      - 'price/extra.py'
       - 'price/app.tpl.html'
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
 
       - name: Check generator in repo
         run: |
-          for f in price/gen.py price/confirm.py price/outreach.py price/app.tpl.html; do
+          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/app.tpl.html; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
 
@@ -82,6 +83,16 @@ jobs:
           cp "$IDX_KEY.txt" price/dist/
           test -f "$IDX_KEY.txt" || { echo 'indexnow key missing'; exit 1; }
 
+      - name: Machine surfaces (llms / api / order / robots)
+        env:
+          SITE_URL: https://unclekfckfc.github.io/price/site
+        run: |
+          ( cd price && python3 extra.py )
+          for f in llms.txt openapi.json order.html robots.txt api/v1/models.json api/index.html; do
+            test -f "price/dist/$f" || { echo "missing $f"; exit 1; }
+          done
+          python3 -c "import json;d=json.load(open('price/dist/api/v1/models.json'));assert d['count']>400;print('api_models',d['count'])"
+
       - name: Publish
         run: |
           TODAY=$(TZ=Asia/Shanghai date +%F).json
@@ -114,7 +125,8 @@ jobs:
           host = 'unclekfckfc.github.io'
           base = f'https://{host}/price/site'
           urls = [f'{base}/', f'{base}/changes.html', f'{base}/changes/', f'{base}/changes/{day}.html',
-                  f'{base}/pricing.html', f'{base}/new.html', f'{base}/feed.xml', f'{base}/data.html']
+                  f'{base}/pricing.html', f'{base}/new.html', f'{base}/feed.xml', f'{base}/data.html',
+                  f'{base}/llms.txt', f'{base}/api/', f'{base}/order.html']
           data = {'host': host, 'key': key,
                   'keyLocation': f'https://{host}/{key}.txt', 'urlList': urls}
           req = urllib.request.Request('https://api.indexnow.org/indexnow',
@@ -126,8 +138,6 @@ jobs:
           except urllib.error.HTTPError as e:
               print('indexnow http error:', e.code, e.read()[:200])
               raise
-          finally:
-              pass
           EOF
 
       - name: Verify live
@@ -139,8 +149,11 @@ jobs:
             R=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.xml)
             K=$(curl -s -o /dev/null -w '%{http_code}' "https://unclekfckfc.github.io/$IDX_KEY.txt")
             O=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/outreach/)
-            echo "try $i: index=$C sitemap=$S rss=$R key=$K outreach=$O"
-            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$K" = "200" ] && [ "$O" = "200" ]; then echo OK; exit 0; fi
+            L=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/llms.txt)
+            P=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/api/v1/models.json)
+            D=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/order.html)
+            echo "try $i: index=$C sitemap=$S rss=$R key=$K outreach=$O llms=$L api=$P order=$D"
+            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$K" = "200" ] && [ "$O" = "200" ] && [ "$L" = "200" ] && [ "$P" = "200" ] && [ "$D" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
           echo 'live check failed'; exit 1
