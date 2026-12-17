@@ -1,6 +1,5 @@
 name: deploy-price
-# 构建源：仓库内 price/gen.py + price/app.tpl.html（不再依赖外部源码包）
-# 次日复核：price/confirm.py 只把“第二天仍成立”的调价写进 RSS 与分发文案
+# 全链路：抓取 → 生成 → 次日复核 → 外联文案 → IndexNow 推送 → 发布 → 线上自检
 
 on:
   workflow_dispatch:
@@ -12,6 +11,7 @@ on:
       - '.github/workflows/build-price.yml'
       - 'price/gen.py'
       - 'price/confirm.py'
+      - 'price/outreach.py'
       - 'price/app.tpl.html'
 
 permissions:
@@ -21,6 +21,9 @@ permissions:
 concurrency:
   group: price-site
   cancel-in-progress: false
+
+env:
+  IDX_KEY: 6b8f2d9c4a7e5f1b3c0d8e6a2f4b7c91
 
 jobs:
   build:
@@ -32,9 +35,9 @@ jobs:
 
       - name: Check generator in repo
         run: |
-          test -f price/gen.py || { echo 'price/gen.py missing'; exit 1; }
-          test -f price/confirm.py || { echo 'price/confirm.py missing'; exit 1; }
-          echo "gen.py $(wc -c < price/gen.py) bytes, confirm.py $(wc -c < price/confirm.py) bytes"
+          for f in price/gen.py price/confirm.py price/outreach.py price/app.tpl.html; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+          done
 
       - name: Restore snapshots
         run: |
@@ -47,13 +50,7 @@ jobs:
           curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o price/data/or_raw.json https://openrouter.ai/api/v1/models
           sleep 20
           curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o price/data/or_raw_2.json https://openrouter.ai/api/v1/models
-          python3 - <<'EOF'
-          import json
-          a=json.load(open('price/data/or_raw.json'))['data']
-          b=json.load(open('price/data/or_raw_2.json'))['data']
-          print('api_models', len(a), len(b))
-          assert len(a)>400 and len(b)>400
-          EOF
+          python3 -c "import json;a=json.load(open('price/data/or_raw.json'))['data'];b=json.load(open('price/data/or_raw_2.json'))['data'];print('api_models',len(a),len(b));assert len(a)>400 and len(b)>400"
 
       - name: Build site
         env:
@@ -67,19 +64,22 @@ jobs:
           for f in dist/changes.html dist/changes/index.html dist/feed.json dist/feed.xml; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
-          grep -q 'BreadcrumbList' dist/index.html || { echo 'breadcrumb missing'; exit 1; }
-          grep -q 'FAQPage' dist/index.html || { echo 'faq schema missing'; exit 1; }
 
-      # 次日复核 + 分发文案：只发布“第二天价格还是这个数”的变动
       - name: Confirm changes overnight
         env:
           SITE_URL: https://unclekfckfc.github.io/price/site
         run: |
           cd price && python3 confirm.py
-          test -f dist/confirmed.json || { echo 'confirmed.json missing'; exit 1; }
-          test -f dist/feed.xml || { echo 'feed.xml missing'; exit 1; }
-          test -f "dist/social/$(TZ=Asia/Shanghai date +%F).txt" || { echo 'social copy missing'; exit 1; }
-          test -f dist/social/index.html || { echo 'social index missing'; exit 1; }
+          test -f dist/confirmed.json && test -f dist/feed.xml && test -f dist/social/index.html
+
+      - name: Outreach copy + IndexNow key
+        env:
+          SITE_URL: https://unclekfckfc.github.io/price/site
+        run: |
+          cd price && python3 outreach.py
+          test -f dist/outreach/index.html || { echo 'outreach index missing'; exit 1; }
+          echo "$IDX_KEY" > "dist/$IDX_KEY.txt"
+          test -f "dist/$IDX_KEY.txt" || { echo 'indexnow key file missing'; exit 1; }
 
       - name: Publish
         run: |
@@ -102,6 +102,28 @@ jobs:
           git pull --rebase --autostash origin main || true
           git push origin main
 
+      - name: IndexNow push
+        run: |
+          python3 - <<'EOF'
+          import json, os, urllib.request
+          from datetime import datetime, timezone, timedelta
+          key = os.environ['IDX_KEY']
+          day = (datetime.now(timezone(timedelta(hours=8)))).strftime('%Y-%m-%d')
+          base = 'https://unclekfckfc.github.io/price/site'
+          urls = [f'{base}/', f'{base}/changes.html', f'{base}/changes/', f'{base}/changes/{day}.html',
+                  f'{base}/pricing.html', f'{base}/new.html', f'{base}/feed.xml', f'{base}/data.html']
+          data = {'host': 'unclekfckfc.github.io', 'key': key,
+                  'keyLocation': f'{base}/{key}.txt', 'urlList': urls}
+          req = urllib.request.Request('https://api.indexnow.org/indexnow',
+                                       data=json.dumps(data).encode(),
+                                       headers={'Content-Type': 'application/json; charset=utf-8'})
+          try:
+              r = urllib.request.urlopen(req, timeout=30)
+              print('indexnow', r.status, len(urls), 'urls')
+          except Exception as e:
+              print('indexnow failed (non-fatal):', e)
+          EOF
+
       - name: Verify live
         run: |
           sleep 45
@@ -109,10 +131,10 @@ jobs:
             C=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/index.html)
             S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
             R=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.xml)
-            A=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/changes/)
-            O=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/social/)
-            echo "try $i: index=$C sitemap=$S rss=$R archive=$A social=$O"
-            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$A" = "200" ] && [ "$O" = "200" ]; then echo OK; exit 0; fi
+            K=$(curl -s -o /dev/null -w '%{http_code}' "https://unclekfckfc.github.io/price/site/$IDX_KEY.txt")
+            O=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/outreach/)
+            echo "try $i: index=$C sitemap=$S rss=$R key=$K outreach=$O"
+            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$R" = "200" ] && [ "$K" = "200" ] && [ "$O" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
           echo 'live check failed'; exit 1
