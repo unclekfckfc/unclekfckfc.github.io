@@ -1,0 +1,28 @@
+name: publish-hf
+
+# 把每日价格数据集自动同步到 HuggingFace datasets。
+# 未配置 HF_TOKEN 时只打印计划并成功退出，不会让仓库变红。
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 3 * * *'
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install client
+        run: pip install --quiet huggingface_hub
+      - name: Sync dataset
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_DATASET: ai-model-prices
+        run: python3 market/publish_hf.py
