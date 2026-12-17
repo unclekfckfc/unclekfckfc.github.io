@@ -13,30 +13,55 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: price-site
+  cancel-in-progress: false
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch site bundle
+      - name: Fetch generator source
         run: |
-          curl -sSL --retry 5 --retry-delay 5 -o /tmp/site.zip "https://aka.doubaocdn.com/s/Qbs3PrcF6D"
-          unzip -q -o /tmp/site.zip -d /tmp/site
-          N=$(find /tmp/site -name '*.html' | wc -l)
-          echo "pages=$N"
-          test "$N" -ge 2700 || { echo 'page count too low, abort'; exit 1; }
+          curl -sSL --retry 5 --retry-delay 5 -o /tmp/src.zip "https://aka.doubaocdn.com/s/AY5VJBWjHn"
+          mkdir -p /tmp/src && unzip -q -o /tmp/src.zip -d /tmp/src
+          test -f /tmp/src/gen.py || { echo 'gen.py missing'; exit 1; }
+
+      - name: Restore snapshots from repo
+        run: |
+          mkdir -p /tmp/src/data/snapshots
+          if [ -d price/snapshots ]; then cp -v price/snapshots/*.json /tmp/src/data/snapshots/ 2>/dev/null || true; fi
+          ls /tmp/src/data/snapshots | tail -5; echo "snapshots=$(ls /tmp/src/data/snapshots | wc -l)"
+
+      - name: Fetch live prices
+        run: |
+          curl -sSL --retry 5 --retry-delay 5 --max-time 60 -o /tmp/src/data/or_raw.json https://openrouter.ai/api/v1/models
+          python3 -c "import json;d=json.load(open('/tmp/src/data/or_raw.json'))['data'];print('api_models',len(d));assert len(d)>400"
+
+      - name: Build site
+        env:
+          SITE_URL: https://unclekfckfc.github.io/price/site
+          BASE_PATH: /price/site
+        run: |
+          cd /tmp/src && python3 gen.py
+          N=$(find dist -name '*.html' | wc -l)
+          echo "built_pages=$N"
+          test "$N" -ge 2700 || { echo 'built pages too low'; exit 1; }
+          test -f dist/changes.html || { echo 'changes page missing'; exit 1; }
+          test -f dist/feed.json || { echo 'feed missing'; exit 1; }
 
       - name: Publish
         run: |
-          rm -rf price/site
-          mkdir -p price
-          cp -r /tmp/site price/site
+          rm -rf price/site && mkdir -p price
+          cp -r /tmp/src/dist price/site
+          mkdir -p price/snapshots && cp -n /tmp/src/data/snapshots/*.json price/snapshots/ 2>/dev/null || true
           touch .nojekyll
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add -A price/site .nojekyll
-          git commit -m "build: price site $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l)" || echo no-changes
+          git add -A price/site price/snapshots .nojekyll
+          git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l)" || echo no-changes
           git push origin main
 
       - name: Verify live
@@ -45,23 +70,16 @@ jobs:
           for i in 1 2 3 4 5 6; do
             C=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/index.html)
             S=$(curl -s https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '<loc>' || true)
-            F=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/changes.html)
-            echo "try $i: index=$C sitemap=$S changes=$F"
-            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$F" = "200" ]; then echo OK; exit 0; fi
+            H=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/changes.html)
+            F=$(curl -s -o /dev/null -w '%{http_code}' https://unclekfckfc.github.io/price/site/feed.json)
+            echo "try $i: index=$C sitemap=$S changes=$H feed=$F"
+            if [ "$C" = "200" ] && [ "$S" -ge 2700 ] && [ "$H" = "200" ] && [ "$F" = "200" ]; then echo OK; exit 0; fi
             sleep 30
           done
           echo 'live check failed'; exit 1
 
-      - name: Drift check (data freshness)
+      - name: Alert on failure
+        if: failure()
         run: |
-          API=$(curl -s --max-time 30 https://openrouter.ai/api/v1/models | python3 -c "import sys,json;print(len(json.load(sys.stdin)['data']))" || echo 0)
-          SITE=$(curl -s --max-time 30 https://unclekfckfc.github.io/price/site/sitemap.xml | grep -c '/static/models/' || true)
-          echo "api_models=$API site_models=$SITE"
-          if [ "$API" -le 0 ]; then echo 'api unreachable, skip'; exit 0; fi
-          DIFF=$((API - SITE))
-          echo "diff=$DIFF"
-          if [ "$DIFF" -ge 5 ] || [ "$DIFF" -le -5 ]; then
-            gh issue create --title "价格数据已漂移：API $API vs 站点 $SITE" \
-              --body "定时任务检测到模型数量差异 $DIFF。需要重跑生成器并重新上传站点包。" || true
-            echo 'drift reported'
-          fi
+          gh issue create --title "价格站自动构建失败：$(date -u +%F)" \
+            --body "工作流 $GITHUB_WORKFLOW 第 $GITHUB_RUN_NUMBER 次运行失败，请查看 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" || true
