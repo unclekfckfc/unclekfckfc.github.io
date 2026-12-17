@@ -1,0 +1,46 @@
+{
+ "day": "2026-12-18",
+ "count": 5,
+ "items": [
+  {
+   "slug": "litellm",
+   "name": "LiteLLM (BerriAI)",
+   "type": "A",
+   "route": "GitHub issue",
+   "page": "https://unclekfckfc.github.io/price/site/outreach/litellm.html",
+   "md": "https://raw.githubusercontent.com/unclekfckfc/unclekfckfc.github.io/main/price/site/outreach/litellm.md"
+  },
+  {
+   "slug": "portkey",
+   "name": "Portkey",
+   "type": "A",
+   "route": "GitHub issue / 官网",
+   "page": "https://unclekfckfc.github.io/price/site/outreach/portkey.html",
+   "md": "https://raw.githubusercontent.com/unclekfckfc/unclekfckfc.github.io/main/price/site/outreach/portkey.md"
+  },
+  {
+   "slug": "langfuse",
+   "name": "Langfuse",
+   "type": "A",
+   "route": "GitHub / 官网",
+   "page": "https://unclekfckfc.github.io/price/site/outreach/langfuse.html",
+   "md": "https://raw.githubusercontent.com/unclekfckfc/unclekfckfc.github.io/main/price/site/outreach/langfuse.md"
+  },
+  {
+   "slug": "helicone",
+   "name": "Helicone",
+   "type": "A",
+   "route": "GitHub / 官网",
+   "page": "https://unclekfckfc.github.io/price/site/outreach/helicone.html",
+   "md": "https://raw.githubusercontent.com/unclekfckfc/unclekfckfc.github.io/main/price/site/outreach/helicone.md"
+  },
+  {
+   "slug": "requesty",
+   "name": "Requesty",
+   "type": "A",
+   "route": "官网表单 / X",
+   "page": "https://unclekfckfc.github.io/price/site/outreach/requesty.html",
+   "md": "https://raw.githubusercontent.com/unclekfckfc/unclekfckfc.github.io/main/price/site/outreach/requesty.md"
+  }
+ ]
+}
