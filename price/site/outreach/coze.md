@@ -18,9 +18,7 @@
   全量快照：https://unclekfckfc.github.io/price/site/feed.json
   变动归档：https://unclekfckfc.github.io/price/site/changes/
 
-如果 扣子 / Coze 生态 里的价格提示现在是手工维护的，可以直接接这个源；也可以按你们的场景定制一页对比（选型页 / 成本说明页）。我可以先免费给一周的 diff，你看覆盖够不够再谈钱。
-
-需要样例的话回我一句，我把最近 7 天的 JSON 发过去。
+如果 扣子 / Coze 生态 里的价格提示现在是手工维护的，可以直接接这个源；也可以按你们的场景定制一页对比。我可以先免费给一周的 diff，你看覆盖够不够再谈钱。
 
 — ModelPrice
 

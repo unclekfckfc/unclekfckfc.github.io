@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Langfuse · 外联文案</title>
+<style>
+body{background:#0B0F14;color:#E6EDF7;font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:820px;margin:0 auto;padding:32px 20px}
+a{color:#5AB0FF;text-decoration:none}
+pre{white-space:pre-wrap;background:#0E141B;border:1px solid #1E2733;border-radius:10px;padding:16px;font:13px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace}
+.btn{display:inline-block;background:#1F6FEB;color:#fff;border:0;border-radius:8px;padding:9px 15px;font-size:14px;cursor:pointer;margin-right:10px}
+.meta{color:#8A99AC;font-size:13px;margin:6px 0 16px}
+</style></head><body>
+<p><a href="./">← 今日 5 家</a></p>
+<h1>Langfuse</h1>
+<p class="meta">优先级 A · 入口：GitHub / 官网 · 为什么找它：成本归因需要可信的价格来源</p>
+<p class="meta">生成于 2026-12-18，数据为当日真实值（473 个模型）</p>
+<button class="btn" onclick="cp()">复制主题+正文</button>
+<a class="btn" style="background:#238636" href="mailto:?subject=Daily%20price-change%20feed%20for%20473%20LLM%20APIs%20%28free%20to%20cite%29&body=Hi%20Langfuse%20team%2C%0A%0AI%20run%20unclekfckfc.github.io/price/site%20%E2%80%94%20a%20daily%20snapshot%20of%20list%20prices%20for%20473%20models%2C%20sourced%20from%20OpenRouter%27s%0Apublic%20API.%20Median%20paid%20input%20price%20today%20is%20%240.50/M.%0A%0AThe%20part%20that%20might%20be%20useful%3A%20a%20machine-readable%20change%20feed%2C%20not%20a%20scrape.%20Each%0Achange%20is%20published%20only%20after%20it%20still%20holds%20the%20next%20day%2C%20so%20hour-scale%20source%0Afluctuations%20don%27t%20show%20up%20as%20%22price%20drops%22.%0A%0A%20%20Feed%3A%20https%3A//unclekfckfc.github.io/price/site/feed.xml%20%20%20Snapshot%3A%20https%3A//unclekfckfc.github.io/price/site/feed.json%0A%20%20Change%20log%3A%20https%3A//unclekfckfc.github.io/price/site/changes/%20%20%20Machine%20summary%3A%20https%3A//unclekfckfc.github.io/price/site/llms.txt%0A%0AIf%20a%20price%20table%20inside%20Langfuse%20is%20still%20maintained%20by%20hand%2C%20I%20can%20supply%20a%20daily%0Adiff%20feed%20%28%24220/mo%29%20or%20a%20one-off%20comparison%20page%20%28%24420%29.%20Happy%20to%20send%20the%20last%0A7%20days%20of%20diffs%20first%2C%20free%2C%20so%20you%20can%20check%20coverage%20before%20paying.%0A%0A%E2%80%94%20ModelPrice%0A">用邮件客户端打开</a>
+<p class="meta" id="ok" style="color:#3FB950;display:none">已复制，粘贴到邮件或表单即可</p>
+<pre id="t">Subject: Daily price-change feed for 473 LLM APIs (free to cite)
+
+Hi Langfuse team,
+
+I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 473 models, sourced from OpenRouter&#x27;s
+public API. Median paid input price today is $0.50/M.
+
+The part that might be useful: a machine-readable change feed, not a scrape. Each
+change is published only after it still holds the next day, so hour-scale source
+fluctuations don&#x27;t show up as &quot;price drops&quot;.
+
+  Feed: https://unclekfckfc.github.io/price/site/feed.xml   Snapshot: https://unclekfckfc.github.io/price/site/feed.json
+  Change log: https://unclekfckfc.github.io/price/site/changes/   Machine summary: https://unclekfckfc.github.io/price/site/llms.txt
+
+If a price table inside Langfuse is still maintained by hand, I can supply a daily
+diff feed ($220/mo) or a one-off comparison page ($420). Happy to send the last
+7 days of diffs first, free, so you can check coverage before paying.
+
+— ModelPrice
+</pre>
+<script>
+function cp(){navigator.clipboard.writeText(document.getElementById('t').textContent)
+ .then(function(){document.getElementById('ok').style.display='block';});}
+</script>
+</body></html>
