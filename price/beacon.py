@@ -42,7 +42,7 @@ FOOT = ('<div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{PREFIX}/stats/">访问数据</a></div>')
 
 SUB = """<div data-sub="form" style="margin:26px 0 0;padding:16px 18px;border:1px solid #1E2733;border-radius:10px;background:#0E141C">
-<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">每周一封「谁涨价了」：473 个模型的价格变更摘要，免费</div>
+<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">价格真变了才发一封，多数日子没有；也可以只订阅 RSS，不用留邮箱</div>
 <form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
 <input id="sube" type="email" required placeholder="you@example.com" style="flex:1 1 220px;padding:9px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0A0F16;color:#E6EDF6;font-size:14px">
 <button type="submit" style="padding:9px 16px;border-radius:8px;border:0;background:#2563EB;color:#fff;font-size:14px;cursor:pointer">订阅</button>

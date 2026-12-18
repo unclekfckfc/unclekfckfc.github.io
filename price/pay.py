@@ -31,7 +31,7 @@ AFDIAN = os.environ.get('AFDIAN_URL', 'https://afdian.com/a/ai-model-prices').st
 TIERS = [
     ('数据授权', '¥68', '月', 'PAY_URL_DATA',
      ['每日更新的 CSV / JSON 价目表（473 个模型，链接不变）',
-      '每周变更摘要：本周谁涨价、谁降价、幅度多少',
+      '变更摘要（价格真变了才发，多数日子没有）：本周谁涨价、谁降价、幅度多少',
       '可商用（CC BY 4.0）；不转售原始数据',
       '按月起停，未使用天数按比例退'], '数据授权'),
     ('定制对比 / 内容共建', '$420', '篇', 'PAY_URL_CUSTOM',
@@ -113,7 +113,7 @@ def build_subscribe():
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>订阅 AI 模型价格表 · 免费 CSV / ¥68 每月变更摘要</title>
-<meta name="description" content="473 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含每周变更摘要与定制导出。变更只在次日复核通过后发布。">
+<meta name="description" content="473 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含变更摘要与定制导出。变更只在次日复核通过后发布。">
 <link rel="canonical" href="{SITE}/subscribe/">
 </head><body style="{DARK}">
 <p><a style="{A}" href="{BASE}/">← 返回价格库</a></p>
@@ -133,7 +133,7 @@ def build_subscribe():
 <div style="{CARD}">
 <strong style="font-size:17px">二、¥68/月 订阅</strong>
 <ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
-<li>每周变更摘要：本周谁涨价、谁降价、幅度多少</li>
+<li>变更摘要（价格真变了才发，多数日子没有）：本周谁涨价、谁降价、幅度多少</li>
 <li>定制导出：按你的字段和口径出表，48 小时内交付</li>
 <li>退款：首次付款 7 天内按未使用天数全额退，不需要理由</li>
 </ul>
@@ -185,7 +185,7 @@ def main():
 <ul style="color:#C6D2E1">
 <li>在线支付（爱发电）：付款成功即刻生效，交付就是页面上那份固定 CSV / JSON 地址，链接不变，随时取。</li>
 <li>人工开具：收到付款链接当天完成支付，24 小时内开通；对公转账以到账为准。</li>
-<li>开通内容：每日更新的 CSV / JSON 价目表 + 每周变更摘要（发在你的订阅动态里）。</li>
+<li>开通内容：每日更新的 CSV / JSON 价目表 + 变更摘要（价格真变了才发；发在你的订阅动态里）。</li>
 <li>退款：首次付款 7 天内不满意，按未使用天数全额退，不需要理由。</li>
 </ul>
 <h2>不会发生的事</h2>
