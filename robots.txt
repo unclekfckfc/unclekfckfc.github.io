@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://unclekfckfc.github.io/sitemap.xml
+Sitemap: https://unclekfckfc.github.io/price/site/sitemap.xml
+Sitemap: https://unclekfckfc.github.io/audit-sitemap.xml
