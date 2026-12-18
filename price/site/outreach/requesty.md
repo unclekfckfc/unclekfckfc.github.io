@@ -6,11 +6,11 @@
 - 生成时间：2026-12-18
 
 ```
-Subject: Daily price-change feed for 473 LLM APIs (free to cite)
+Subject: Daily price-change feed for 472 LLM APIs (free to cite)
 
 Hi Requesty team,
 
-I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 473 models, sourced from OpenRouter's
+I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 472 models, sourced from OpenRouter's
 public API. Median paid input price today is $0.50/M.
 
 The part that might be useful: a machine-readable change feed, not a scrape. Each
