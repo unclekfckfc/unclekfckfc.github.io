@@ -1,18 +1,18 @@
 {
- "updated_at": "2026-12-18 16:10",
+ "updated_at": "2026-12-18 19:34",
  "today": {
   "d": "2026-12-18",
-  "views": 33,
-  "visitors": 11
+  "views": 46,
+  "visitors": 19
  },
  "days": 1,
- "total_views": 33,
+ "total_views": 46,
  "total_visitors_note": "visitors 为日内独立访客号之和，跨日不去重",
  "series": [
   {
    "d": "2026-12-18",
-   "views": 33,
-   "visitors": 11
+   "views": 46,
+   "visitors": 19
   }
  ]
 }

@@ -7,12 +7,12 @@
 </head><body style="background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,Segoe UI,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px">
 <p><a style="color:#5AB0FF;text-decoration:none" href="/price/site/">← 返回价格库</a></p>
 <h1>付款</h1>
-<p>价格是公开的，不用谈。数据每天 2026-12-18 16:10 更新，当前 472 个模型。三档都是固定金额，付款前可以先要样例。</p>
+<p>价格是公开的，不用谈。数据每天 2026-12-18 19:33 更新，当前 472 个模型。三档都是固定金额，付款前可以先要样例。</p>
 <div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
 <strong style="font-size:17px">数据授权</strong>
 <span style="font-size:22px;font-weight:600">¥68<span style="font-size:13px;color:#8A99AC">/月</span></span></div>
-<ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1"><li>每日更新的 CSV / JSON 价目表（473 个模型，链接不变）</li><li>每周变更摘要：本周谁涨价、谁降价、幅度多少</li><li>可商用（CC BY 4.0）；不转售原始数据</li><li>按月起停，未使用天数按比例退</li></ul>
+<ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1"><li>每日更新的 CSV / JSON 价目表（473 个模型，链接不变）</li><li>变更摘要（价格真变了才发，多数日子没有）：本周谁涨价、谁降价、幅度多少</li><li>可商用（CC BY 4.0）；不转售原始数据</li><li>按月起停，未使用天数按比例退</li></ul>
 <p style="margin:0 0 12px;color:#8A99AC;font-size:13px">在线支付：爱发电（微信 / 支付宝），付款即刻生效，链接不变</p>
 <a style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px" href="https://afdian.com/a/ai-model-prices">在线支付 ¥68</a></div><div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
@@ -31,7 +31,7 @@
 <ul style="color:#C6D2E1">
 <li>在线支付（爱发电）：付款成功即刻生效，交付就是页面上那份固定 CSV / JSON 地址，链接不变，随时取。</li>
 <li>人工开具：收到付款链接当天完成支付，24 小时内开通；对公转账以到账为准。</li>
-<li>开通内容：每日更新的 CSV / JSON 价目表 + 每周变更摘要（发在你的订阅动态里）。</li>
+<li>开通内容：每日更新的 CSV / JSON 价目表 + 变更摘要（价格真变了才发；发在你的订阅动态里）。</li>
 <li>退款：首次付款 7 天内不满意，按未使用天数全额退，不需要理由。</li>
 </ul>
 <h2>不会发生的事</h2>
@@ -50,7 +50,7 @@ fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.co
 headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify(b)}).catch(function(){});
 }catch(e){}})();</script><div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top:1px solid #1E2733;color:#8A99AC;font-size:13px"><a style="color:#5AB0FF;text-decoration:none" href="/price/site/subscribe/">订阅每日变更 ¥68/月</a> · <a style="color:#5AB0FF;text-decoration:none" href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv">免费 CSV</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/data.html">字段与接口</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/stats/">访问数据</a></div><div data-sub="form" style="margin:26px 0 0;padding:16px 18px;border:1px solid #1E2733;border-radius:10px;background:#0E141C">
-<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">每周一封「谁涨价了」：473 个模型的价格变更摘要，免费</div>
+<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">价格真变了才发一封，多数日子没有；也可以只订阅 RSS，不用留邮箱</div>
 <form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
 <input id="sube" type="email" required placeholder="you@example.com" style="flex:1 1 220px;padding:9px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0A0F16;color:#E6EDF6;font-size:14px">
 <button type="submit" style="padding:9px 16px;border-radius:8px;border:0;background:#2563EB;color:#fff;font-size:14px;cursor:pointer">订阅</button>
