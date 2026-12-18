@@ -6,7 +6,7 @@
 - 抓取日期（北京时间）：2026-12-18
 - 模型数：472
 - 付费模型输入价中位数：$0.50 / 百万 token
-- 最低输入价：$0.0200 / 百万 token
+- 最低输入价：$0.0210 / 百万 token
 
 ## 数据入口
 - [全量快照 JSON](https://unclekfckfc.github.io/price/site/feed.json)：472 条，含 input/output 单价、上下文长度、厂商
@@ -29,7 +29,6 @@
 - 联系：330190191@qq.com　下单：[order](https://unclekfckfc.github.io/price/site/order.html)
 
 ## 当前最低价的 20 个模型（输入价，美元/百万 token）
-- Qwen: Qwen4 35B A3B（qwen）：$0.0200 /M，输出 $0.1500 /M，上下文 1048576
 - inclusionAI: Ling 3.0 Flash（inclusionai）：$0.0210 /M，输出 $0.0630 /M，上下文 262144
 - Z.ai: GLM 5.3 Flash (batch)（z-ai）：$0.0230 /M，输出 $0.0680 /M，上下文 1048576
 - OpenAI: gpt-oss-20b (batch)（openai）：$0.0240 /M，输出 $0.1120 /M，上下文 131072
@@ -49,3 +48,4 @@
 - Qwen: Qwen4 35B A3B (TEE)（qwen）：$0.0360 /M，输出 $0.2200 /M，上下文 1048576
 - Cohere: Command R7B (12-2024)（cohere）：$0.0375 /M，输出 $0.1500 /M，上下文 128000
 - ScaleDown: Summarize（scaledown）：$0.0400 /M，输出 $0.0000 /M，上下文 1000000
+- ScaleDown: Extract（scaledown）：$0.0400 /M，输出 $0.0000 /M，上下文 1000000
