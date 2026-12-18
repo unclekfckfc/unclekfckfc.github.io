@@ -1,11 +1,14 @@
 {
   "schema": "llm-cost-answers-v1",
+  "generated_at": "2026-12-18T13:41:07Z",
   "as_of": "2026-12-18",
+  "generator": ".github/workflows/answers-daily.yml",
   "dataset": {
-    "models": 473,
-    "with_input_and_output_price": 445,
-    "context_ge_100k": 416,
+    "models": 472,
+    "with_input_and_output_price": 444,
+    "context_ge_100k": 415,
     "price_unit": "USD per 1M tokens",
+    "monthly_basis": "100M tokens per month, split by input:output mix",
     "source": "OpenRouter public pricing; daily rebuild",
     "csv": "https://github.com/unclekfckfc/ai-model-prices/raw/main/data/models.csv",
     "api": "https://unclekfckfc.github.io/price/site/api/v1/models.json"
@@ -13,33 +16,32 @@
   "answers": [
     {
       "q": "How much does 100 million tokens per month cost?",
-      "a": "Depends on input/output mix. Median monthly cost is $76.50 for a 9:1 retrieval mix, $105.60 for 7:3 chat, $174.78 for 3:7 long-form generation. Cheapest observed is $2.52 (9:1) with a flash-tier model.",
-      "numbers": {"mix_9_1_median": 76.5, "mix_7_3_median": 105.6, "mix_3_7_median": 174.78, "cheapest_9_1": 2.52}
+      "a": "Depends on the input/output mix. Median monthly cost is $70.25 for a 9:1 retrieval mix, $99.75 for 7:3 chat, $166.75 for 3:7 long-form generation. Cheapest observed is $2.52.",
+      "numbers": {
+        "mix_9_1_median": 70.25,
+        "mix_7_3_median": 99.75,
+        "mix_3_7_median": 166.75,
+        "cheapest_9_1": 2.52
+      }
     },
     {
       "q": "Why do two models with similar headline prices produce very different bills?",
-      "a": "Because pricing has two numbers. Across 445 models the output/input ratio ranges from 1.00 to 82.81 with a median of 5.00. Output-heavy workloads are dominated by the ratio, not the input price.",
-      "numbers": {"ratio_min": 1.0, "ratio_max": 82.8125, "ratio_median": 5.0}
-    },
-    {
-      "q": "Can a cheap model replace a flagship model directly?",
-      "a": "Not wholesale. Tiering is safer: keep judgement-heavy calls on the flagship, move the rest down. Example: $440.00 flagship-only becomes $144.53 at 70/30 routing (-67.2%) or $17.90 fully on a flash tier (-95.9%).",
-      "numbers": {"flagship": 440.0, "routed_70_30": 144.53, "flash_all": 17.9}
-    },
-    {
-      "q": "Is batch pricing worth the latency?",
-      "a": "Yes for offline work, at roughly half price ($440.00 to $220.00 on the same volume). No for interactive paths.",
-      "numbers": {"realtime": 440.0, "batch": 220.0}
+      "a": "Because pricing has two numbers. Across 444 models the output/input multiplier ranges from 1.00 to 82.81 with a median of 5.00. Output-heavy workloads are dominated by the multiplier, not the input price.",
+      "numbers": {
+        "ratio_min": 1.0,
+        "ratio_max": 82.8125,
+        "ratio_median": 5.0,
+        "ratio_min_model": "mistralai/ministral-8b-2512:batch",
+        "ratio_max_model": "moonshotai/kimi-k3"
+      }
     },
     {
       "q": "Why do long-context (100k+) calls get expensive?",
-      "a": "Cost grows linearly with input tokens and long-context workloads usually carry 10x more input than output. 416 of 473 models expose >=100k context; the fix is carrying less context, not switching models.",
-      "numbers": {"models_context_ge_100k": 416}
-    },
-    {
-      "q": "How do I tell whether my LLM bill has waste?",
-      "a": "Check three ratios before prices: retry rate, output share, and unused input volume. Retries are duplicate spend; high output share often means a flagship model is doing formatting; oversized context is the easiest cut.",
-      "numbers": {}
+      "a": "Cost grows linearly with input tokens, and long-context workloads usually carry far more input than output. 415 of 472 models expose >=100k context; the fix is carrying less context, not switching models.",
+      "numbers": {
+        "models_context_ge_100k": 415,
+        "models_total": 472
+      }
     }
   ],
   "pages": {
