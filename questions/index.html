@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 模型成本：6 个最常被问的问题（带真实数字）</title>
 <meta name="description" content="月 1 亿 token 多少钱？为什么两个模型看着同价账单差一倍？便宜模型能直接替旗舰吗？用 473 个模型的挂牌价逐个算。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"月 1 亿 token 到底多少钱？","acceptedAnswer":{"@type":"Answer","text":"取决于输入输出结构。9:1 检索问答中位 $76.50，7:3 对话 $105.60，3:7 长文生成 $174.78；最便宜的观察到 $2.52。"}},
+    {"@type":"Question","name":"为什么两个看着同价的模型账单差一倍？","acceptedAnswer":{"@type":"Answer","text":"定价是输入价和输出价两个数。445 个模型的输出/输入倍率从 1.00 到 82.81，中位 5.00；输出占比高的负载由倍率主导。"}},
+    {"@type":"Question","name":"便宜的模型能直接替旗舰吗？","acceptedAnswer":{"@type":"Answer","text":"不能整体替，分层更安全：月 1 亿 token、7:3 结构下，全走旗舰 $440.00，70/30 分层路由 $144.53（省 67.2%），全换 flas 档 $17.90（省 95.9%）。"}},
+    {"@type":"Question","name":"batch 折扣值不值得等？","acceptedAnswer":{"@type":"Answer","text":"大约是半价（$440.00 → $220.00），适合可等 24 小时的离线任务，不适合交互式路径。"}},
+    {"@type":"Question","name":"长上下文（100k+）为什么贵？","acceptedAnswer":{"@type":"Answer","text":"成本随输入 token 线性增长，而长上下文场景输入常是输出的 10 倍以上。473 个模型里 416 个上下文 ≥ 100k，解法是少携带而不是换模型。"}},
+    {"@type":"Question","name":"怎么判断我的账单有没有浪费？","acceptedAnswer":{"@type":"Answer","text":"先看重试率、输出占比、不活跃调用的输入量三个比例；重试高是重复消费，输出占比异常高常是旗舰在做格式化，上下文携带过度最容易砍。"}}
+  ]
+}
+</script>
 <style>
 :root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF}
 *{box-sizing:border-box}
@@ -45,7 +59,7 @@ a{color:var(--blue);text-decoration:none}
 
 <h2>3. 便宜的模型能直接替旗舰吗？</h2>
 <div class="ans">不能直接替，但可以分层：把「不需要判断」的调用换下去，通常能省 60-70%。</div>
-<p>样例：月 1 亿 token、输入输出 7:3，全走旗舰 $440.00；flas 档 $17.90（省 95.9%）；70/30 分层路由 $144.53（省 67.2%）。分层比「全换」安全得多——保不住质量的那部分仍在旗舰上。</p>
+<p>样例：月 1 亿 token、输入输出 7:3，全走旗舰 $440.00；flash 档 $17.90（省 95.9%）；70/30 分层路由 $144.53（省 67.2%）。分层比「全换」安全得多——保不住质量的那部分仍在旗舰上。</p>
 
 <h2>4. batch 折扣值不值得等？</h2>
 <div class="ans">看延迟容忍度：同样的量，batch 是半价（$440 → $220），代价是不能实时。</div>
@@ -63,7 +77,7 @@ a{color:var(--blue);text-decoration:none}
 <li>输入量远大于业务量：上下文携带过度，这部分最容易砍。</li>
 </ul>
 
-<p class="small" style="margin-top:26px">自己算：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=questions">填你的月输入/输出 token</a> · 需要有人帮你逐条拆：<a href="https://unclekfckfc.github.io/audit/">报价与交付</a></p>
+<p class="small" style="margin-top:26px">自己算：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=questions">填你的月输入/输出 token</a> · 需要有人帮你逐条拆：<a href="https://unclekfckfc.github.io/audit/">报价与交付</a> · 机器可读版本：<a href="https://unclekfckfc.github.io/answers.json">answers.json</a></p>
 
 <div class="foot">
 数据：473 个模型、每日重建的挂牌价 · <a href="https://github.com/unclekfckfc/ai-model-prices">数据集仓库</a> · <a href="https://unclekfckfc.github.io/price/site/">站点首页</a>
