@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型成本：四个具体问题，四个可复算的答案</title>
+<meta name="description" content="50 万 token 多少钱、输入价最便宜是谁、输出价最贵是谁、哪些模型支持 100 万上下文。每页一个问句，数字可自己复算。">
+<style>
+:root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:52px 20px 70px}
+h1{font-size:26px;line-height:1.4;margin:0 0 10px}
+.lead{color:var(--dim);margin:0 0 26px}
+a.item{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;color:var(--tx);text-decoration:none}
+a.item b{display:block;font-size:16px;margin-bottom:4px}
+a.item span{color:var(--dim);font-size:14px}
+.small{font-size:13px;color:var(--dim);margin-top:24px}
+.x{color:var(--blue);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>四个具体问题，四个能自己复算的答案</h1>
+<p class="lead">数据：472 个模型的公开挂牌价，每日重建。单价单位美元/百万 token；只统计输入价与输出价都大于 0 的 444 个。</p>
+
+<a class="item" href="https://unclekfckfc.github.io/q/50w-tokens/"><b>每月 50 万 token 要多少钱？</b><span>7:3 结构下中位 $0.50；最便宜 $0.01，最贵 $37.50。</span></a>
+
+<a class="item" href="https://unclekfckfc.github.io/q/cheapest-input/"><b>输入价最便宜的模型是哪个？</b><span>Ling 3.0 Flash $0.021；但它只在 9:1 结构下最便宜，3:7 会输给 Mistral Nemo。</span></a>
+
+<a class="item" href="https://unclekfckfc.github.io/q/most-expensive-output/"><b>输出价最贵的模型是谁？</b><span>gpt-5.4-pro / 5.5-pro，输出 $180；月 1 亿 token、3:7 结构下 $13,500。</span></a>
+
+<a class="item" href="https://unclekfckfc.github.io/q/1m-context/"><b>哪些模型支持 100 万上下文？</b><span>242 / 472；但每次塞 100 万 token 的月成本可以从 $210 到 $300,000。</span></a>
+
+<p class="small">更多：<a class="x" href="https://unclekfckfc.github.io/questions/">6 个常见成本问题</a> · <a class="x" href="https://unclekfckfc.github.io/price/site/calculator.html?src=ql">计算器</a> · <a class="x" href="https://unclekfckfc.github.io/answers.json">answers.json</a> · <a class="x" href="https://unclekfckfc.github.io/audit/">成本体检报价</a></p>
+</div>
+</body>
+</html>
