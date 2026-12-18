@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """给每个页面注入统计 + 页脚订阅入口 + 结构化数据，并在构建时抓回真实访问数。
 
-- 只记 path / referrer 主机名 / UA 截断 / 本地随机访客号；不种 cookie、不取 IP、不取账号。
+- 只记 path / 来源（优先 ?src= 参数，其次 referrer 主机名）/ UA 截断 / 本地随机访客号；不种 cookie、不取 IP、不取账号。
 - 数据落在自家 Supabase（cn-beijing），anon key 只允许 insert，读不到明细。
 - 构建时读聚合视图 hits_daily，写 dist/stats.json 与 dist/stats/index.html。
 - 页脚订阅入口每个页面出现一次（标记 data-foot="sub"）；邮件订阅表单每页一次（标记 data-sub="form"）。
@@ -27,7 +27,7 @@ CSV = 'https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/m
 BEACON = f"""<script {MARK}>(function(){{try{{
 var k='pv_sid',s=localStorage.getItem(k);
 if(!s){{s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,s);}}
-var r='';try{{r=document.referrer?new URL(document.referrer).hostname:'';}}catch(e){{}}
+var r='';try{{var q=(new URLSearchParams(location.search).get('src')||'').slice(0,40);r=q||(document.referrer?new URL(document.referrer).hostname:'');}}catch(e){{}}
 var b={{path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120),sid:s}};
 fetch('{BASE}/rest/v1/pageviews',{{method:'POST',keepalive:true,
 headers:{{'apikey':'{KEY}','Authorization':'Bearer {KEY}','Content-Type':'application/json','Prefer':'return=minimal'}},
@@ -53,7 +53,7 @@ SUB = """<div data-sub="form" style="margin:26px 0 0;padding:16px 18px;border:1p
 f.addEventListener('submit',function(e){e.preventDefault();
 var i=document.getElementById('sube'),m=document.getElementById('subm');var v=(i.value||'').trim();
 if(!v||v.indexOf('@')<1){m.textContent='邮箱格式不对';return;}
-var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(x){}
+var r='';try{var q=(new URLSearchParams(location.search).get('src')||'').slice(0,40);r=q||(document.referrer?new URL(document.referrer).hostname:'');}catch(x){}
 fetch('__BASE__/rest/v1/subscribers',{method:'POST',keepalive:true,
 headers:{'apikey':'__KEY__','Authorization':'Bearer __KEY__','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
