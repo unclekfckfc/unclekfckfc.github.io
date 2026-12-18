@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每月 50 万 token 要多少钱？按 472 个模型现算</title>
+<meta name="description" content="50 万 token/月、输入输出 7:3 时，472 个模型的中位月成本是 $0.50；最便宜 $0.01，最贵 $37.50。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"每月 50 万 token 要多少钱？","acceptedAnswer":{"@type":"Answer","text":"输入输出 7:3 时，472 个模型的中位月成本是 $0.50；最便宜 $0.01，最贵 $37.50。同样 50 万 token，9:1 结构约 $0.35，3:7 约 $0.83。"}}]}
+</script>
+<style>
+:root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 70px}
+h1{font-size:26px;line-height:1.4;margin:0 0 8px}
+h2{font-size:17px;margin:32px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.lead{color:var(--dim);margin:0 0 20px}
+.ans{background:var(--card);border-left:3px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--dim);font-weight:500}
+a{color:var(--blue);text-decoration:none}
+.small{font-size:13px;color:var(--dim)}
+code{background:#0A0F16;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>每月 50 万 token 要多少钱？</h1>
+<p class="lead">口径：472 个模型的公开挂牌价，只统计输入与输出价都大于 0 的 444 个；单价单位美元/百万 token。</p>
+
+<div class="ans">输入输出 <b>7:3</b> 时，中位月成本 <b>$0.50</b>；最便宜 <b>$0.01</b>，最贵 <b>$37.50</b>。</div>
+
+<h2>同样 50 万 token，结构不同差多少</h2>
+<table>
+<tr><th>用量结构</th><th>中位月成本</th></tr>
+<tr><td>检索问答 9:1</td><td>$0.35</td></tr>
+<tr><td>对话 7:3</td><td>$0.50</td></tr>
+<tr><td>长文生成 3:7</td><td>$0.83</td></tr>
+</table>
+<p>算法：成本 = 输入量（百万）× 输入价 + 输出量（百万）× 输出价。50 万 token 即 0.5 百万，7:3 就是 0.35 × 输入价 + 0.15 × 输出价。</p>
+
+<h2>为什么这个数字小得不像真的</h2>
+<p>50 万 token 在今天的市场里确实很便宜——中位模型大约 1 美元/百万 token，50 万就是半美元。如果你的账单远超这个数，通常是三件事之一：单次请求携带了大量重复上下文、用了输出价很高的旗舰模型、或者重试率过高。真正把账单拉上去的不是「token 多」，而是「每百万 token 多少钱 × 白白重复了多少」。</p>
+
+<p class="small">按你自己的量算：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=q50w">计算器</a> · 更多问题：<a href="https://unclekfckfc.github.io/questions/">6 个常见成本问题</a> · 机器可读：<a href="https://unclekfckfc.github.io/answers.json">answers.json</a></p>
+<p class="small">数据每日重建；不含商务折扣、缓存命中价、阶梯价、batch 折扣。</p>
+</div>
+</body>
+</html>
