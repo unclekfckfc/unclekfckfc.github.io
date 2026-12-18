@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>输入价最便宜的 AI 模型是哪个？附一个反例</title>
+<meta name="description" content="输入价最低是 Ling 3.0 Flash 的 $0.021/百万 token；但按月 1 亿 token、3:7 结构算总价，它会输给输入价更贵的 Mistral Nemo。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"输入价最便宜的 AI 模型是哪个？","acceptedAnswer":{"@type":"Answer","text":"在 444 个双边定价模型中，Ling 3.0 Flash 输入价最低，为 $0.021/百万 token；但总成本取决于输出价与你的输入输出结构，例如 3:7 结构下 Mistral Nemo（$0.029/$0.03）的总价反而更低。"}}]}
+</script>
+<style>
+:root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 70px}
+h1{font-size:26px;line-height:1.4;margin:0 0 8px}
+h2{font-size:17px;margin:32px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.lead{color:var(--dim);margin:0 0 20px}
+.ans{background:var(--card);border-left:3px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--dim);font-weight:500}
+a{color:var(--blue);text-decoration:none}
+.small{font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>输入价最便宜的 AI 模型是哪个？</h1>
+<p class="lead">从 444 个同时有输入价与输出价的挂牌模型里排，单位美元/百万 token。</p>
+
+<div class="ans">输入价最低是 <b>Ling 3.0 Flash（$0.021）</b>。但它只在「几乎全是输入」的负载里最便宜；一旦输出变多，它会输给输入价更贵的 Mistral Nemo。</div>
+
+<h2>输入价最低的 5 个</h2>
+<table>
+<tr><th>模型</th><th>输入价</th><th>输出价</th></tr>
+<tr><td>Ling 3.0 Flash</td><td>$0.021</td><td>$0.063</td></tr>
+<tr><td>GLM-5.3 Flash（batch）</td><td>$0.023</td><td>$0.068</td></tr>
+<tr><td>gpt-oss-20b（batch）</td><td>$0.024</td><td>$0.112</td></tr>
+<tr><td>Inkling 2 Mini</td><td>$0.02475</td><td>$0.099</td></tr>
+<tr><td>Mistral Nemo</td><td>$0.029</td><td>$0.03</td></tr>
+</table>
+
+<h2>反例：输入排第一的，总价不一定最低</h2>
+<p>月 1 亿 token，两种结构对比（成本 = 百万输入量 × 输入价 + 百万输出量 × 输出价）：</p>
+<table>
+<tr><th>结构</th><th>Ling 3.0 Flash</th><th>Mistral Nemo</th></tr>
+<tr><td>9:1（检索）</td><td>$2.52</td><td>$2.91</td></tr>
+<tr><td>3:7（长文生成）</td><td>$5.04</td><td>$2.97</td></tr>
+</table>
+<p>Ling 的输入价便宜 27%，但输出价是 Nemo 的 2.1 倍。当输出占到七成时，这点输入优势被输出价吃掉了，总价反而贵 70%。</p>
+<p>所以正确的问题不是「哪个模型输入最便宜」，而是「我的输入输出比例是多少，哪个模型在这比例下总价最低」。</p>
+
+<p class="small">按自己的比例算：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=qinput">计算器</a> · <a href="https://unclekfckfc.github.io/questions/">6 个常见成本问题</a> · <a href="https://unclekfckfc.github.io/answers.json">answers.json</a></p>
+<p class="small">数据每日重建；不含商务折扣、缓存命中价、阶梯价。batch 版价格已单独标注。</p>
+</div>
+</body>
+</html>
