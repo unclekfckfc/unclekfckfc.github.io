@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型成本：6 个最常被问的问题（带真实数字）</title>
+<meta name="description" content="月 1 亿 token 多少钱？为什么两个模型看着同价账单差一倍？便宜模型能直接替旗舰吗？用 473 个模型的挂牌价逐个算。">
+<style>
+:root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:52px 20px 80px}
+h1{font-size:28px;line-height:1.4;margin:0 0 10px}
+h2{font-size:18px;margin:38px 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+p{margin:9px 0}
+.lead{color:var(--dim);margin:0 0 24px}
+.ans{background:var(--card);border-left:3px solid var(--blue);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--dim);font-weight:500}
+a{color:var(--blue);text-decoration:none}
+.small{font-size:13px;color:var(--dim)}
+.foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>AI 模型成本：6 个最常被问的问题</h1>
+<p class="lead">全部用 473 个模型的挂牌价现算，口径：成本 = 输入量 × 输入价 + 输出量 × 输出价，单位美元/百万 token。</p>
+
+<h2>1. 月 1 亿 token 到底多少钱？</h2>
+<div class="ans">同样 1 亿 token，中位成本从 <b>$76.50</b> 到 <b>$174.78</b>，最便宜的能到 <b>$2.52</b>。差一个量级。</div>
+<table>
+<tr><th>用量结构</th><th>最便宜的模型</th><th>月成本</th><th>中位成本</th></tr>
+<tr><td>检索问答 9:1</td><td>Ling 3.0 Flash</td><td>$2.52</td><td>$76.50</td></tr>
+<tr><td>对话 7:3</td><td>Mistral Nemo</td><td>$2.93</td><td>$105.60</td></tr>
+<tr><td>长文生成 3:7</td><td>Mistral Nemo</td><td>$2.97</td><td>$174.78</td></tr>
+</table>
+<p class="small">所以「1 亿 token 多少钱」没有单一答案，先确定你的输出占比。</p>
+
+<h2>2. 为什么两个看着同价的模型，账单差一倍？</h2>
+<div class="ans">因为定价是输入价和输出价两个数，倍率能从 <b>1.00</b> 到 <b>82.81</b>，中位 <b>5.00</b>。</div>
+<p>445 个同时有输入价和输出价的模型里，输出÷输入的倍率分布极宽：Gemma 2 27B、Llama 3.1 70B 是 1.00（输入输出同价）；Kimi Latest 是 82.81（输入 $0.192、输出 $15.90）。如果你的负载输出占比高，倍率高的模型会先死。</p>
+
+<h2>3. 便宜的模型能直接替旗舰吗？</h2>
+<div class="ans">不能直接替，但可以分层：把「不需要判断」的调用换下去，通常能省 60-70%。</div>
+<p>样例：月 1 亿 token、输入输出 7:3，全走旗舰 $440.00；flas 档 $17.90（省 95.9%）；70/30 分层路由 $144.53（省 67.2%）。分层比「全换」安全得多——保不住质量的那部分仍在旗舰上。</p>
+
+<h2>4. batch 折扣值不值得等？</h2>
+<div class="ans">看延迟容忍度：同样的量，batch 是半价（$440 → $220），代价是不能实时。</div>
+<p>适合离线任务：批量分类、文档摘要、回填历史数据。不适合客服、交互式代码补全。把「可以等 24 小时」的调用拆出去，是性价比最高的一步，因为它不改变模型、不承担质量风险。</p>
+
+<h2>5. 长上下文（100k+）为什么贵？</h2>
+<div class="ans">因为成本随输入 token 线性涨，而长上下文场景的输入通常是输出的 10 倍以上。</div>
+<p>473 个模型里有 416 个上下文 ≥ 100k。一个每次带 5 万 token 历史的对话，即使单价便宜，累计输入量也很快就会吃掉预算。优化方向不是换模型，是减少重复携带：只留摘要 + 可回查的指针。</p>
+
+<h2>6. 怎么判断我的账单有没有浪费？</h2>
+<div class="ans">先看三个比例，再看单价：重试率、输出占比、不活跃调用的输入量。</div>
+<ul>
+<li>重试率高：钱花在重复请求上，不是模型贵；</li>
+<li>输出占比异常高：可能在用旗舰模型做格式化、提取这类不需要推理的活；</li>
+<li>输入量远大于业务量：上下文携带过度，这部分最容易砍。</li>
+</ul>
+
+<p class="small" style="margin-top:26px">自己算：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=questions">填你的月输入/输出 token</a> · 需要有人帮你逐条拆：<a href="https://unclekfckfc.github.io/audit/">报价与交付</a></p>
+
+<div class="foot">
+数据：473 个模型、每日重建的挂牌价 · <a href="https://github.com/unclekfckfc/ai-model-prices">数据集仓库</a> · <a href="https://unclekfckfc.github.io/price/site/">站点首页</a>
+</div>
+
+</div>
+</body>
+</html>
