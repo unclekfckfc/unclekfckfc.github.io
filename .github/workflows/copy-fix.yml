@@ -1,0 +1,61 @@
+name: copy-fix
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/copy-fix.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch copy
+        run: |
+          python3 - <<'EOF'
+          pairs = {
+            'price/pay.py': [
+              ("每周变更摘要：本周谁涨价、谁降价、幅度多少",
+               "变更摘要（价格真变了才发，多数日子没有）：本周谁涨价、谁降价、幅度多少"),
+              ("¥68/月 订阅含每周变更摘要与定制导出",
+               "¥68/月 订阅含变更摘要与定制导出"),
+              ("每周变更摘要（发在你的订阅动态里）",
+               "变更摘要（价格真变了才发；发在你的订阅动态里）"),
+            ],
+            'price/beacon.py': [
+              ("每周一封「谁涨价了」：473 个模型的价格变更摘要，免费",
+               "价格真变了才发一封，多数日子没有；也可以只订阅 RSS，不用留邮箱"),
+            ],
+          }
+          n = 0
+          for p, reps in pairs.items():
+              s = open(p, encoding='utf-8').read()
+              for a, b in reps:
+                  if a in s:
+                      s = s.replace(a, b)
+                      n += 1
+              open(p, 'w', encoding='utf-8').write(s)
+          print('replacements', n)
+          EOF
+          git diff --stat
+
+      - name: Commit and dispatch rebuild
+        run: |
+          git config user.name price-bot
+          git config user.email price-bot@users.noreply.github.com
+          if git diff --quiet; then echo nothing-to-do; exit 0; fi
+          git add price/pay.py price/beacon.py
+          git commit -m "copy: 去掉无法兑现的每周摘要承诺"
+          git push
+          sleep 8
+          curl -sS -X POST \
+            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/build-price.yml/dispatches" \
+            -d '{"ref":"main"}' -o /dev/null -w 'dispatch %{http_code}\n'
