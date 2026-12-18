@@ -8,6 +8,7 @@
 - 页脚订阅入口选定每个页面都出现一次（标记 data-foot="sub"），补上“只在首屏一处”的单一入口。
 - 模型页补结构化数据：Product.offers 带 priceSpecification（每 1M token 的单价）+ FAQPage，
   让价格成为搜索引擎与 AI 可解析的事实，而不是只给人看的表格。
+- 数据页补 Dataset 结构化数据，进 Google Dataset Search 这类数据集索引。
 """
 import json, os, re, urllib.request
 from urllib.parse import urlparse
@@ -141,6 +142,40 @@ def schema():
     return n
 
 
+def dataset_schema():
+    """给数据页补 Dataset 结构化数据，进 Google Dataset Search 这类数据集索引。"""
+    p = os.path.join(DIST, 'data.html')
+    if not os.path.exists(p):
+        return 0
+    s = open(p, encoding='utf-8').read()
+    if 'data-schema="dataset"' in s or '</body>' not in s:
+        return 0
+    ms = _models()
+    today = __import__('datetime').datetime.now(
+        __import__('datetime').timezone(__import__('datetime').timedelta(hours=8))).strftime('%Y-%m-%d')
+    node = {'@context': 'https://schema.org', '@type': 'Dataset',
+            'name': f'AI 模型 API 价格库（{len(ms)} 个模型，每天核对、次日复核）',
+            'description': ('每 1M token 的输入/输出美元单价，覆盖主流商用与开源模型。'
+                            '每天抓取一次，变更采用次日复核：只有今天价格仍等于昨天才发布，'
+                            '避免把厂商小时级抖动当成调价。'),
+            'url': f'{SITE}/data.html',
+            'license': 'https://creativecommons.org/licenses/by/4.0/',
+            'isAccessibleForFree': True,
+            'creator': {'@type': 'Organization', 'name': 'AI 模型价格库', 'url': SITE},
+            'keywords': ['LLM API pricing', 'token price', 'model comparison', 'AI 模型价格'],
+            'variableMeasured': ['input price per 1M tokens (USD)', 'output price per 1M tokens (USD)'],
+            'temporalCoverage': f'2026-07-16/{today}',
+            'dateModified': today,
+            'distribution': [
+                {'@type': 'DataDownload', 'encodingFormat': 'text/csv', 'contentUrl': CSV},
+                {'@type': 'DataDownload', 'encodingFormat': 'application/json',
+                 'contentUrl': f'{SITE}/api/v1/models.json'}]}
+    s = s.replace('</body>', '<script type="application/ld+json" data-schema="dataset">'
+                  + json.dumps(node, ensure_ascii=False) + '</script></body>', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+    return 1
+
+
 def inject():
     n = 0
     for root, _, files in os.walk(DIST):
@@ -207,15 +242,17 @@ def pull():
 
 def main():
     sch = schema()
+    dsch = dataset_schema()
     n = inject()
     try:
         out = pull()
-        print(json.dumps({'schema_patched': sch, 'injected_pages': n, 'days': out['days'],
-                          'views': out['total_views'], 'today': out['today']}, ensure_ascii=False))
+        print(json.dumps({'schema_patched': sch, 'dataset': dsch, 'injected_pages': n,
+                          'days': out['days'], 'views': out['total_views'], 'today': out['today']},
+                         ensure_ascii=False))
     except Exception as e:
         # 统计服务不可用不应阻断发布，但要留下痕迹
-        print(json.dumps({'schema_patched': sch, 'injected_pages': n, 'stats_error': str(e)[:200]},
-                         ensure_ascii=False))
+        print(json.dumps({'schema_patched': sch, 'dataset': dsch, 'injected_pages': n,
+                          'stats_error': str(e)[:200]}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
