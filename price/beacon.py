@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""给每个页面注入一行统计代码 + 一行页脚订阅入口，并在构建时抓回真实访问数。
+"""给每个页面注入统计 + 页脚订阅入口 + 结构化数据，并在构建时抓回真实访问数。
 
 - 只记 path / referrer 主机名 / UA 截断 / 本地随机访客号；不种 cookie、不取 IP、不取账号。
 - 数据落在自家 Supabase（cn-beijing），anon key 只允许 insert，读不到明细。
 - 构建时读聚合视图 hits_daily，写 dist/stats.json 与 dist/stats/index.html。
-- 页脚订阅入口选定每个页面都出现一次（标记 data-foot="sub"），补上“只在首屏一处”的单一入口。
-- 模型页补结构化数据：Product.offers 带 priceSpecification（每 1M token 的单价）+ FAQPage，
-  让价格成为搜索引擎与 AI 可解析的事实，而不是只给人看的表格。
-- 数据页补 Dataset 结构化数据，进 Google Dataset Search 这类数据集索引。
+- 页脚订阅入口每个页面出现一次（标记 data-foot="sub"）。
+- 模型页补 Product.offers.priceSpecification + FAQPage；数据页补 Dataset；
+  计算器支持 ?u=&o=&m= 分享参数与复制链接。
 """
 import json, os, re, urllib.request
 from urllib.parse import urlparse
@@ -40,6 +39,31 @@ FOOT = ('<div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{CSV}">免费 CSV</a>'
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{PREFIX}/data.html">字段与接口</a>'
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{PREFIX}/stats/">访问数据</a></div>')
+
+SHARE = """<script data-share="calc">(function(){
+var q=new URLSearchParams(location.search);
+var i=document.getElementById('tin'),o=document.getElementById('tout'),m=document.getElementById('cur');
+function fire(e){try{e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}catch(x){}}
+function sync(){var p=new URLSearchParams();if(i)p.set('u',i.value);if(o)p.set('o',o.value);if(m&&m.value)p.set('m',m.value);
+try{history.replaceState(null,'',location.pathname+'?'+p.toString());}catch(x){}}
+function restore(){
+ if(q.get('u')!==null&&i)i.value=q.get('u');
+ if(q.get('o')!==null&&o)o.value=q.get('o');
+ if(q.get('m')&&m){var n=0,t=setInterval(function(){if(m.options.length>1||n++>40){clearInterval(t);m.value=q.get('m');fire(m);sync();}},50);}
+ if(i)fire(i);if(o)fire(o);
+}
+var box=document.createElement('div');box.setAttribute('data-share','calc');
+box.style.cssText='margin:16px 0 0;font-size:13px;color:#8A99AC';
+box.innerHTML='<button id="cpbtn" style="padding:6px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0E141C;color:#7DD3FC;cursor:pointer">复制分享链接</button> <span id="cpm">用量与模型会写进链接，别人打开看到的是同一笔账</span>';
+var host=document.querySelector('.cards');if(host&&host.parentNode)host.parentNode.insertBefore(box,host.nextSibling);
+var b=document.getElementById('cpbtn');
+if(b)b.addEventListener('click',function(){sync();var u=location.href;
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){
+   var e=document.getElementById('cpm');if(e)e.textContent='已复制：'+u.substring(0,72);},function(){
+   var e=document.getElementById('cpm');if(e)e.textContent=u;});});
+if(i)i.addEventListener('change',sync);if(o)o.addEventListener('change',sync);if(m)m.addEventListener('change',sync);
+restore();
+})();</script>"""
 
 
 def _slug(mid):
@@ -176,6 +200,19 @@ def dataset_schema():
     return 1
 
 
+def share_calc():
+    """计算器支持 ?u=&o=&m= 分享参数，并给出复制链接按钮（幂等）。"""
+    p = os.path.join(DIST, 'calculator.html')
+    if not os.path.exists(p):
+        return 0
+    s = open(p, encoding='utf-8').read()
+    if 'data-share="calc"' in s or '</body>' not in s:
+        return 0
+    s = s.replace('</body>', SHARE + '</body>', 1)
+    open(p, 'w', encoding='utf-8').write(s)
+    return 1
+
+
 def inject():
     n = 0
     for root, _, files in os.walk(DIST):
@@ -243,16 +280,17 @@ def pull():
 def main():
     sch = schema()
     dsch = dataset_schema()
+    sh = share_calc()
     n = inject()
     try:
         out = pull()
-        print(json.dumps({'schema_patched': sch, 'dataset': dsch, 'injected_pages': n,
-                          'days': out['days'], 'views': out['total_views'], 'today': out['today']},
-                         ensure_ascii=False))
+        print(json.dumps({'schema_patched': sch, 'dataset': dsch, 'share': sh,
+                          'injected_pages': n, 'days': out['days'], 'views': out['total_views'],
+                          'today': out['today']}, ensure_ascii=False))
     except Exception as e:
         # 统计服务不可用不应阻断发布，但要留下痕迹
-        print(json.dumps({'schema_patched': sch, 'dataset': dsch, 'injected_pages': n,
-                          'stats_error': str(e)[:200]}, ensure_ascii=False))
+        print(json.dumps({'schema_patched': sch, 'dataset': dsch, 'share': sh,
+                          'injected_pages': n, 'stats_error': str(e)[:200]}, ensure_ascii=False))
 
 
 if __name__ == '__main__':
