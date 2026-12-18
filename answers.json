@@ -1,6 +1,6 @@
 {
   "schema": "llm-cost-answers-v1",
-  "generated_at": "2026-12-18T14:26:48Z",
+  "generated_at": "2026-12-18T14:28:05Z",
   "as_of": "2026-12-18",
   "generator": ".github/workflows/answers-daily.yml",
   "dataset": {
@@ -17,7 +17,7 @@
   "answers": [
     {
       "q": "How much does 100 million tokens per month cost?",
-      "a": "Depends on the mix. Median is $70.25 at 9:1, $99.75 at 7:3, $166.75 at 3:7. Cheapest observed $2.52.",
+      "a": "Depends on the mix. Median $70.25 at 9:1, $99.75 at 7:3, $166.75 at 3:7. Cheapest observed $2.52.",
       "numbers": {
         "mix_9_1_median": 70.25,
         "mix_7_3_median": 99.75,
@@ -27,13 +27,13 @@
     },
     {
       "q": "How much does 500k tokens per month cost?",
-      "a": "Median $0.25 at 7:3, $0.18 at 9:1, $0.42 at 3:7. Range across models: $0.01 to $18.75.",
+      "a": "Median $0.50 at 7:3, $0.35 at 9:1, $0.83 at 3:7. Range across models at 7:3: $0.01 to $37.50.",
       "numbers": {
-        "mix_9_1_median": 0.18,
-        "mix_7_3_median": 0.25,
-        "mix_3_7_median": 0.42,
+        "mix_9_1_median": 0.35,
+        "mix_7_3_median": 0.5,
+        "mix_3_7_median": 0.83,
         "min_7_3": 0.01,
-        "max_7_3": 18.75
+        "max_7_3": 37.5
       }
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "q": "Why do long-context (100k+) calls get expensive?",
-      "a": "Cost grows with input tokens. 415 of 444 priced models expose >=100k context; 368 of 472 expose >=200k and 242 expose >=1M. Carrying 1M tokens per call costs from $0.0210 to $30.00 per call.",
+      "a": "Cost grows with input tokens. 415 of 444 priced models expose >=100k context; 368 of 472 expose >=200k and 242 expose >=1M. One call carrying 1M input tokens costs from $0.0210 to $30.00.",
       "numbers": {
         "models_context_ge_100k": 415,
         "models_context_ge_200k": 368,
