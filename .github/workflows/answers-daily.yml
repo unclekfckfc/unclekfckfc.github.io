@@ -38,15 +38,21 @@ jobs:
           ctx200k = [r for r in rows if (f(r['context']) or 0) >= 200000]
           ratios = [f(r['output_usd_per_mtok']) / f(r['input_usd_per_mtok']) for r in dual]
 
-          def mix_cost(total_mtok, pi, po):
-              return sorted((pi * f(r['input_usd_per_mtok']) + po * f(r['output_usd_per_mtok'])) * total_mtok for r in dual)
+          # 成本 = 输入百万 token 数 × 输入价 + 输出百万 token 数 × 输出价
+          def cost(r, in_mtok, out_mtok):
+              return in_mtok * f(r['input_usd_per_mtok']) + out_mtok * f(r['output_usd_per_mtok'])
 
-          big = {k: mix_cost(100, pi, po) for k, (pi, po) in {'9_1': (0.9, 0.1), '7_3': (0.7, 0.3), '3_7': (0.3, 0.7)}.items()}
-          small = {k: mix_cost(0.5, pi, po) for k, (pi, po) in {'9_1': (0.45, 0.05), '7_3': (0.35, 0.15), '3_7': (0.15, 0.35)}.items()}
+          def dist(in_mtok, out_mtok):
+              return sorted(cost(r, in_mtok, out_mtok) for r in dual)
+
+          big = {'9_1': dist(90, 10), '7_3': dist(70, 30), '3_7': dist(30, 70)}
+          small = {'9_1': dist(0.45, 0.05), '7_3': dist(0.35, 0.15), '3_7': dist(0.15, 0.35)}
 
           assert len(dual) > 400, f'dual too small: {len(dual)}'
           assert st.median(big['7_3']) > 0, 'median failed'
           assert st.median(big['3_7']) > st.median(big['7_3']), 'mix ordering failed'
+          # 50 万 token 应等于 1 亿 token 成本的 1/200
+          assert abs(st.median(small['7_3']) * 200 - st.median(big['7_3'])) < 1.0, 'scale check failed'
 
           cheap_in = min(dual, key=lambda r: f(r['input_usd_per_mtok']))
           dear_out = max(dual, key=lambda r: f(r['output_usd_per_mtok']))
@@ -69,10 +75,10 @@ jobs:
               },
               'answers': [
                   {'q': 'How much does 100 million tokens per month cost?',
-                   'a': f"Depends on the mix. Median is ${st.median(big['9_1']):.2f} at 9:1, ${st.median(big['7_3']):.2f} at 7:3, ${st.median(big['3_7']):.2f} at 3:7. Cheapest observed ${big['9_1'][0]:.2f}.",
+                   'a': f"Depends on the mix. Median ${st.median(big['9_1']):.2f} at 9:1, ${st.median(big['7_3']):.2f} at 7:3, ${st.median(big['3_7']):.2f} at 3:7. Cheapest observed ${big['9_1'][0]:.2f}.",
                    'numbers': {'mix_9_1_median': round(st.median(big['9_1']),2), 'mix_7_3_median': round(st.median(big['7_3']),2), 'mix_3_7_median': round(st.median(big['3_7']),2), 'cheapest_9_1': round(big['9_1'][0],2)}},
                   {'q': 'How much does 500k tokens per month cost?',
-                   'a': f"Median ${st.median(small['7_3']):.2f} at 7:3, ${st.median(small['9_1']):.2f} at 9:1, ${st.median(small['3_7']):.2f} at 3:7. Range across models: ${small['7_3'][0]:.2f} to ${small['7_3'][-1]:.2f}.",
+                   'a': f"Median ${st.median(small['7_3']):.2f} at 7:3, ${st.median(small['9_1']):.2f} at 9:1, ${st.median(small['3_7']):.2f} at 3:7. Range across models at 7:3: ${small['7_3'][0]:.2f} to ${small['7_3'][-1]:.2f}.",
                    'numbers': {'mix_9_1_median': round(st.median(small['9_1']),2), 'mix_7_3_median': round(st.median(small['7_3']),2), 'mix_3_7_median': round(st.median(small['3_7']),2), 'min_7_3': round(small['7_3'][0],2), 'max_7_3': round(small['7_3'][-1],2)}},
                   {'q': 'Why do two models with similar headline prices produce very different bills?',
                    'a': f"Pricing has two numbers. Across {len(dual)} models the output/input multiplier ranges {min(ratios):.2f} to {max(ratios):.2f}, median {st.median(ratios):.2f}.",
@@ -81,10 +87,10 @@ jobs:
                    'a': f"{cheap_in['name']} at ${f(cheap_in['input_usd_per_mtok']):.4f} per 1M input tokens (output ${f(cheap_in['output_usd_per_mtok']):.4f}). Cheapest input does not mean cheapest total: output-heavy workloads can invert this.",
                    'numbers': {'model': cheap_in['id'], 'input': f(cheap_in['input_usd_per_mtok']), 'output': f(cheap_in['output_usd_per_mtok'])}},
                   {'q': 'Which model has the most expensive output price?',
-                   'a': f"{dear_out['name']} at ${f(dear_out['output_usd_per_mtok']):.2f} per 1M output tokens (input ${f(dear_out['input_usd_per_mtok']):.2f}). At 100M tokens per month in a 3:7 mix that is ${(0.3*f(dear_out['input_usd_per_mtok'])+0.7*f(dear_out['output_usd_per_mtok']))*100:.2f} per month.",
-                   'numbers': {'model': dear_out['id'], 'input': f(dear_out['input_usd_per_mtok']), 'output': f(dear_out['output_usd_per_mtok']), 'monthly_3_7_100M': round((0.3*f(dear_out['input_usd_per_mtok'])+0.7*f(dear_out['output_usd_per_mtok']))*100, 2)}},
+                   'a': f"{dear_out['name']} at ${f(dear_out['output_usd_per_mtok']):.2f} per 1M output tokens (input ${f(dear_out['input_usd_per_mtok']):.2f}). At 100M tokens per month in a 3:7 mix that is ${cost(dear_out, 30, 70):.2f} per month.",
+                   'numbers': {'model': dear_out['id'], 'input': f(dear_out['input_usd_per_mtok']), 'output': f(dear_out['output_usd_per_mtok']), 'monthly_3_7_100M': round(cost(dear_out, 30, 70), 2)}},
                   {'q': 'Why do long-context (100k+) calls get expensive?',
-                   'a': f"Cost grows with input tokens. {len(ctx100k)} of {len(dual)} priced models expose >=100k context; {len(ctx200k)} of {len(rows)} expose >=200k and {len(ctx1m)} expose >=1M. Carrying 1M tokens per call costs from ${min(f(r['input_usd_per_mtok']) for r in rows if f(r['input_usd_per_mtok'])):.4f} to ${max(f(r['input_usd_per_mtok']) for r in rows if f(r['input_usd_per_mtok'])):.2f} per call.",
+                   'a': f"Cost grows with input tokens. {len(ctx100k)} of {len(dual)} priced models expose >=100k context; {len(ctx200k)} of {len(rows)} expose >=200k and {len(ctx1m)} expose >=1M. One call carrying 1M input tokens costs from ${min(f(r['input_usd_per_mtok']) for r in rows if f(r['input_usd_per_mtok'])):.4f} to ${max(f(r['input_usd_per_mtok']) for r in rows if f(r['input_usd_per_mtok'])):.2f}.",
                    'numbers': {'models_context_ge_100k': len(ctx100k), 'models_context_ge_200k': len(ctx200k), 'models_context_ge_1m': len(ctx1m), 'models_total': len(rows)}},
                   {'q': 'How do I tell whether my LLM bill has waste?',
                    'a': 'Check three ratios before prices: retry rate, output share, and unused input volume. Retries are duplicate spend; high output share often means a flagship model is doing formatting; oversized context is the easiest cut.',
@@ -102,7 +108,7 @@ jobs:
           with open('answers.json', 'w', encoding='utf-8') as fh:
               json.dump(doc, fh, ensure_ascii=False, indent=2)
               fh.write('\n')
-          print('ok answers=', len(doc['answers']), '7_3_median', round(st.median(big['7_3']),2))
+          print('ok answers=', len(doc['answers']), '0.5M_7_3', round(st.median(small['7_3']),2))
           PY
 
       - name: Commit if changed
