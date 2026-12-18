@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪些 AI 模型支持 100 万上下文？代价是多少</title>
+<meta name="description" content="472 个模型中 242 个支持 100 万以上上下文，368 个支持 20 万以上。但单次塞入 100 万 token，成本从 $0.021 到 $30，差三个量级。">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"哪些 AI 模型支持 100 万上下文？","acceptedAnswer":{"@type":"Answer","text":"在 472 个模型中，242 个声明支持 100 万以上上下文，368 个支持 20 万以上。但单次输入 100 万 token 的输入成本从 $0.021 到 $30 不等，差三个量级。"}}]}
+</script>
+<style>
+:root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:48px 20px 70px}
+h1{font-size:26px;line-height:1.4;margin:0 0 8px}
+h2{font-size:17px;margin:32px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+.lead{color:var(--dim);margin:0 0 20px}
+.ans{background:var(--card);border-left:3px solid var(--blue);padding:12px 14px;border-radius:0 8px 8px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+th{color:var(--dim);font-weight:500}
+a{color:var(--blue);text-decoration:none}
+.small{font-size:13px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>哪些 AI 模型支持 100 万上下文？代价是多少</h1>
+<p class="lead">数据：472 个模型的挂牌上下文与单价，每日重建。</p>
+
+<div class="ans">472 个模型里，<b>242 个支持 100 万以上</b>上下文，<b>368 个支持 20 万以上</b>。能力很普及，代价差异很大。</div>
+
+<h2>上下文不是免费的</h2>
+<p>上下文长度决定「能塞多少」，单价决定「塞进去多少钱」。两者相乘才是成本：</p>
+<table>
+<tr><th>每次输入 100 万 token，单价</th><th>单次成本</th><th>每月 1 万次</th></tr>
+<tr><td>$0.021（最便宜档）</td><td>$0.021</td><td>$210</td></tr>
+<tr><td>$0.50（中位）</td><td>$0.50</td><td>$5,000</td></tr>
+<tr><td>$30（最贵档）</td><td>$30</td><td>$300,000</td></tr>
+</table>
+<p>同一件事（每次请求都把 100 万 token 塞进去），月成本从 $210 到 $300,000。差三个量级，而模型能力上的差异远没有三个量级。</p>
+
+<h2>什么时候真需要 100 万上下文</h2>
+<ul>
+<li>一次性通读整本文档、整份代码仓做审计——低频、高价值，单价贵也值；</li>
+<li>长对话回溯——多数情况不需要把历史全带上，摘要 + 可回查的原文指针更便宜；</li>
+<li>批量抽取——放得进上下文不等于该放，先检索再拼接往往更省钱。</li>
+</ul>
+<p>判断标准很简单：一次调用里有多少 token 是「这次真的要用到的」。如果这个比例低于一半，剩下的钱就是花在重复携带上。</p>
+
+<p class="small">按自己的量算：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=q1m">计算器</a> · <a href="https://unclekfckfc.github.io/questions/">6 个常见成本问题</a> · <a href="https://unclekfckfc.github.io/answers.json">answers.json</a></p>
+<p class="small">上下文数值取各模型公开声明，实际可用值可能受输出长度、路由策略影响；不含商务折扣与缓存命中价。</p>
+</div>
+</body>
+</html>
