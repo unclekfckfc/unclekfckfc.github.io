@@ -2,7 +2,7 @@
  "openapi": "3.1.0",
  "info": {
   "title": "AI Model Price Index API",
-  "version": "2026-12-18 14:33",
+  "version": "2026-12-18 16:10",
   "description": "每日快照的 AI 模型挂牌价（美元/百万 token）。静态 JSON，无需鉴权；商业再分发需授权。"
  },
  "servers": [

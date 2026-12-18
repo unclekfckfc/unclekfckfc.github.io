@@ -1,7 +1,7 @@
 <!doctype html><html lang=zh-CN><meta charset=utf-8><title>每日分发文案</title><meta name=viewport content='width=device-width,initial-scale=1'><body style='font:15px/1.7 system-ui;max-width:720px;margin:40px auto;padding:0 20px;background:#0B0F14;color:#E6EDF7'><h1>每日分发文案</h1><p style='color:#8A99AC'>每天构建自动生成，只含已次日复核的调价；直接复制发到 X / 即刻 / HN。</p><ul><li><a href='/2026-12-18.txt'>2026-12-18</a></li></ul><p><a style='color:#7DD3FC' href='/'>返回价格库</a></p><script data-pv="1">(function(){try{
 var k='pv_sid',s=localStorage.getItem(k);
 if(!s){s=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,s);}
-var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+var r='';try{var q=(new URLSearchParams(location.search).get('src')||'').slice(0,40);r=q||(document.referrer?new URL(document.referrer).hostname:'');}catch(e){}
 var b={path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120),sid:s};
 fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/pageviews',{method:'POST',keepalive:true,
 headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
@@ -18,7 +18,7 @@ body:JSON.stringify(b)}).catch(function(){});
 f.addEventListener('submit',function(e){e.preventDefault();
 var i=document.getElementById('sube'),m=document.getElementById('subm');var v=(i.value||'').trim();
 if(!v||v.indexOf('@')<1){m.textContent='邮箱格式不对';return;}
-var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(x){}
+var r='';try{var q=(new URLSearchParams(location.search).get('src')||'').slice(0,40);r=q||(document.referrer?new URL(document.referrer).hostname:'');}catch(x){}
 fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/subscribers',{method:'POST',keepalive:true,
 headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
