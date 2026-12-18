@@ -57,7 +57,7 @@ footer{border-top:1px solid #1C2533;margin-top:40px;padding:22px 0 40px;color:#6
 <h2>怎么选</h2>
 <p>输入价更低的是 <b>Meta: Llama 3.3 70B Instruct</b>（$0.59/M）。若任务以长上下文读取为主，先看上下文窗口；若以生成长文为主，输出价权重更高。两者都按挂牌价计算，实际账单还受缓存命中与批处理折扣影响。</p>
 <p><a href="/price/site/static/models/meta-llama-llama-3-3-70b-instruct.html">Meta: Llama 3.3 70B Instruct 详情</a> · <a href="/price/site/static/models/z-ai-glm-4-5.html">Z.ai: GLM 4.5 详情</a></p>
-<footer>数据来自 OpenRouter 公开模型接口，每日 09:17（北京时间）自动同步一次；价格为挂牌价，非销量加权实付价。本次快照 2026-12-18 11:39（UTC+8）。</footer>
+<footer>数据来自 OpenRouter 公开模型接口，每日 09:17（北京时间）自动同步一次；价格为挂牌价，非销量加权实付价。本次快照 2026-12-18 13:18（UTC+8）。</footer>
 <div class="wrap" style="padding-bottom:24px"><img src="https://hits.sh/github.io/unclekfckfc/price/site.svg?label=pageviews&color=0B0F14" alt="本页访问量" height="20" loading="lazy"></div>
 </main><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "AI 模型价格库", "item": "https://unclekfckfc.github.io/price/site/"}, {"@type": "ListItem", "position": 2, "name": "Meta: Llama 3.3 70B Instruct vs Z.ai: GLM 4.5：价格、上下文、怎么选", "item": "https://unclekfckfc.github.io/price/site/static/compare/meta-llama-llama-3-3-70b-instruct-vs-z-ai-glm-4-5.html"}]}</script><script data-pv="1">(function(){try{
 var k='pv_sid',s=localStorage.getItem(k);
@@ -67,4 +67,21 @@ var b={path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120),si
 fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/pageviews',{method:'POST',keepalive:true,
 headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify(b)}).catch(function(){});
-}catch(e){}})();</script><div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top:1px solid #1E2733;color:#8A99AC;font-size:13px"><a style="color:#5AB0FF;text-decoration:none" href="/price/site/subscribe/">订阅每日变更 ¥68/月</a> · <a style="color:#5AB0FF;text-decoration:none" href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv">免费 CSV</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/data.html">字段与接口</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/stats/">访问数据</a></div></body></html>
+}catch(e){}})();</script><div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top:1px solid #1E2733;color:#8A99AC;font-size:13px"><a style="color:#5AB0FF;text-decoration:none" href="/price/site/subscribe/">订阅每日变更 ¥68/月</a> · <a style="color:#5AB0FF;text-decoration:none" href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv">免费 CSV</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/data.html">字段与接口</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/stats/">访问数据</a></div><div data-sub="form" style="margin:26px 0 0;padding:16px 18px;border:1px solid #1E2733;border-radius:10px;background:#0E141C">
+<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">每周一封「谁涨价了」：473 个模型的价格变更摘要，免费</div>
+<form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
+<input id="sube" type="email" required placeholder="you@example.com" style="flex:1 1 220px;padding:9px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0A0F16;color:#E6EDF6;font-size:14px">
+<button type="submit" style="padding:9px 16px;border-radius:8px;border:0;background:#2563EB;color:#fff;font-size:14px;cursor:pointer">订阅</button>
+</form>
+<div id="subm" style="color:#8A99AC;font-size:12px;margin-top:8px">只发价格变更，不发广告，随时可退。</div>
+</div>
+<script data-sub="1">(function(){var f=document.getElementById('subf');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+var i=document.getElementById('sube'),m=document.getElementById('subm');var v=(i.value||'').trim();
+if(!v||v.indexOf('@')<1){m.textContent='邮箱格式不对';return;}
+var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(x){}
+fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/subscribers',{method:'POST',keepalive:true,
+headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
+body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
+.then(function(x){m.textContent=x.ok?'已记录，有涨价第一个告诉你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
+.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script></body></html>
