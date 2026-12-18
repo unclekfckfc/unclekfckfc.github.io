@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型成本体检 · 报价与交付</title>
+<meta name="description" content="按你自己的 token 用量，算清 473 个模型里哪些调用该换、换完省多少、哪些不能换。快检 ¥2,000，深度 ¥5,000，月度托管 ¥1,500。">
+<style>
+:root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF;--ok:#3FB950}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:56px 20px 80px}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px}
+h2{font-size:19px;margin:44px 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+p{margin:10px 0}
+.lead{color:var(--dim);font-size:16px;margin:0 0 26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+.price{font-size:24px;font-weight:700;color:var(--blue)}
+.tag{display:inline-block;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+ul{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+th{color:var(--dim);font-weight:500}
+.small{font-size:13px;color:var(--dim)}
+a{color:var(--blue);text-decoration:none}
+.foot{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>AI 模型成本体检</h1>
+<p class="lead">按你自己的 token 用量，算清 473 个模型里哪些调用该换、换完省多少、哪些换了会出事。</p>
+
+<div class="card">
+<p style="margin:0">这件事的本质是一道帐：<b>成本 = 输入 token × 输入价 + 输出 token × 输出价</b>。同一句「便宜」，在不同用量结构下能差 2.29 倍（9:1 的中位月成本 $76.50，3:7 是 $174.78）。所以不能只看单价榜单，得把你的用量填进去。</p>
+</div>
+
+<h2>三档，选一档就行</h2>
+
+<div class="card">
+<div><span class="price">¥2,000</span><span class="tag">快检 · 3 个工作日</span></div>
+<ul>
+<li>把你的月账单拆成输入/输出/重试/缓存四块，指出钱花在哪</li>
+<li>给 5 个可替换模型，逐个算出差额与风险（上下文、模态、稳定性）</li>
+<li>交付：一份对比表 + 一页结论（HTML/PDF，可直接转给老板）</li>
+</ul>
+</div>
+
+<div class="card">
+<div><span class="price">¥5,000</span><span class="tag">深度 · 7 个工作日</span></div>
+<ul>
+<li>按调用类型逐条审（客服、摘要、代码、批处理分开算）</li>
+<li>给分层路由方案：什么请求走便宜模型、什么必须走贵的</li>
+<li>迁改检查清单（哪些 prompt / 参数 / 超时设置必须同步改）</li>
+<li>交付：全量报表 + 迁移清单 + 60 分钟线上答疑</li>
+</ul>
+</div>
+
+<div class="card">
+<div><span class="price">¥1,500 / 月</span><span class="tag">月度托管</span></div>
+<ul>
+<li>每月一份「调价对账单」：谁涨了、涨多少、对你的月成本影响多少</li>
+<li>涨价预警：你用的模型一旦挂牌价变动，当天告知</li>
+<li>适合刚迁完、不想每月自己盯的人</li>
+</ul>
+</div>
+
+<h2>样例：真数字，可复算</h2>
+<p>场景：月 1 亿 token，输入输出 7:3，全部走同一个旗舰模型。</p>
+<table>
+<tr><th>方案</th><th>月成本</th><th>相对旗舰</th></tr>
+<tr><td>旗舰 Sol</td><td>$440.00</td><td>—</td></tr>
+<tr><td>同档 Sonnet 5.5</td><td>$440.00</td><td>0%</td></tr>
+<tr><td>Sol batch</td><td>$220.00</td><td>省 50.0%</td></tr>
+<tr><td>DeepSeek v4-pro</td><td>$105.19</td><td>省 76.1%</td></tr>
+<tr><td>v4.1-flash</td><td>$17.90</td><td>省 95.9%</td></tr>
+<tr><td>分层路由 70/30</td><td>$144.53</td><td>省 67.2%</td></tr>
+</table>
+<p class="small">上表按挂牌价算，不含你合同里的折扣、缓存命中价、阶梯价。同样的算法你可以自己跑一遍：<a href="https://unclekfckfc.github.io/price/site/calculator.html">计算器</a>。</p>
+
+<h2>谁不适合买</h2>
+<ul>
+<li>月 API 支出不稳定、没有账单可看的——先免费用 CSV 和计算器</li>
+<li>只想要价目表——<a href="https://github.com/unclekfckfc/ai-model-prices">数据集仓库</a>本来就免费，CC BY 4.0</li>
+<li>想让我承诺「一定省 80%」——不接。我只给可复算的表，省多少由你的用量结构决定</li>
+</ul>
+
+<h2>怎么下单</h2>
+<p>1）在 <a href="https://afdian.com/a/ai-model-prices">爱发电</a> 下对应档位，备注你的场景（一句话即可：什么产品、大概月 token 量）。<br>
+2）或者在 <a href="https://github.com/unclekfckfc/ai-model-prices/issues">数据集仓库的 Issues</a> 开一条，写清需求。<br>
+3）48 小时内回你一条确认：做不做、几天交、需要你提供什么（账单截图或输入/输出 token 数）。</p>
+
+<h2>口径与边界</h2>
+<ul>
+<li>数据源：OpenRouter 公开接口，每日重建；当前 473 个模型，其中 445 个同时有输入价和输出价，416 个上下文 ≥ 100k</li>
+<li>成本公式：输入量 × 输入价 + 输出量 × 输出价，单位美元/百万 token</li>
+<li>不含：缓存折扣、阶梯价、batch 折扣、你的商务合同价（这些只能你自己提供）</li>
+<li>输出/输入倍率实测 1.00–82.81（中位 5.00）——这是「同价不同账」的根源</li>
+<li>不提供：模型效果评测、合规结论、供应商谈判</li>
+</ul>
+
+<div class="foot">
+由 unclekfckfc 维护 · 价格数据每日自动重建 · <a href="https://unclekfckfc.github.io/price/site/">站点首页</a> · <a href="https://unclekfckfc.github.io/price/site/data.html">字段与接口</a>
+</div>
+
+</div>
+</body>
+</html>
