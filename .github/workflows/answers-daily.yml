@@ -32,23 +32,24 @@ jobs:
               except Exception:
                   return None
 
-          # 口径：只统计输入价与输出价都 > 0 的模型；月成本按 1 亿 token 折算
           dual = [r for r in rows if (f(r['input_usd_per_mtok']) or 0) > 0 and (f(r['output_usd_per_mtok']) or 0) > 0]
-          ctx = [r for r in dual if (f(r['context']) or 0) >= 100000]
+          ctx100k = [r for r in dual if (f(r['context']) or 0) >= 100000]
+          ctx1m = [r for r in rows if (f(r['context']) or 0) >= 1000000]
+          ctx200k = [r for r in rows if (f(r['context']) or 0) >= 200000]
           ratios = [f(r['output_usd_per_mtok']) / f(r['input_usd_per_mtok']) for r in dual]
 
-          mixes = {'9_1': (0.9, 0.1), '7_3': (0.7, 0.3), '3_7': (0.3, 0.7)}
-          out = {}
-          for k, (pi, po) in mixes.items():
-              scored = sorted((pi * f(r['input_usd_per_mtok']) + po * f(r['output_usd_per_mtok'])) * 100 for r in dual)
-              out[k] = {'median': round(st.median(scored), 2), 'min': round(scored[0], 2)}
+          def mix_cost(total_mtok, pi, po):
+              return sorted((pi * f(r['input_usd_per_mtok']) + po * f(r['output_usd_per_mtok'])) * total_mtok for r in dual)
+
+          big = {k: mix_cost(100, pi, po) for k, (pi, po) in {'9_1': (0.9, 0.1), '7_3': (0.7, 0.3), '3_7': (0.3, 0.7)}.items()}
+          small = {k: mix_cost(0.5, pi, po) for k, (pi, po) in {'9_1': (0.45, 0.05), '7_3': (0.35, 0.15), '3_7': (0.15, 0.35)}.items()}
 
           assert len(dual) > 400, f'dual too small: {len(dual)}'
-          assert out['7_3']['median'] > 0 and out['3_7']['median'] > out['7_3']['median'], 'median sanity failed'
+          assert st.median(big['7_3']) > 0, 'median failed'
+          assert st.median(big['3_7']) > st.median(big['7_3']), 'mix ordering failed'
 
-          def extreme(fn):
-              r = fn(dual, key=lambda x: f(x['output_usd_per_mtok']) / f(x['input_usd_per_mtok']))
-              return r['id']
+          cheap_in = min(dual, key=lambda r: f(r['input_usd_per_mtok']))
+          dear_out = max(dual, key=lambda r: f(r['output_usd_per_mtok']))
 
           doc = {
               'schema': 'llm-cost-answers-v1',
@@ -58,27 +59,40 @@ jobs:
               'dataset': {
                   'models': len(rows),
                   'with_input_and_output_price': len(dual),
-                  'context_ge_100k': len(ctx),
+                  'context_ge_100k': len(ctx100k),
+                  'context_ge_1m': len(ctx1m),
                   'price_unit': 'USD per 1M tokens',
-                  'monthly_basis': '100M tokens per month, split by input:output mix',
+                  'monthly_basis': 'per-100M-token and per-500k-token monthly mixes',
                   'source': 'OpenRouter public pricing; daily rebuild',
                   'csv': 'https://github.com/unclekfckfc/ai-model-prices/raw/main/data/models.csv',
                   'api': 'https://unclekfckfc.github.io/price/site/api/v1/models.json',
               },
               'answers': [
                   {'q': 'How much does 100 million tokens per month cost?',
-                   'a': f"Depends on the input/output mix. Median monthly cost is ${out['9_1']['median']:.2f} for a 9:1 retrieval mix, ${out['7_3']['median']:.2f} for 7:3 chat, ${out['3_7']['median']:.2f} for 3:7 long-form generation. Cheapest observed is ${out['9_1']['min']:.2f}.",
-                   'numbers': {'mix_9_1_median': out['9_1']['median'], 'mix_7_3_median': out['7_3']['median'], 'mix_3_7_median': out['3_7']['median'], 'cheapest_9_1': out['9_1']['min']}},
+                   'a': f"Depends on the mix. Median is ${st.median(big['9_1']):.2f} at 9:1, ${st.median(big['7_3']):.2f} at 7:3, ${st.median(big['3_7']):.2f} at 3:7. Cheapest observed ${big['9_1'][0]:.2f}.",
+                   'numbers': {'mix_9_1_median': round(st.median(big['9_1']),2), 'mix_7_3_median': round(st.median(big['7_3']),2), 'mix_3_7_median': round(st.median(big['3_7']),2), 'cheapest_9_1': round(big['9_1'][0],2)}},
+                  {'q': 'How much does 500k tokens per month cost?',
+                   'a': f"Median ${st.median(small['7_3']):.2f} at 7:3, ${st.median(small['9_1']):.2f} at 9:1, ${st.median(small['3_7']):.2f} at 3:7. Range across models: ${small['7_3'][0]:.2f} to ${small['7_3'][-1]:.2f}.",
+                   'numbers': {'mix_9_1_median': round(st.median(small['9_1']),2), 'mix_7_3_median': round(st.median(small['7_3']),2), 'mix_3_7_median': round(st.median(small['3_7']),2), 'min_7_3': round(small['7_3'][0],2), 'max_7_3': round(small['7_3'][-1],2)}},
                   {'q': 'Why do two models with similar headline prices produce very different bills?',
-                   'a': f"Because pricing has two numbers. Across {len(dual)} models the output/input multiplier ranges from {min(ratios):.2f} to {max(ratios):.2f} with a median of {st.median(ratios):.2f}. Output-heavy workloads are dominated by the multiplier, not the input price.",
-                   'numbers': {'ratio_min': round(min(ratios), 4), 'ratio_max': round(max(ratios), 4), 'ratio_median': round(st.median(ratios), 2),
-                               'ratio_min_model': extreme(min), 'ratio_max_model': extreme(max)}},
+                   'a': f"Pricing has two numbers. Across {len(dual)} models the output/input multiplier ranges {min(ratios):.2f} to {max(ratios):.2f}, median {st.median(ratios):.2f}.",
+                   'numbers': {'ratio_min': round(min(ratios),4), 'ratio_max': round(max(ratios),4), 'ratio_median': round(st.median(ratios),2)}},
+                  {'q': 'Which model has the cheapest input price?',
+                   'a': f"{cheap_in['name']} at ${f(cheap_in['input_usd_per_mtok']):.4f} per 1M input tokens (output ${f(cheap_in['output_usd_per_mtok']):.4f}). Cheapest input does not mean cheapest total: output-heavy workloads can invert this.",
+                   'numbers': {'model': cheap_in['id'], 'input': f(cheap_in['input_usd_per_mtok']), 'output': f(cheap_in['output_usd_per_mtok'])}},
+                  {'q': 'Which model has the most expensive output price?',
+                   'a': f"{dear_out['name']} at ${f(dear_out['output_usd_per_mtok']):.2f} per 1M output tokens (input ${f(dear_out['input_usd_per_mtok']):.2f}). At 100M tokens per month in a 3:7 mix that is ${(0.3*f(dear_out['input_usd_per_mtok'])+0.7*f(dear_out['output_usd_per_mtok']))*100:.2f} per month.",
+                   'numbers': {'model': dear_out['id'], 'input': f(dear_out['input_usd_per_mtok']), 'output': f(dear_out['output_usd_per_mtok']), 'monthly_3_7_100M': round((0.3*f(dear_out['input_usd_per_mtok'])+0.7*f(dear_out['output_usd_per_mtok']))*100, 2)}},
                   {'q': 'Why do long-context (100k+) calls get expensive?',
-                   'a': f"Cost grows linearly with input tokens, and long-context workloads usually carry far more input than output. {len(ctx)} of {len(rows)} models expose >=100k context; the fix is carrying less context, not switching models.",
-                   'numbers': {'models_context_ge_100k': len(ctx), 'models_total': len(rows)}},
+                   'a': f"Cost grows with input tokens. {len(ctx100k)} of {len(dual)} priced models expose >=100k context; {len(ctx200k)} of {len(rows)} expose >=200k and {len(ctx1m)} expose >=1M. Carrying 1M tokens per call costs from ${min(f(r['input_usd_per_mtok']) for r in rows if f(r['input_usd_per_mtok'])):.4f} to ${max(f(r['input_usd_per_mtok']) for r in rows if f(r['input_usd_per_mtok'])):.2f} per call.",
+                   'numbers': {'models_context_ge_100k': len(ctx100k), 'models_context_ge_200k': len(ctx200k), 'models_context_ge_1m': len(ctx1m), 'models_total': len(rows)}},
+                  {'q': 'How do I tell whether my LLM bill has waste?',
+                   'a': 'Check three ratios before prices: retry rate, output share, and unused input volume. Retries are duplicate spend; high output share often means a flagship model is doing formatting; oversized context is the easiest cut.',
+                   'numbers': {}},
               ],
               'pages': {
                   'answers_html': 'https://unclekfckfc.github.io/questions/',
+                  'question_pages': 'https://unclekfckfc.github.io/q/',
                   'calculator': 'https://unclekfckfc.github.io/price/site/calculator.html',
                   'quote': 'https://unclekfckfc.github.io/audit/',
               },
@@ -88,7 +102,7 @@ jobs:
           with open('answers.json', 'w', encoding='utf-8') as fh:
               json.dump(doc, fh, ensure_ascii=False, indent=2)
               fh.write('\n')
-          print('ok', len(dual), out)
+          print('ok answers=', len(doc['answers']), '7_3_median', round(st.median(big['7_3']),2))
           PY
 
       - name: Commit if changed
