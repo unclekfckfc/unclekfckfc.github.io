@@ -5,7 +5,7 @@
 - 只记 path / referrer 主机名 / UA 截断 / 本地随机访客号；不种 cookie、不取 IP、不取账号。
 - 数据落在自家 Supabase（cn-beijing），anon key 只允许 insert，读不到明细。
 - 构建时读聚合视图 hits_daily，写 dist/stats.json 与 dist/stats/index.html。
-- 页脚订阅入口每个页面出现一次（标记 data-foot="sub"）。
+- 页脚订阅入口每个页面出现一次（标记 data-foot="sub"）；邮件订阅表单每页一次（标记 data-sub="form"）。
 - 模型页补 Product.offers.priceSpecification + FAQPage；数据页补 Dataset；
   计算器支持 ?u=&o=&m= 分享参数与复制链接。
 """
@@ -20,6 +20,7 @@ SITE = os.environ.get('SITE_URL', 'https://aimodelprice.com').rstrip('/')
 MARK = 'data-pv="1"'
 PREFIX = os.environ.get('BASE_PATH', '').rstrip('/') or urlparse(SITE).path.rstrip('/')
 FOOT_MARK = 'data-foot="sub"'
+SUB_MARK = 'data-sub="form"'
 SCHEMA_MARK = 'data-schema="price-faq"'
 CSV = 'https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv'
 
@@ -39,6 +40,25 @@ FOOT = ('<div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{CSV}">免费 CSV</a>'
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{PREFIX}/data.html">字段与接口</a>'
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{PREFIX}/stats/">访问数据</a></div>')
+
+SUB = """<div data-sub="form" style="margin:26px 0 0;padding:16px 18px;border:1px solid #1E2733;border-radius:10px;background:#0E141C">
+<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">每周一封「谁涨价了」：473 个模型的价格变更摘要，免费</div>
+<form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
+<input id="sube" type="email" required placeholder="you@example.com" style="flex:1 1 220px;padding:9px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0A0F16;color:#E6EDF6;font-size:14px">
+<button type="submit" style="padding:9px 16px;border-radius:8px;border:0;background:#2563EB;color:#fff;font-size:14px;cursor:pointer">订阅</button>
+</form>
+<div id="subm" style="color:#8A99AC;font-size:12px;margin-top:8px">只发价格变更，不发广告，随时可退。</div>
+</div>
+<script data-sub="1">(function(){var f=document.getElementById('subf');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+var i=document.getElementById('sube'),m=document.getElementById('subm');var v=(i.value||'').trim();
+if(!v||v.indexOf('@')<1){m.textContent='邮箱格式不对';return;}
+var r='';try{r=document.referrer?new URL(document.referrer).hostname:'';}catch(x){}
+fetch('__BASE__/rest/v1/subscribers',{method:'POST',keepalive:true,
+headers:{'apikey':'__KEY__','Authorization':'Bearer __KEY__','Content-Type':'application/json','Prefer':'return=minimal'},
+body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
+.then(function(x){m.textContent=x.ok?'已记录，有涨价第一个告诉你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
+.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script>""".replace('__BASE__', BASE).replace('__KEY__', KEY)
 
 SHARE = """<script data-share="calc">(function(){
 var q=new URLSearchParams(location.search);
@@ -228,6 +248,8 @@ def inject():
                 add += BEACON
             if FOOT_MARK not in s:
                 add += FOOT
+            if SUB_MARK not in s:
+                add += SUB
             if not add:
                 continue
             s = s.replace('</body>', add + '</body>', 1)
