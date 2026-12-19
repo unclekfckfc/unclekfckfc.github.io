@@ -3,7 +3,7 @@
 - 为什么找它：路由器产品，对外展示价格差异能直接说明路由价值
 - 触达入口：官网表单
 - 语言：英文
-- 生成时间：2026-12-19
+- 生成时间：2026-12-20
 
 ```
 Subject: A free 30-second cost report your users can run themselves
@@ -14,12 +14,12 @@ The question your users keep asking is "what would this workload cost on a cheap
 I built a small free tool that answers it in one page: monthly input tokens, output tokens,
 current model — out comes nominal cost, retry-adjusted cost, and a 70/30 routed alternative
 with the monthly and annual saving. No signup, runs entirely in the browser, data is today's
-list prices for 477 models.
+list prices for 479 models.
 
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-To show how fast the numbers move: yesterday 11 confirmed changes (only changes that still hold the next day get published). Biggest: Thinking Machines: Inkling 2 Mini (TEE) +149.0%; DeepSeek: DeepSeek V4.1 Flash 1017 +122.2%; MiniMax: MiniMax M3.1 Flash +100.0%.
+To show how fast the numbers move: yesterday 16 confirmed changes (only changes that still hold the next day get published). Biggest: Meta: Muse Glimmer 30B +130.8%; Google: Gemma 4 26B A4B  +70.8%; Qwen: Qwen4 35B A3B -66.7%.
 
 Useful for Unify: showing the price gap is the shortest way to explain what routing buys. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).
