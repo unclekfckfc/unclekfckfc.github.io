@@ -18,7 +18,7 @@
 - 基线快照：2026-12-17T02:21:07Z（UTC）；在榜定义 TOP_N=20、到期窗口 7 天。
 - 判断 20261214-1（[固定页](https://unclekfckfc.github.io/radar/j/20261214-1.html)）：ccch1mneyyy/dsh-Go 7 日新增星 ≥ 4731（基线 51987 星，check `delta >= 4731`）
 - 判断 20261214-2（[固定页](https://unclekfckfc.github.io/radar/j/20261214-2.html)）：microsoft/TokenEconomizer 仍在榜（前 20）（基线 9079 星，check `rank <= 20`）
-- 判断 20261214-3（[固定页](https://unclekfckfc.github.io/radar/j/20261214-3.html)）：AienTech/dossier 掉出前 20（基线 5939 星，check `rank > 20 or absent`）
+- 判断 20261214-3（[固定页](https://unclekfckfc.github.io/radar/j/20261214-3.html)）：AienTech/dossier 掉出前 20（基线 5939 星，check `rank > 20`）
 - 判断 20261214-4（[固定页](https://unclekfckfc.github.io/radar/j/20261214-4.html)）：Ebony-Vinyl/dsh-our-free-model 7 日新增星 < 4235（反向）（基线 98007 星，check `delta < 4235`）
 - 到期：2026-12-21 窗口打开，次日 10:20（UTC+8）自动判定；满 7 天窗口才算「7 日累计」，未满只刷数据、不判、不登记。
 - 当前累计命中率：3/4（判对 3、判错 1；分母只增不减，判错照记、不删条、不改判）。
@@ -50,13 +50,14 @@
 - [成本计算器](https://unclekfckfc.github.io/price/site/calculator.html)：填月 token 量直接出月账单
 - [全量 JSON](https://unclekfckfc.github.io/price/site/api/v1/models.json)：477 条，含 `generated_at`
 - [变更记录](https://unclekfckfc.github.io/price/site/changes/)
-- [MCP server](https://github.com/unclekfckfc/ai-model-prices-mcp)：让 Claude / Cursor 等 MCP 客户端直接查价与算账（v1.0.1）
+- [MCP server](https://github.com/unclekfckfc/ai-model-prices-mcp)：让 Claude / Cursor 等 MCP 客户端直接查价与算账（v1.1.0，含 litellm_costmap_check）
 - [字段与接口](https://unclekfckfc.github.io/price/site/data.html)
 - [成本体检与三档报价](https://unclekfckfc.github.io/audit/)
 - [30 秒自助成本报告（免费，免注册）](https://unclekfckfc.github.io/audit/report/)：填月输入/输出 token 与当前模型，直接出名义成本、含重试成本与分层路由替代方案，全程在浏览器本地计算
 - [成本体检样例（脱敏）](https://unclekfckfc.github.io/audit/case/)：真实价格下的一页纸报告，公式与假设公开在页脚
 - [次日复核后的调价列表](https://unclekfckfc.github.io/price/site/confirmed.json)：只收录次日仍成立的变更
 - [LiteLLM cost map 对照](https://unclekfckfc.github.io/audit/litellm-diff/)：477 个 OpenRouter 挂牌价与 LiteLLM 计费表（7632 条）逐键对照，7 条价格分歧、89 个基础模型未收录、126 个 OpenRouter 专有变体；全量结果 https://unclekfckfc.github.io/audit/litellm-diff/diff.json ，可复算脚本 diff.py 同目录
+- [LiteLLM 计费自查（文章）](https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/)：89 个基础模型未收录按 $0 计费、7 处价格分歧（deepseek-chat 输出价方向相反、低估约 59%）的完整解读与三条自查建议；与对照页同源、每日更新
 
 ### 可引用的事实
 
@@ -64,7 +65,7 @@
 - 口径：月输入 70M + 月输出 30M token，月成本 = 70 × 输入价 + 30 × 输出价。该口径下最便宜的是 mistralai/mistral-nemo（$2.93/月）。
 - 同一份用量下，输入输出占比不同会让「最便宜的模型」换人：月 1 亿 token、输入输出 9:1 与 3:7 两种结构，中位月成本约 $70.25 与 $166.75，差 2.37 倍。
 - 比价必须用月用量而不是单价；按单价排序在输出占比高时会得出相反结论（Kimi K3 输出价是输入价的 82.8 倍）。
-- MCP server 提供 4 个工具：`search_models`、`get_model_price`、`estimate_monthly_cost`、`cheapest_models_for_usage`。
+- MCP server 提供 5 个工具：`search_models`、`get_model_price`、`estimate_monthly_cost`、`cheapest_models_for_usage`、`litellm_costmap_check`（cost map 收录与分歧检查）。
 - 默认参数可复算样例：月输入 400M、输出 120M、重试 8%，以 GPT-6.2-sol 为基线时，名义 $2,000.00/月、含重试 $2,160.00/月、分层路由方案 $643.20/月，月省 $1,516.80、年化 $18,201.60（= 1,516.80 × 12）。推荐模型落在名义成本 3%–15% 区间且上下文 ≥100,000 token 的最便宜者，非全站最低价。
 - 2026-12-19 复核通过的调价共 10 条（8 涨 2 跌）：Thinking Machines Inkling 2 Mini (TEE) +149.0%、DeepSeek V4.1 Flash 1017 +122.2%、MiniMax M3.1 Flash +100.0%；Amazon Ergo −22.0%、Inkling 2 Mini −66.9%。同一模型的标准版与 TEE 版方向相反，属隐私/独占算力重新定价，不是算力成本变化。
 

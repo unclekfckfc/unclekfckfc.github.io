@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiteLLM 计费自查：89 个模型不在 cost map 里按 $0 计费，7 处价格分歧（附可复算脚本） | AI 模型价格库</title>
+<meta name="description" content="LiteLLM 网关 spend tracking 的两个已证实坑：cost map 未收录模型按 $0 计费、/model/new 丢失 pricing。477 个 OpenRouter 挂牌价与 7632 条 cost map 逐键对照：89 个基础模型未收录、7 处价格分歧（deepseek-chat 输出价方向相反）。方法与数据每日自动重建，单文件脚本可复算。">
+<link rel="canonical" href="https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LiteLLM 计费自查：89 个模型按 $0 计费，7 处价格分歧">
+<meta property="og:description" content="477 个 OpenRouter 挂牌价 vs LiteLLM cost map 7632 条逐键对照，每日自动重建，可复算。">
+<meta property="og:url" content="https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;max-width:860px;margin:0 auto;padding:32px 20px 64px;color:#1a1a1a;background:#fdfdfb}
+@media (prefers-color-scheme:dark){body{color:#e8e6e3;background:#16181d}a{color:#7ab8ff}table{border-color:#3a3f4a}code,pre{background:#22262e}}
+h1{font-size:1.65rem;line-height:1.4;margin:.2em 0 .6em}
+h2{font-size:1.2rem;margin:2em 0 .6em;border-bottom:1px solid #ddd;padding-bottom:.3em}
+a{color:#0b62c4}
+table{border-collapse:collapse;width:100%;margin:1em 0;font-size:.92rem}
+th,td{border:1px solid #ccc;padding:6px 10px;text-align:left}
+th{background:rgba(127,127,127,.12)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(127,127,127,.14);padding:1px 5px;border-radius:4px}
+pre{background:rgba(127,127,127,.14);padding:12px 14px;border-radius:8px;overflow-x:auto}
+pre code{background:none;padding:0}
+.meta{color:#777;font-size:.85rem;margin-bottom:1.4em}
+.nav{font-size:.88rem;margin-bottom:1.2em}
+blockquote{border-left:3px solid #0b62c4;margin:1em 0;padding:.2em 1em;color:#555;background:rgba(127,127,127,.07)}
+footer{margin-top:3em;font-size:.85rem;color:#777;border-top:1px solid #ddd;padding-top:1em}
+</style>
+</head>
+<body>
+<div class="nav"><a href="https://unclekfckfc.github.io/price/site/">AI 模型价格库</a> · <a href="https://unclekfckfc.github.io/audit/">成本体检</a> · <a href="https://unclekfckfc.github.io/audit/litellm-diff/">LiteLLM 对照页（每日更新）</a></div>
+<h1>LiteLLM 计费自查：89 个模型不在 cost map 里按 $0 计费，7 处价格分歧（附可复算脚本）</h1>
+<p class="meta">2026-12-19 · 数据快照当日 · 对照每日随价格库自动重建两次 · 许可 CC BY 4.0</p>
+
+<h2>一、问题：网关记账可能把真实成本记成 <code>$0</code></h2>
+<p>如果你在用 LiteLLM 做 LLM 网关的成本追踪（spend tracking / budget），计费依据是仓库里的 <code>model_prices_and_context_window.json</code>（cost map）。这张表有两个已经被官方 issue 证实的坑：</p>
+<ol>
+<li><strong>不在表里的模型按 <code>$0</code> 计费</strong>（<a href="https://github.com/BerriAI/litellm/issues/58561">issue #58561</a>）：预算护栏形同虚设，账单低估；</li>
+<li><strong>通过 <code>/model/new</code> 动态加的模型丢失 pricing 字段</strong>，同样落入 <code>$0</code> 分支。</li>
+</ol>
+<p>修复 PR 在进行中，但表本身的覆盖率和价格准确性是另一回事——这决定了你每天的 spend 报表可信度。我做了一个<strong>每日自动重建的键级对照</strong>，把影响面量化出来，方法和数据全部公开，可直接复算。</p>
+
+<h2>二、对照方法（可复算）</h2>
+<p>两个数据源：</p>
+<ul>
+<li><strong>LiteLLM cost map</strong>：<code>BerriAI/litellm</code> main 分支的 <code>model_prices_and_context_window.json</code>，per-token 价格 × 1e6 换算成 USD/百万 token；</li>
+<li><strong>OpenRouter 公开挂牌价</strong>：<code>openrouter.ai/api/v1/models</code>，477 条（2026-12-19 快照）。</li>
+</ul>
+<p>匹配规则：键转小写、去掉 <code>openrouter/</code> 前缀后<strong>精确匹配</strong>；只按裸名匹配的单独归类（避免张冠李戴）。</p>
+<blockquote>口径声明：两边来源不同——OpenRouter 是渠道挂牌价，LiteLLM 是厂商口径。<strong>分歧是事实陈述，不断言谁错</strong>；但对网关计费来说，只要和你实际结算渠道不一致，报表就是偏的。</blockquote>
+
+<h2>三、结果（2026-12-19）</h2>
+<table>
+<tr><th>分类</th><th>数量</th><th>说明</th></tr>
+<tr><td>精确匹配</td><td>26</td><td>其中 19 条价格一致（±0.1%），7 条分歧</td></tr>
+<tr><td>仅裸名匹配</td><td>236</td><td>其中 198 条存在歧义，不能直接对齐</td></tr>
+<tr><td>LiteLLM 未收录</td><td>215</td><td>= 126 个渠道变体 + <strong>89 个基础模型</strong></td></tr>
+</table>
+<p><strong>89 个基础模型未收录</strong>意味着：如果你的流量走这些模型，LiteLLM 的 spend 统计对它们的计费是 <code>$0</code>。</p>
+<p>7 条价格分歧（USD/百万 token，输入/输出，OpenRouter vs LiteLLM）：</p>
+<table>
+<tr><th>模型</th><th>OpenRouter</th><th>LiteLLM</th></tr>
+<tr><td>deepseek/deepseek-chat</td><td>0.2574 / 1.0287</td><td>0.28 / 0.42</td></tr>
+<tr><td>deepseek/deepseek-v4-pro</td><td>0.8812 / 1.5082</td><td>1.32 / 3.96</td></tr>
+<tr><td>deepseek/deepseek-v4-flash</td><td>0.09 / 0.18</td><td>0.3 / 1.2</td></tr>
+<tr><td>deepseek/deepseek-v4-flash-vision-exp</td><td>0.2156 / 0.6468</td><td>0.3 / 1.2</td></tr>
+<tr><td>deepseek/deepseek-v3.2</td><td>0.26 / 0.38</td><td>0.28 / 0.4</td></tr>
+<tr><td>scaledown/summarize</td><td>0.04 / 0</td><td>0.05 / 0</td></tr>
+<tr><td>scaledown/extract</td><td>0.04 / 0</td><td>0.05 / 0</td></tr>
+</table>
+<p>最值得注意的是 <code>deepseek-chat</code>：<strong>输出价两边方向相反</strong>（LiteLLM 记 <code>$0.42</code>，OpenRouter 挂牌 <code>$1.0287</code>）。输出价通常占账单大头，如果你的实际结算接近渠道挂牌价，网关报表会把这部分成本<strong>低估约 59%</strong>——预算报警永远不响。</p>
+
+<h2>四、怎么复算</h2>
+<p>单文件脚本，无第三方依赖（Python 3 标准库）：</p>
+<pre><code>curl -O https://unclekfckfc.github.io/audit/litellm-diff/diff.py
+python3 diff.py</code></pre>
+<p>脚本自己拉两个源、做键级对照、输出与线上 <code>diff.json</code> 相同结构的结果。数据每天随价格库构建自动重建两次，不是一次性快照：</p>
+<ul>
+<li>对照页（人读）：<a href="https://unclekfckfc.github.io/audit/litellm-diff/">https://unclekfckfc.github.io/audit/litellm-diff/</a></li>
+<li>机器可读：<a href="https://unclekfckfc.github.io/audit/litellm-diff/diff.json">https://unclekfckfc.github.io/audit/litellm-diff/diff.json</a></li>
+</ul>
+<p>我也把这份影响面数据补到了官方 <a href="https://github.com/BerriAI/litellm/issues/58561#issuecomment-7862075636">issue #58561 的评论</a>里（纯数据，匹配规则可按维护者偏好调整），供修复时参考。</p>
+
+<h2>五、给网关用户的三条自查建议</h2>
+<ol>
+<li><strong>对账</strong>：抽一天真实账单和 LiteLLM spend 报表对比总额，偏差 &gt;5% 就值得查 cost map 覆盖；</li>
+<li><strong>盯 <code>$0</code> 行</strong>：spend 明细里单价为 0 的模型行就是未收录名单，优先补自定义 pricing（<code>input_cost_per_token</code> / <code>output_cost_per_token</code>）；</li>
+<li><strong>别只信一边</strong>：厂商调价后 cost map 更新有延迟，关键模型建议双源核对，尤其是输出价。</li>
+</ol>
+<p>对照数据每日更新，欢迎拿去复算、挑错。</p>
+
+<footer>
+<p>数据与工具：<a href="https://unclekfckfc.github.io/price/site/">477 个模型每日挂牌价</a> · <a href="https://unclekfckfc.github.io/audit/report/">30 秒自助成本报告</a> · <a href="https://github.com/unclekfckfc/ai-model-prices-mcp">MCP server（Claude / Cursor 直接查价）</a> · <a href="https://unclekfckfc.github.io/audit/">企业成本体检三档</a></p>
+<p>署名即可商用（CC BY 4.0）。分歧为事实陈述，不构成对任何一方的错误判定。</p>
+</footer>
+</body>
+</html>
