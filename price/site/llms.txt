@@ -18,6 +18,7 @@
 
 ## 机器接口（给 AI 客户端与 Agent）
 - MCP server：https://github.com/unclekfckfc/ai-model-prices-mcp （stdio，本地运行，无需密钥）
+- 官方 MCP Registry 收录：io.github.unclekfckfc/ai-model-prices-mcp（status active，包条目带 SHA-256）；MCPB 一键安装包：https://github.com/unclekfckfc/ai-model-prices-mcp/releases/latest/download/ai-model-prices-mcp.mcpb
 - 一行启动（Claude Desktop / Cursor / Cline / Continue 的 MCP 配置里填这一条即可）：
   uvx --from git+https://github.com/unclekfckfc/ai-model-prices-mcp ai-model-prices-mcp
 - MCP 工具：search_models / get_model_price / estimate_monthly_cost / cheapest_models_for_usage / litellm_costmap_check（v1.1.0）

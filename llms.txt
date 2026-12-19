@@ -50,7 +50,7 @@
 - [成本计算器](https://unclekfckfc.github.io/price/site/calculator.html)：填月 token 量直接出月账单
 - [全量 JSON](https://unclekfckfc.github.io/price/site/api/v1/models.json)：477 条，含 `generated_at`
 - [变更记录](https://unclekfckfc.github.io/price/site/changes/)
-- [MCP server](https://github.com/unclekfckfc/ai-model-prices-mcp)：让 Claude / Cursor 等 MCP 客户端直接查价与算账（v1.1.0，含 litellm_costmap_check）
+- [MCP server](https://github.com/unclekfckfc/ai-model-prices-mcp)：让 Claude / Cursor 等 MCP 客户端直接查价与算账（v1.1.0，含 litellm_costmap_check）；已收录官方 MCP Registry：io.github.unclekfckfc/ai-model-prices-mcp（MCPB 一键安装包随 Release 发布）
 - [字段与接口](https://unclekfckfc.github.io/price/site/data.html)
 - [成本体检与三档报价](https://unclekfckfc.github.io/audit/)
 - [30 秒自助成本报告（免费，免注册）](https://unclekfckfc.github.io/audit/report/)：填月输入/输出 token 与当前模型，直接出名义成本、含重试成本与分层路由替代方案，全程在浏览器本地计算
