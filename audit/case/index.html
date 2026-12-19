@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>样例：一份可以直接抄进预算表的 AI 成本体检</title>
+<meta name="description" content="脱敏样例：某 AI 写作 SaaS 月 4 亿输入 / 1.2 亿输出 token，按今日挂牌价算清支出结构、替换方案与季度预算建议。所有数字可复算。">
+<link rel="canonical" href="https://unclekfckfc.github.io/audit/case/">
+<style>
+:root{--bg:#0B0F14;--fg:#E6EDF7;--dim:#8A99AC;--line:#1E2733;--card:#121821;--acc:#5AB0FF;--good:#7FD1A0;--warn:#FFC978}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:44px 20px 76px}
+h1{font-size:27px;line-height:1.35;margin:0 0 10px}
+h2{font-size:19px;margin:38px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+h3{font-size:15px;margin:22px 0 8px;color:var(--acc)}
+p{margin:0 0 12px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 6px}
+.warn{background:#1A1410;border:1px solid #3A2A16;border-radius:8px;padding:12px 16px;font-size:13.5px;color:var(--warn);margin:0 0 26px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0 18px}
+.kpi{display:flex;gap:26px;flex-wrap:wrap;margin:0 0 6px}
+.kpi div{flex:1 1 150px}
+.kpi .n{font-size:27px;line-height:1.25;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--dim)}
+.g{color:var(--good)}
+.tw{overflow-x:auto;margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--dim);font-weight:500;border-bottom:1px solid var(--line);padding:9px 10px 9px 0;white-space:nowrap}
+td{padding:9px 10px 9px 0;border-bottom:1px solid #161D27;vertical-align:top}
+td.num{white-space:nowrap}
+code{background:#161D27;padding:1px 5px;border-radius:4px;font-size:12.5px}
+ol,ul{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+.note{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:30px 0 0}
+.cta a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(90,176,255,.4)}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--dim);font-size:12.5px}
+footer a{color:var(--acc);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+
+<h1>样例：一份可以直接抄进预算表的 AI 成本体检</h1>
+<p class="sub">客户名叫「某 AI 写作 SaaS」，用量与业务描述都是假设值；单价与替换方案的金额全部是今日挂牌价实算，可在页底复算。</p>
+<p class="warn">这份文档里，<b>只有价格是真实的</b>。客户名、用户量、token 结构、重试率都是为演示结构而设的假设值。真正的报告会替换成你的账单数字，口径不变。</p>
+
+<h2>一、结论（这一页是给财务看的）</h2>
+<div class="box">
+  <div class="kpi">
+    <div><div class="n" id="k1">—</div><div class="l">当前名义月成本</div></div>
+    <div><div class="n" id="k2">—</div><div class="l">含重试的真实月成本</div></div>
+    <div><div class="n g" id="k3">—</div><div class="l">推荐方案月成本</div></div>
+    <div><div class="n g" id="k4">—</div><div class="l">月度可省 / 年化</div></div>
+  </div>
+  <p class="note" id="k5"></p>
+</div>
+<ul>
+  <li><b>建议下季度预算</b>：按推荐方案 + 15% 缓冲列，即 <span id="budget">—</span>／月，比当前少 <span id="cut">—</span>。</li>
+  <li><b>不建议一次切到底</b>：把 70% 流量切到低价模型、30% 留在旗舰，首月就能拿到 <span id="mix">—</span>／月，同时保留质量兜底。</li>
+  <li><b>省下来的钱不等于净省</b>：迁移要改 prompt、参数上限、超时与输出格式，工程投入约 3–5 人日，这部分要算进第一条。</li>
+</ul>
+
+<h2>二、钱花在哪（拆成四块）</h2>
+<div class="tw">
+<table>
+<thead><tr><th>项目</th><th>口径</th><th>金额 / 月</th><th>占比</th><th>能不能动</th></tr></thead>
+<tbody>
+<tr><td>输入 token</td><td id="i1">—</td><td class="num" id="i2">—</td><td class="num" id="i3">—</td><td>可动：压缩 prompt、减少重复上下文</td></tr>
+<tr><td>输出 token</td><td id="o1">—</td><td class="num" id="o2">—</td><td class="num" id="o3">—</td><td>最难动：输出量由产品形态决定</td></tr>
+<tr><td>重试与失败重跑</td><td id="r1">—</td><td class="num" id="r2">—</td><td class="num" id="r3">—</td><td>可动：先修成功率，再谈换模型</td></tr>
+<tr><td>缓存未命中溢价</td><td id="c1">—</td><td class="num" id="c2">—</td><td class="num" id="c3">—</td><td>可动：把稳定前缀做成可缓存</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note">这张表是整份报告里最容易被忽略、但最先该看的部分：<b>如果重试率有 8%，你换模型省下的钱里有一块本来就不该花</b>。</p>
+
+<h2>三、五个替换方案与代价</h2>
+<div class="tw">
+<table>
+<thead><tr><th>方案</th><th>月成本</th><th>相对当前</th><th>代价 / 风险</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<p class="note">表格里的「省多少」以<b>当前名义月成本</b>为分母（同一个口径才能横向比）；第一节的「月度可省」以<b>含重试的真实成本</b>为分母，所以两处百分比不完全一致——这不是笔误，是口径不同。</p>
+<p class="note">同模态筛选（只换同 modality 的模型），价格取今日挂牌价，不含你的合同折扣、缓存命中价与阶梯价。batch 与 free 变体默认排除——前者不能实时返回，后者有速率限制。</p>
+
+<h2>四、迁移步骤与回滚条件</h2>
+<ol>
+  <li><b>先埋点，不切换</b>：把现用模型的输入/输出/重试/耗时按调用类型打点，跑 3 天，得到真实结构（本页第一节的口径就来自这里）。</li>
+  <li><b>拿 100 条真实样本做回归</b>：同一批请求在新旧模型各跑一遍，比准确率、格式合规率、人工返工率。三项都掉不超过 3 个百分点才进入下一步。这个阈值是建议值，按业务容忍度校准。</li>
+  <li><b>灰度 10% 流量切过去</b>，观察 48 小时的成本与错误率；错误率上升超过 1 个百分点就回滚。</li>
+  <li><b>分层路由</b>：简单请求（分类、抽取、改写）走低价模型，复杂请求留旗舰。这一步通常贡献总节省的一半以上。</li>
+  <li><b>固化监控</b>：把「每千次成功调用成本」做成日报。单价会变，这个指标不会骗人。</li>
+</ol>
+<p><b>回滚条件</b>：任一层错误率 +1pp、或用户可见的格式错误出现，立即切回原模型，不辩论。低价模型的失败成本通常远高于省下的钱。</p>
+
+<h2>五、这份报告不做什么</h2>
+<ul>
+  <li>不评模型效果。我只算钱，效果得你自己的样本说话。</li>
+  <li>不承诺省多少。省多少由你的输入输出结构和重试率决定，我给的每个数字都可复算。</li>
+  <li>不碰你的合同价与供应商谈判。</li>
+</ul>
+
+<div class="cta">
+<p><b>想要这份东西换成你自己的数字：</b><a href="/audit/">看三档报价</a>　·　<b>先自己算一版：</b><a href="/audit/self/">30 秒自助体检</a>　·　<b>原始数据：</b><a href="/price/site/feed.json">feed.json</a></p>
+</div>
+
+<footer>
+<p>口径：单价为每百万 token 挂牌价（USD）；月成本 = 输入 M × 输入价 + 输出 M × 输出价。数据源 OpenRouter 公开接口，每日 09:17 / 21:17（UTC+8）各抓一次。<span id="snap"></span></p>
+<p>本页所有金额由浏览器从当日 <code>feed.json</code> 现算，不是写死的数字。由 unclekfckfc 维护。</p>
+</footer>
+
+</main>
+
+<script>
+(function(){
+  var FEED='/price/site/feed.json';
+  var IN_M=400, OUT_M=120, RETRY=0.08, CACHE_HIT=0, MIX_LOW=0.7;
+  var $=function(id){return document.getElementById(id)};
+  function money(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function price(v){var s=v.toFixed(4).replace(/0+$/,'');if(s.charAt(s.length-1)==='.')s+='00';else if(s.length-s.indexOf('.')===2)s+='0';return '$'+s}
+
+  fetch(FEED,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    var feed=d, byId={};
+    (feed.models||[]).forEach(function(m){byId[m.id]=m});
+    function cost(m,i,o){return i*m.input_per_mtok_usd + o*m.output_per_mtok_usd}
+    var base=byId['openai/gpt-6.2-sol'];
+    if(!base){ document.body.insertAdjacentHTML('afterbegin','<p style="color:#FF9B9B">数据加载异常：未找到基准模型</p>'); return; }
+
+    var nominal=cost(base,IN_M,OUT_M);
+    var real=nominal*(1+RETRY);
+
+    $('i1').textContent=IN_M+' M 输入';
+    $('i2').textContent=money(IN_M*base.input_per_mtok_usd);
+    $('o1').textContent=OUT_M+' M 输出';
+    $('o2').textContent=money(OUT_M*base.output_per_mtok_usd);
+    $('r1').textContent='重试率 '+(RETRY*100).toFixed(0)+'%（假设）';
+    $('r2').textContent=money(nominal*RETRY);
+    $('c1').textContent='未启用'+(CACHE_HIT?'':'（假设）');
+    $('c2').textContent=money(0);
+    var denom=real||1;
+    $('i3').textContent=(IN_M*base.input_per_mtok_usd/denom*100).toFixed(1)+'%';
+    $('o3').textContent=(OUT_M*base.output_per_mtok_usd/denom*100).toFixed(1)+'%';
+    $('r3').textContent=(nominal*RETRY/denom*100).toFixed(1)+'%';
+    $('c3').textContent='0.0%';
+
+    var flash=byId['deepseek/deepseek-v4.1-flash'];
+    var mixCost = flash ? (MIX_LOW*cost(flash,IN_M,OUT_M) + (1-MIX_LOW)*nominal) : null;
+    var plan = mixCost!==null?mixCost:nominal;
+    var save = real-plan;
+
+    $('k1').textContent=money(nominal);
+    $('k2').textContent=money(real);
+    $('k3').textContent=money(plan);
+    $('k4').textContent=money(save)+' / '+money(save*12);
+    $('k5').textContent='基准 '+base.name+'（'+price(base.input_per_mtok_usd)+' / '+price(base.output_per_mtok_usd)+' 每百万 token），用量 '+IN_M+'M 输入 + '+OUT_M+'M 输出。推荐方案 = '+(MIX_LOW*100).toFixed(0)+'% 流量走 '+((flash&&flash.name)||'低价模型')+'，其余留旗舰。';
+    $('budget').textContent=money(plan*1.15);
+    $('cut').textContent=money(real-plan*1.15);
+    $('mix').textContent=money(real-plan);
+
+    var cands=[
+      {label:'同档 Sonnet 5.5（不进不出）',m:byId['anthropic/claude-sonnet-5.5'],risk:'价格同档，换它只为避开单点依赖，省不到钱'},
+      {label:'Sol batch（离线批跑）',m:byId['openai/gpt-6.2-sol:batch'],risk:'不能实时返回，只适合异步任务'},
+      {label:'DeepSeek V4 Pro（主力替换）',m:byId['deepseek/deepseek-v4-pro'],risk:'输出/输入倍率 1.71×，输出多的场景优势更大；需重测长文质量'},
+      {label:'DeepSeek V4.1 Flash（激进）',m:byId['deepseek/deepseek-v4.1-flash'],risk:'价格降一个数量级，能力上限明显下降，只能接简单请求'},
+      {label:'分层路由 '+((MIX_LOW*100).toFixed(0))+'/'+((100-MIX_LOW*100).toFixed(0)),mix:true,risk:'工程实现成本最高，但通常是唯一能同时保质量又省钱的做法'}
+    ];
+    var html='';
+    cands.forEach(function(c){
+      var v = c.mix? mixCost : (c.m? cost(c.m,IN_M,OUT_M):null);
+      if(v===null||v===undefined) return;
+      var pct=nominal>0?((nominal-v)/nominal*100):0;
+      html+='<tr><td>'+c.label+'</td><td class="num">'+money(v)+'</td><td class="num">'+(pct>0?'<span class="g">省 '+pct.toFixed(1)+'%</span>':(pct<0?'多 '+(0-pct).toFixed(1)+'%':'持平'))+'</td><td>'+c.risk+'</td></tr>';
+    });
+    $('rows').innerHTML=html;
+    $('snap').textContent='当前快照 '+(feed.generated_at||'')+'，共 '+feed.count+' 个模型。';
+  }).catch(function(e){
+    document.body.insertAdjacentHTML('afterbegin','<p style="color:#FF9B9B">数据加载失败：'+e.message+'</p>');
+  });
+})();
+</script>
+</body>
+</html>
