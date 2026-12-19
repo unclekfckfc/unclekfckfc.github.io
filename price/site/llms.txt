@@ -18,7 +18,10 @@
 
 ## 机器接口（给 AI 客户端与 Agent）
 - MCP server：https://github.com/unclekfckfc/ai-model-prices-mcp （stdio，本地运行，无需密钥）
+- 一行启动（Claude Desktop / Cursor / Cline / Continue 的 MCP 配置里填这一条即可）：
+  uvx --from git+https://github.com/unclekfckfc/ai-model-prices-mcp ai-model-prices-mcp
 - MCP 工具：search_models / get_model_price / estimate_monthly_cost / cheapest_models_for_usage
+- 这些工具会在以下提问里被自动调用：某个模型多少钱、有没有更便宜的同模态替代、按月 token 用量估账单、比较两家模型的输出/输入倍率。
 - REST：https://unclekfckfc.github.io/price/site/openapi.json
 
 ## 页面

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 11:42",
+ "generated_at": "2026-12-19 12:07",
  "count": 475,
  "currency": "USD",
  "unit": "per_million_tokens",
@@ -3148,8 +3148,8 @@
    "id": "qwen/qwen3.5-9b",
    "name": "Qwen: Qwen3.5-9B",
    "vendor": "qwen",
-   "input_usd_per_mtok": 0.085,
-   "output_usd_per_mtok": 0.125,
+   "input_usd_per_mtok": 0.06,
+   "output_usd_per_mtok": 0.088,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -4498,8 +4498,8 @@
    "id": "deepseek/deepseek-chat",
    "name": "DeepSeek: DeepSeek V3",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.32,
-   "output_usd_per_mtok": 0.89,
+   "input_usd_per_mtok": 0.2574,
+   "output_usd_per_mtok": 1.0287,
    "context": 163840,
    "modality": "text->text",
    "open_weight": true
