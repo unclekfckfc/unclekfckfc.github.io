@@ -43,9 +43,9 @@
 - Qwen: Qwen3.7 Flash（qwen）：$0.0300 /M，输出 $0.1300 /M，上下文 1000000
 - OpenAI: gpt-oss-20b（openai）：$0.0300 /M，输出 $0.1300 /M，上下文 131072
 - Google: Gemma 4 26B A4B  (TEE)（google）：$0.0320 /M，输出 $0.1170 /M，上下文 262144
+- DeepSeek: DeepSeek V4.1 Flash 1214（deepseek）：$0.0340 /M，输出 $0.6000 /M，上下文 1048576
+- DeepSeek: DeepSeek Flash Latest（deepseek）：$0.0340 /M，输出 $0.6000 /M，上下文 1048576
 - DeepSeek: DeepSeek V4.1 Flash 1017 (batch)（deepseek）：$0.0350 /M，输出 $0.1490 /M，上下文 1048576
 - Amazon: Nova Micro 1.0（amazon）：$0.0350 /M，输出 $0.1400 /M，上下文 128000
 - OpenAI: gpt-oss-120b（openai）：$0.0370 /M，输出 $0.1700 /M，上下文 131072
 - Cohere: Command R7B (12-2024)（cohere）：$0.0375 /M，输出 $0.1500 /M，上下文 128000
-- ScaleDown: Summarize（scaledown）：$0.0400 /M，输出 $0.0000 /M，上下文 1000000
-- ScaleDown: Extract（scaledown）：$0.0400 /M，输出 $0.0000 /M，上下文 1000000
