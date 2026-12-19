@@ -1,0 +1,51 @@
+name: site-links
+
+# 把手写静态页（audit / questions / answers / radar / q / articles）统一补上 /bill/ 页脚入口。
+# 幂等：带 data-bill-link="1" 标记的页面跳过；日跑一次，防止本地重新上传后丢失。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/site-links.yml'
+      - 'scripts/patch_bill_link.py'
+  schedule:
+    - cron: "10 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-links
+  cancel-in-progress: false
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch /bill/ footer into hand-written pages
+        run: |
+          test -f scripts/patch_bill_link.py || { echo 'patch script missing'; exit 1; }
+          for d in audit questions answers radar q articles; do
+            if [ -d "$d" ]; then echo "== $d"; python3 scripts/patch_bill_link.py "$d"; fi
+          done
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "site-bot"
+          git config user.email "site-bot@users.noreply.github.com"
+          git add -A audit questions answers radar q articles
+          git commit -m "links: add /bill/ footer to static pages"
+          git pull --rebase --autostash origin main || true
+          git push origin main
+
+      - name: Verify footer present
+        run: |
+          for f in audit/index.html questions/index.html answers/index.html; do
+            if [ -f "$f" ]; then grep -q 'data-bill-link="1"' "$f" || { echo "footer missing in $f"; exit 1; }; fi
+          done
+          echo footer-ok
