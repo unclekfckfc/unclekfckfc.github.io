@@ -29,6 +29,7 @@ jobs:
               echo "ok $p"
             fi
           done
+
           count=$(curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/price/site/api/v1/models.json" | python3 -c "import sys,json;print(json.load(sys.stdin).get('count',0))" || echo 0)
           count=${count:-0}
           echo "models count: $count"
@@ -36,10 +37,29 @@ jobs:
             echo "models.json count=$count (<100)" | tee -a fail.txt
             fail=1
           fi
+
           if ! curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/site-sitemap.xml" | grep -q '/bill/'; then
             echo "site-sitemap.xml missing /bill/" | tee -a fail.txt
             fail=1
           fi
+
+          # /bill/ 计算器不能被发布流程或手工改版改坏
+          B=$(curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/bill/" || true)
+          for m in 'id="model"' 'id="leadForm"' 'src=bill'; do
+            if ! printf '%s' "$B" | grep -q "$m"; then
+              echo "/bill/ missing marker $m" | tee -a fail.txt
+              fail=1
+            fi
+          done
+
+          # 价格库页面必须带 /bill/ 页脚入口（bill-links / site-links 工作流产物）
+          for p in /price/site/pricing.html /audit/report/; do
+            if ! curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE$p" | grep -q 'data-bill-link="1"'; then
+              echo "$p missing /bill/ footer link" | tee -a fail.txt
+              fail=1
+            fi
+          done
+
           echo "fail=$fail" >> "$GITHUB_OUTPUT"
 
       - name: Open issue on failure
