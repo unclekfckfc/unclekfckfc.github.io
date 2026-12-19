@@ -10,6 +10,7 @@ on:
     paths:
       - '.github/workflows/build-price.yml'
       - 'price/gen.py'
+      - 'price/litellm_diff.py'
       - 'price/confirm.py'
       - 'price/outreach.py'
       - 'price/extra.py'
@@ -41,7 +42,7 @@ jobs:
 
       - name: Check generator in repo
         run: |
-          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/pay.py price/beacon.py price/today.py price/app.tpl.html; do
+          for f in price/gen.py price/confirm.py price/outreach.py price/extra.py price/picks.py price/pay.py price/beacon.py price/today.py price/litellm_diff.py price/app.tpl.html; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
 
@@ -77,6 +78,13 @@ jobs:
         run: |
           cd price && python3 confirm.py
           test -f dist/confirmed.json && test -f dist/feed.xml && test -f dist/social/index.html
+
+      - name: LiteLLM cost map diff
+        # 对照页每日重建；LiteLLM 源偶发不可达时不阻断主构建，页面保留上一次成功版本
+        continue-on-error: true
+        run: |
+          ( cd price && python3 litellm_diff.py )
+          test -f audit/litellm-diff/index.html && test -f audit/litellm-diff/diff.json
 
       - name: Picks pages (cost per real workload)
         env:
@@ -164,7 +172,7 @@ jobs:
           touch .nojekyll
           git config user.name "price-bot"
           git config user.email "price-bot@users.noreply.github.com"
-          git add -A price/site price/snapshots .nojekyll "$IDX_KEY.txt"
+          git add -A price/site price/snapshots .nojekyll "$IDX_KEY.txt" audit/litellm-diff
           git commit -m "build: $(date -u +%F) pages=$(find price/site -name '*.html' | wc -l) snaps=$(ls price/snapshots | wc -l) confirmed=$CONFIRMED" || echo no-changes
           git pull --rebase --autostash origin main || true
           git push origin main
@@ -201,7 +209,9 @@ jobs:
           urls = [f'{base}/', f'{base}/picks/', f'{base}/changes.html', f'{base}/changes/',
                   f'{base}/changes/{day}.html', f'{base}/pricing.html', f'{base}/new.html',
                   f'{base}/feed.xml', f'{base}/llms.txt', f'{base}/api/', f'{base}/order.html',
-                  f'{base}/pay/'] + picks
+                  f'{base}/pay/',
+                  'https://unclekfckfc.github.io/audit/litellm-diff/',
+                  'https://unclekfckfc.github.io/audit/litellm-diff/diff.json'] + picks
           data = {'host': host, 'key': key,
                   'keyLocation': f'https://{host}/{key}.txt', 'urlList': urls}
           req = urllib.request.Request('https://api.indexnow.org/indexnow',
@@ -229,6 +239,9 @@ jobs:
                      --retry-delay 2 --max-time 20 "$BASE/$p")
               [ "$CODE" = "200" ] || { echo "bad $p=$CODE"; FAIL=$((FAIL+1)); }
             done
+            AD=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-all-errors \
+                   --retry-delay 2 --max-time 20 "https://unclekfckfc.github.io/audit/litellm-diff/diff.json")
+            [ "$AD" = "200" ] || { echo "bad audit/litellm-diff=$AD"; FAIL=$((FAIL+1)); }
             S=$(curl -s "$BASE/sitemap.xml" | grep -c '<loc>' || true)
             K=$(curl -s -o /dev/null -w '%{http_code}' "https://unclekfckfc.github.io/$IDX_KEY.txt")
             echo "round $round: fails=$FAIL sitemap=$S key=$K"
