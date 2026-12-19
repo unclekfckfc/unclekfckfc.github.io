@@ -6,23 +6,24 @@
 - 生成时间：2026-12-19
 
 ```
-Subject: Daily price-change feed for 475 LLM APIs (free to cite)
+Subject: A free 30-second cost report your users can run themselves
 
 Hi Martian team,
 
-I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 475 models, sourced from OpenRouter's
-public API. Median paid input price today is $0.50/M.
+The question your users keep asking is "what would this workload cost on a cheaper model?"
+I built a small free tool that answers it in one page: monthly input tokens, output tokens,
+current model — out comes nominal cost, retry-adjusted cost, and a 70/30 routed alternative
+with the monthly and annual saving. No signup, runs entirely in the browser, data is today's
+list prices for 477 models.
 
-The part that might be useful: a machine-readable change feed, not a scrape. Each
-change is published only after it still holds the next day, so hour-scale source
-fluctuations don't show up as "price drops".
+  Free report: https://unclekfckfc.github.io/audit/report/
+  Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-  Feed: https://unclekfckfc.github.io/price/site/feed.xml   Snapshot: https://unclekfckfc.github.io/price/site/feed.json
-  Change log: https://unclekfckfc.github.io/price/site/changes/   Machine summary: https://unclekfckfc.github.io/price/site/llms.txt
+Changes are published only after they still hold the next day, so quiet days are published as empty.
 
-If a price table inside Martian is still maintained by hand, I can supply a daily
-diff feed ($220/mo) or a one-off comparison page ($420). Happy to send the last
-7 days of diffs first, free, so you can check coverage before paying.
+Useful for Martian because 主打自动选最合适的模型，价格对比是它对外解释成本的核心. If you'd rather answer that question inside your own product,
+the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).
+No charge for the report page; I do paid cost audits when a team wants it done for them.
 
 — ModelPrice
 

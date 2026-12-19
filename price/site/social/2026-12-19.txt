@@ -1,22 +1,22 @@
 === X ===
-2026-12-18 确认调价 10 条（2 降 8 涨）
-Thinking Machines: Inkling 2 Mini $0.07→$0.02（-66.9%）；Amazon Ergo $1.00→$0.78（-22.0%）；Qwen: Qwen3.6 27B (TEE) $0.25→$0.31（+24.5%）
+2026-12-18 确认调价 11 条（2 降 9 涨）
+Thinking Machines: Inkling 2 Mini $0.07→$0.02（-66.9%）；Amazon Ergo $1.00→$0.78（-22.0%）；Qwen: Qwen3.5-9B $0.08→$0.09（+11.8%）
 次日复核过才发，源站短时波动不算。
 https://unclekfckfc.github.io/price/site/changes/
 
 === 即刻 ===
-2026-12-18 确认调价 10 条
+2026-12-18 确认调价 11 条
 
-Thinking Machines: Inkling 2 Mini $0.07→$0.02（-66.9%）；Amazon Ergo $1.00→$0.78（-22.0%）；Qwen: Qwen3.6 27B (TEE) $0.25→$0.31（+24.5%）
+Thinking Machines: Inkling 2 Mini $0.07→$0.02（-66.9%）；Amazon Ergo $1.00→$0.78（-22.0%）；Qwen: Qwen3.5-9B $0.08→$0.09（+11.8%）
 
 口径：只发第二天价格还是这个数的变动，当日快照差异只留档不发布。
 全部模型：https://unclekfckfc.github.io/price/site/
 变动归档：https://unclekfckfc.github.io/price/site/changes/
 
 === HN ===
-Confirmed LLM price changes, 2026-12-18 (10 models)
+Confirmed LLM price changes, 2026-12-18 (11 models)
 
-Thinking Machines: Inkling 2 Mini $0.07→$0.02（-66.9%）；Amazon Ergo $1.00→$0.78（-22.0%）；Qwen: Qwen3.6 27B (TEE) $0.25→$0.31（+24.5%）
+Thinking Machines: Inkling 2 Mini $0.07→$0.02（-66.9%）；Amazon Ergo $1.00→$0.78（-22.0%）；Qwen: Qwen3.5-9B $0.08→$0.09（+11.8%）
 
 Rule: a change is published only if the price still holds the next day, so single-hour source fluctuations never appear here.
 https://unclekfckfc.github.io/price/site/changes/

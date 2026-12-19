@@ -1,9 +1,29 @@
 {
- "generated_at": "2026-12-19 12:07",
- "count": 475,
+ "generated_at": "2026-12-19 13:33",
+ "count": 477,
  "currency": "USD",
  "unit": "per_million_tokens",
  "models": [
+  {
+   "id": "prime-intellect/intellect-4",
+   "name": "Prime Intellect: INTELLECT-4",
+   "vendor": "prime-intellect",
+   "input_usd_per_mtok": 0.1,
+   "output_usd_per_mtok": 0.4,
+   "context": 1048576,
+   "modality": "text->text",
+   "open_weight": true
+  },
+  {
+   "id": "prime-intellect/intellect-4:free",
+   "name": "Prime Intellect: INTELLECT-4 (free)",
+   "vendor": "prime-intellect",
+   "input_usd_per_mtok": 0.0,
+   "output_usd_per_mtok": 0.0,
+   "context": 1048576,
+   "modality": "text->text",
+   "open_weight": true
+  },
   {
    "id": "google/gemini-helium",
    "name": "Google: Gemini Helium",
@@ -98,7 +118,7 @@
    "id": "deepseek/deepseek-v4.1-flash-1214",
    "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.034,
+   "input_usd_per_mtok": 0.15,
    "output_usd_per_mtok": 0.6,
    "context": 1048576,
    "modality": "text+image->text",
@@ -118,8 +138,8 @@
    "id": "deepseek/deepseek-v4.1-flash-1214:batch",
    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.048,
-   "output_usd_per_mtok": 0.19,
+   "input_usd_per_mtok": 0.05,
+   "output_usd_per_mtok": 0.15,
    "context": 1048576,
    "modality": "text+image->text",
    "open_weight": true
@@ -1418,7 +1438,7 @@
    "id": "~deepseek/deepseek-flash-latest",
    "name": "DeepSeek: DeepSeek Flash Latest",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.034,
+   "input_usd_per_mtok": 0.15,
    "output_usd_per_mtok": 0.6,
    "context": 1048576,
    "modality": "text+image->text",
@@ -3148,8 +3168,8 @@
    "id": "qwen/qwen3.5-9b",
    "name": "Qwen: Qwen3.5-9B",
    "vendor": "qwen",
-   "input_usd_per_mtok": 0.06,
-   "output_usd_per_mtok": 0.088,
+   "input_usd_per_mtok": 0.085,
+   "output_usd_per_mtok": 0.125,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true

@@ -6,19 +6,21 @@
 - 生成时间：2026-12-19
 
 ```
-主题：Dify 的模型价格表，要不要接一个自动源
+主题：Dify 的用户常问「换个模型能省多少」，这有个 30 秒出答案的免费工具
 
 你好，
 
-我维护一个 AI 模型价格库：475 个模型的挂牌价，每天 09:17 自动抓取、自动生成页面、自动记录变动。
+我维护一个 AI 模型价格库（477 个模型挂牌价，每日抓取、次日复核后发布），并做了一个免费的自助成本报告页：
+填月输入 token、月输出 token、当前模型三个数，直接出名义成本、含重试成本、分层路由替代方案，
+以及每月/每年能省多少。不用注册，全程在浏览器本地计算，数据是当日真实挂牌价。
 
-一个可能对你有用的点：变动只发“第二天价格还是这个数”的条目，源站一小时内抖来抖去的值不会被当成降价写进去。当日输入价中位 $0.50/M，最低 $0.02/M。
+  免费报告：https://unclekfckfc.github.io/audit/report/
+  脱敏样例（公式在页脚）：https://unclekfckfc.github.io/audit/case/
 
-  变动 RSS：https://unclekfckfc.github.io/price/site/feed.xml
-  全量快照：https://unclekfckfc.github.io/price/site/feed.json
-  变动归档：https://unclekfckfc.github.io/price/site/changes/
+变动只发布次日复核仍成立的条目；没有变动的日子会公开发布为空，方便核对口径。
 
-如果 Dify 里的价格提示现在是手工维护的，可以直接接这个源；也可以按你们的场景定制一页对比。我可以先免费给一周的 diff，你看覆盖够不够再谈钱。
+对 Dify 的用处：应用编排里要选模型，用户天天问价格。同样的数字也有每日 JSON 源（CC BY 4.0，可免费引用）：https://unclekfckfc.github.io/price/site/feed.json。
+报告页本身免费；需要我替团队把账算完并给落地建议时，才有付费的成本体检。
 
 — ModelPrice
 
