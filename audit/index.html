@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI 模型成本体检 · 报价与交付</title>
-<meta name="description" content="按你自己的 token 用量，算清 472 个模型里哪些调用该换、换完省多少、哪些不能换。快检 ¥2,000，深度 ¥5,000，月度托管 ¥1,500。">
+<meta name="description" content="按你自己的 token 用量，算清近 500 个模型里哪些调用该换、换完省多少、哪些不能换。快检 ¥2,000，深度 ¥5,000，月度托管 ¥1,500。">
 <style>
 :root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF;--ok:#3FB950}
 *{box-sizing:border-box}
@@ -33,7 +33,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 <div class="wrap">
 
 <h1>AI 模型成本体检</h1>
-<p class="lead">按你自己的 token 用量，算清 472 个模型里哪些调用该换、换完省多少、哪些换了会出事。</p>
+<p class="lead">按你自己的 token 用量，算清 <span id="leadN">475</span> 个模型里哪些调用该换、换完省多少、哪些换了会出事。</p>
 
 <div class="card">
 <p style="margin:0">这件事的本质是一道帐：<b>成本 = 输入 token × 输入价 + 输出 token × 输出价</b>。同一句「便宜」，在不同用量结构下能差 2.37 倍（月 1 亿 token 时，9:1 的中位月成本 $70.25，3:7 是 $166.75）。所以不能只看单价榜单，得把你的用量填进去。</p>
@@ -84,7 +84,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 <tr><td>旗舰 Sol</td><td>$440.00</td><td>—</td></tr>
 <tr><td>同档 Sonnet 5.5</td><td>$440.00</td><td>0%</td></tr>
 <tr><td>Sol batch</td><td>$220.00</td><td>省 50.0%</td></tr>
-<tr><td>DeepSeek v4-pro</td><td>$107.42</td><td>省 75.6%</td></tr>
+<tr><td>DeepSeek v4-pro</td><td>$105.60</td><td>省 76.0%</td></tr>
 <tr><td>v4.1-flash</td><td>$17.90</td><td>省 95.9%</td></tr>
 <tr><td>分层路由 70/30</td><td>$144.53</td><td>省 67.2%</td></tr>
 </table>
@@ -106,7 +106,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 
 <h2>口径与边界</h2>
 <ul>
-<li>数据源：OpenRouter 公开接口，每日重建；<span id="dsLine">当前 472 个模型，其中 444 个同时有输入价和输出价，443 个上下文 ≥ 100k</span>（本行按今日 CSV 现算，见页脚）</li>
+<li>数据源：OpenRouter 公开接口，每日重建；<span id="dsLine">当前 475 个模型，其中 447 个同时有输入价和输出价，447 个上下文 ≥ 100k</span>（按今日快照现算，见页脚）</li>
 <li>成本公式：输入量 × 输入价 + 输出量 × 输出价，单位美元/百万 token；只统计两边价格都大于 0 的模型</li>
 <li>不含：缓存折扣、阶梯价、batch 折扣、你的商务合同价（这些只能你自己提供）</li>
 <li>输出/输入倍率实测 1.00–82.81（中位 5.00）——这是「同价不同账」的根源</li>
@@ -133,17 +133,17 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
     if(cur!==''||row.length){row.push(cur);rows.push(row);}
     return rows;
   }
-  fetch('https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv?t='+Date.now(),{cache:'no-store'})
-   .then(function(r){return r.ok?r.text():Promise.reject();})
-   .then(function(t){
-     var R=parse(t); if(R.length<2) return;
-     var h=R[0], ii=h.indexOf('input_usd_per_mtok'), oi=h.indexOf('output_usd_per_mtok'), ci=h.indexOf('context');
-     if(ii<0||oi<0||ci<0) return;
-     var n=0,dual=0,c100=0;
-     for(var k=1;k<R.length;k++){var r=R[k]; if(!r||r.length<3||!r[0])continue; n++;
-       var iv=parseFloat(r[ii]), ov=parseFloat(r[oi]), cv=parseFloat(r[ci]);
+  fetch('/price/site/feed.json?t='+Date.now(),{cache:'no-store'})
+   .then(function(r){return r.ok?r.json():Promise.reject();})
+   .then(function(d){
+     var L=(d&&d.models)||[]; var n=0,dual=0,c100=0;
+     for(var k=0;k<L.length;k++){var r=L[k]; if(!r||!r.id)continue; n++;
+       var iv=parseFloat(r.input_per_mtok_usd), ov=parseFloat(r.output_per_mtok_usd), cv=parseFloat(r.context);
        if(iv>0&&ov>0)dual++; if(cv>=100000)c100++;}
-     if(n>100) el.textContent='当前 '+n+' 个模型，其中 '+dual+' 个同时有输入价和输出价，'+c100+' 个上下文 ≥ 100k';
+     if(n>100){
+       el.textContent='当前 '+n+' 个模型，其中 '+dual+' 个同时有输入价和输出价，'+c100+' 个上下文 ≥ 100k（数据时间 '+(d.generated_at||'')+'）';
+       var ln=document.getElementById('leadN'); if(ln) ln.textContent=n;
+     }
    }).catch(function(){});
 })();
 </script>
