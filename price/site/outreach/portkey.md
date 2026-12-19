@@ -3,14 +3,14 @@
 - 为什么找它：LLM 网关，客户最常问“换模型能省多少”
 - 触达入口：GitHub issue / 官网
 - 语言：英文
-- 生成时间：2026-12-18
+- 生成时间：2026-12-19
 
 ```
-Subject: Daily price-change feed for 472 LLM APIs (free to cite)
+Subject: Daily price-change feed for 475 LLM APIs (free to cite)
 
 Hi Portkey team,
 
-I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 472 models, sourced from OpenRouter's
+I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 475 models, sourced from OpenRouter's
 public API. Median paid input price today is $0.50/M.
 
 The part that might be useful: a machine-readable change feed, not a scrape. Each

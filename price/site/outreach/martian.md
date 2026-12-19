@@ -3,14 +3,14 @@
 - 为什么找它：主打自动选最合适的模型，价格对比是它对外解释成本的核心
 - 触达入口：官网表单
 - 语言：英文
-- 生成时间：2026-12-18
+- 生成时间：2026-12-19
 
 ```
-Subject: Daily price-change feed for 472 LLM APIs (free to cite)
+Subject: Daily price-change feed for 475 LLM APIs (free to cite)
 
 Hi Martian team,
 
-I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 472 models, sourced from OpenRouter's
+I run unclekfckfc.github.io/price/site — a daily snapshot of list prices for 475 models, sourced from OpenRouter's
 public API. Median paid input price today is $0.50/M.
 
 The part that might be useful: a machine-readable change feed, not a scrape. Each
