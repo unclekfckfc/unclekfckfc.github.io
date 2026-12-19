@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型成本体检报告（样例）</title>
+<meta name="description" content="一份完整的 AI 模型成本体检报告样例：月 1 亿 token、7:3，从 $440.00 到 $8.00 的六个方案真实账。">
+<style>
+@page{size:A4;margin:16mm}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 40px;max-width:900px;margin:0 auto;font:14px/1.7 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#1a1f26;background:#fff}
+.kicker{font-size:11px;letter-spacing:.18em;color:#7a8698;text-transform:uppercase}
+h1{font-size:26px;line-height:1.3;margin:6px 0 4px;letter-spacing:-.3px}
+.sub{color:#5b6675;font-size:13px;margin-bottom:22px}
+.meta{display:flex;gap:26px;flex-wrap:wrap;font-size:12px;color:#5b6675;border-top:1px solid #e6eaef;border-bottom:1px solid #e6eaef;padding:10px 0;margin-bottom:26px}
+.meta b{color:#1a1f26;font-weight:600}
+.cards{display:flex;gap:14px;margin:0 0 28px}
+.card{flex:1;border:1px solid #e6eaef;border-radius:10px;padding:16px 18px;background:#fafbfc}
+.card .k{font-size:12px;color:#5b6675;margin-bottom:6px}
+.card .v{font-size:24px;font-weight:700;letter-spacing:-.5px}
+.card .n{font-size:12px;color:#7a8698;margin-top:6px}
+.card.hi{background:#0f3d2e;border-color:#0f3d2e;color:#fff}
+.card.hi .k,.card.hi .n{color:#a9c8bb}
+h2{font-size:15px;margin:30px 0 10px;padding-left:10px;border-left:3px solid #0f3d2e}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0 4px}
+th{text-align:left;font-weight:600;color:#5b6675;font-size:11.5px;border-bottom:1.5px solid #cfd6df;padding:7px 8px}
+td{padding:9px 8px;border-bottom:1px solid #eef1f5;vertical-align:top}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.strong{font-weight:700}
+tr.cur td{background:#f6f8fa}
+.mid{font-size:11px;color:#8a94a3;margin-top:2px;font-family:ui-monospace,Menlo,monospace}
+ol,ul{margin:8px 0 0 20px;padding:0}
+li{margin-bottom:7px}
+.note{font-size:12px;color:#5b6675;background:#fafbfc;border:1px solid #e6eaef;border-radius:8px;padding:12px 14px;margin-top:14px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:4px;background:#eef2f6;color:#44505f;margin-left:6px}
+.foot{margin-top:34px;padding-top:12px;border-top:1px solid #e6eaef;font-size:11.5px;color:#8a94a3;line-height:1.7}
+.big{font-size:15px;font-weight:600;line-height:1.6;margin:0 0 6px}
+@media print{body{padding:0}}
+@media (max-width:640px){body{padding:22px 16px}.cards{flex-direction:column}.meta{gap:12px}}
+</style></head><body>
+<div style="max-width:900px;margin:0 auto;padding:10px 40px 0;font-size:12.5px"><a href="/audit/" style="color:#0f3d2e;text-decoration:none">← 回到报价与交付</a>　<span style="color:#8a94a3">这是样例报告，客户名与用量为假设值；数字按 2026-12-19 挂牌价现算，每日重算。</span></div>
+
+<div class="kicker">AI Model Cost Audit · 样例</div>
+<h1>你的模型账单还能降 67%，而且不用换供应商</h1>
+<div class="sub">以「月调用 1 亿 token、输入输出 7:3、全部走 GPT-6.2 Sol」为例，用当天 472 个模型的挂牌价重算。</div>
+
+<div class="meta">
+<div>报告编号 <b>AUDIT-2026-1219-SAMPLE</b></div>
+<div>数据日期 <b>2026-12-19</b></div>
+<div>样本 <b>472 个模型 / 444 个付费</b></div>
+<div>复核机制 <b>次日复核（THRESH 0.5%）</b></div>
+</div>
+
+<div class="cards">
+<div class="card"><div class="k">当前月成本</div><div class="v">$440.00</div><div class="n">1 亿 token · 7:3 · 无批处理</div></div>
+<div class="card hi"><div class="k">推荐路线月成本</div><div class="v">$144.53</div><div class="n">分层路由 70% 轻任务 / 30% 旗舰，省 67.2%</div></div>
+<div class="card"><div class="k">理论最低（全量降档）</div><div class="v">$8.00</div><div class="n">不建议全量：长输出场景质量风险高</div></div>
+</div>
+
+<h2>一、账单是怎么构成的</h2>
+<p class="big">问题不在单价贵，在于「输出占比」和「倍率」这两个被忽略的变量。</p>
+<ul>
+<li><b>输出倍率</b>：旗舰档普遍是输入价的 5 倍（Sol 2/10、Sonnet 5.5 2/10）。输出越重，账越向输出价倾斜。</li>
+<li><b>同价不等于同成本</b>：Claude Sonnet 5.5 和 GPT-6.2 Sol 挂牌价一字不差，1 亿 token 下月成本都是 $440.00——换供应商不会省钱，换倍率结构才会。</li>
+<li><b>batch 是唯一无风险的折扣</b>：主流厂商对折，代价只是异步。</li>
+</ul>
+
+<h2>二、六个方案的真实账（同一份 1 亿 token）</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th style="width:30%">方案</th><th class="num">输入 / 输出<br>$/1M</th><th class="num">倍率</th><th class="num">上下文</th><th class="num">月成本</th><th class="num">月省</th><th class="num">降幅</th></tr></thead>
+<tbody><tr class="cur"><td>现行：GPT-6.2 Sol<div class="mid">openai/gpt-6.2-sol</div></td>
+<td class="num">2 / 10</td>
+<td class="num">5.00×</td>
+<td class="num">1050k</td>
+<td class="num strong">$440.00</td>
+<td class="num">—</td>
+<td class="num"></td></tr><tr class="cur"><td>同档：Claude Sonnet 5.5<div class="mid">anthropic/claude-sonnet-5.5</div></td>
+<td class="num">2 / 10</td>
+<td class="num">5.00×</td>
+<td class="num">1000k</td>
+<td class="num strong">$440.00</td>
+<td class="num">—</td>
+<td class="num"></td></tr><tr><td>批处理：GPT-6.2 Sol batch<div class="mid">openai/gpt-6.2-sol:batch</div></td>
+<td class="num">1 / 5</td>
+<td class="num">5.00×</td>
+<td class="num">1050k</td>
+<td class="num strong">$220.00</td>
+<td class="num">$220.00</td>
+<td class="num">-50.0%</td></tr><tr><td>同档降价：DeepSeek v4-pro<div class="mid">deepseek/deepseek-v4-pro</div></td>
+<td class="num">0.888188 / 1.5082</td>
+<td class="num">1.70×</td>
+<td class="num">1049k</td>
+<td class="num strong">$107.42</td>
+<td class="num">$332.58</td>
+<td class="num">-75.6%</td></tr><tr><td>降档：DeepSeek v4.1-flash<div class="mid">deepseek/deepseek-v4.1-flash</div></td>
+<td class="num">0.05 / 0.48</td>
+<td class="num">9.60×</td>
+<td class="num">1049k</td>
+<td class="num strong">$17.90</td>
+<td class="num">$422.10</td>
+<td class="num">-95.9%</td></tr><tr><td>降档+批处理：v4.1-flash batch<div class="mid">deepseek/deepseek-v4.1-flash:batch</div></td>
+<td class="num">0.05 / 0.15</td>
+<td class="num">3.00×</td>
+<td class="num">1049k</td>
+<td class="num strong">$8.00</td>
+<td class="num">$432.00</td>
+<td class="num">-98.2%</td></tr></tbody></table>
+</div>
+<div class="note">同一份 1 亿 token，从 $8.00 到 $440.00，差 55 倍。这个差距里，约一半来自「选谁」，另一半来自「怎么用」。</div>
+
+<h2>三、建议的执行顺序（收益 / 风险比排序）</h2>
+<ol>
+<li><b>第一步，零风险：把能异步的任务全部改走 batch。</b>现行 $440.00 → $220.00，省 $220.00（50%）。不需要改模型、不需要重新评测，只改调用方式。</li>
+<li><b>第二步，中风险：旗舰位换倍率结构更优的同档模型。</b>Sol → DeepSeek v4-pro（0.888 / 1.508，倍率 1.70×），月成本 $107.42，省 $332.58（75.6%）。需要跑一轮质量对齐，重点看长文与代码两类。</li>
+<li><b>第三步，结构性：按任务难度分层路由。</b>把结构化抽取、分类、摘要、翻译这类轻任务切到 flash 档（0.05 / 0.48），旗舰只留复杂推理与长文生成。按 70/30 分流，月成本 $144.53，比全量 batch 再省 34%。</li>
+</ol>
+<div class="note"><b>不要一步到位全量降档。</b>flash 档的输出倍率是 9.6×（0.05 / 0.48），输出重的工作负载会被倍率吃掉大部分优势——它只适合短输出任务。这是最容易被算错的地方。</div>
+
+<h2>四、怎么验证换模型不掉质量</h2>
+<ul>
+<li><b>影子流量 5%</b>：新模型接 5% 真实请求，不返回给用户，只与旧模型结果做比对。</li>
+<li><b>抽检 100 条</b>：按业务分层抽样，人工或规则打分，重点看格式遵循、事实错误、拒答率。</li>
+<li><b>成本对账</b>：切换后连续 3 天核对实际账单与预测值，偏差超过 15% 说明用量结构估错了。</li>
+</ul>
+
+<h2>五、口径与边界</h2>
+<ul>
+<li>价格为单位百万 token 的美元挂牌价，取自 472 个模型的每日抓取，按「次日复核」规则发布：只有今天价格仍等于昨天才计入变更，抖动值（如 0.117→0.12）不算调价。</li>
+<li>月成本 = 输入量 × 输入价 + 输出量 × 输出价，两条单价均按每百万 token 折算；未计入缓存命中折扣、阶梯价与最低消费。</li>
+<li>本报告是成本测算，不构成对模型效果、合规性或供应商稳定性的评价。质量结论必须由你自己的评测集给出。</li>
+</ul>
+
+<div class="foot">数据来源：AI 模型价格库（472 模型 / 444 付费 / 65 厂商）· 生成于 2026-12-19 · 本页为样例，客户名称与用量为假设值</div>
+
+<div class="note" style="background:#0f3d2e;border-color:#0f3d2e;color:#fff;margin-top:26px">
+<div style="font-size:14px;font-weight:600;margin-bottom:6px">你的账单，也按这个样子出一份</div>
+<div style="color:#cfe3d9;font-size:12.5px;line-height:1.7">把「月输入 token / 月输出 token / 现在用哪个模型」三行字发我（爱发电主页私信，免费先算一版）。正式交付：快检 ¥2,000 / 深度 ¥5,000 / 月度托管 ¥1,500。</div>
+<div style="margin-top:10px"><a href="/audit/" style="display:inline-block;padding:9px 15px;border-radius:8px;background:#fff;color:#0f3d2e;text-decoration:none;font-weight:600">看报价与交付 →</a><a href="https://afdian.com/a/ai-model-prices" style="display:inline-block;margin-left:8px;padding:9px 15px;border-radius:8px;border:1px solid #3f6b58;color:#cfe3d9;text-decoration:none">爱发电主页</a></div>
+</div>
+</body></html>
