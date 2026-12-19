@@ -89,6 +89,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 <tr><td>分层路由 70/30</td><td>$144.53</td><td>省 67.2%</td></tr>
 </table>
 <p class="small">上表按今日挂牌价算，不含你合同里的折扣、缓存命中价、阶梯价。同样的算法你可以自己跑一遍：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=audit">计算器</a>。数字随每日重建更新，不含承诺。</p>
+<p class="small"><a href="/audit/sample/">看一份完整报告样例 →</a>　8 节结构，客户名与用量均为假设值。</p>
 
 <h2>谁不适合买</h2>
 <ul>
@@ -105,7 +106,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 
 <h2>口径与边界</h2>
 <ul>
-<li>数据源：OpenRouter 公开接口，每日重建；当前 472 个模型，其中 444 个同时有输入价和输出价，415 个上下文 ≥ 100k</li>
+<li>数据源：OpenRouter 公开接口，每日重建；<span id="dsLine">当前 472 个模型，其中 444 个同时有输入价和输出价，443 个上下文 ≥ 100k</span>（本行按今日 CSV 现算，见页脚）</li>
 <li>成本公式：输入量 × 输入价 + 输出量 × 输出价，单位美元/百万 token；只统计两边价格都大于 0 的模型</li>
 <li>不含：缓存折扣、阶梯价、batch 折扣、你的商务合同价（这些只能你自己提供）</li>
 <li>输出/输入倍率实测 1.00–82.81（中位 5.00）——这是「同价不同账」的根源</li>
@@ -113,9 +114,38 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 </ul>
 
 <div class="foot">
-由 unclekfckfc 维护 · 价格数据与中位数每日自动重算（<a href="https://unclekfckfc.github.io/answers.json">answers.json</a>） · <a href="https://unclekfckfc.github.io/questions/">6 个常见问题</a> · <a href="https://unclekfckfc.github.io/price/site/">站点首页</a>
+由 unclekfckfc 维护 · 价格数据与中位数每日自动重算（<a href="https://unclekfckfc.github.io/answers.json">answers.json</a>） · <a href="https://unclekfckfc.github.io/questions/">6 个常见问题</a> · <a href="https://unclekfckfc.github.io/price/site/">站点首页</a> · 数据许可 <a href="https://github.com/unclekfckfc/ai-model-prices/blob/main/LICENSE-DATA">CC BY 4.0</a>
 </div>
 
 </div>
+<script>
+(function(){
+  var el=document.getElementById('dsLine'); if(!el||!window.fetch) return;
+  function parse(text){
+    var rows=[],row=[],cur='',q=false;
+    for(var i=0;i<text.length;i++){var ch=text[i];
+      if(q){ if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
+      else if(ch==='"'){q=true;}
+      else if(ch===','){row.push(cur);cur='';}
+      else if(ch==='\n'){row.push(cur);rows.push(row);row=[];cur='';}
+      else if(ch!=='\r'){cur+=ch;}
+    }
+    if(cur!==''||row.length){row.push(cur);rows.push(row);}
+    return rows;
+  }
+  fetch('https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv?t='+Date.now(),{cache:'no-store'})
+   .then(function(r){return r.ok?r.text():Promise.reject();})
+   .then(function(t){
+     var R=parse(t); if(R.length<2) return;
+     var h=R[0], ii=h.indexOf('input_usd_per_mtok'), oi=h.indexOf('output_usd_per_mtok'), ci=h.indexOf('context');
+     if(ii<0||oi<0||ci<0) return;
+     var n=0,dual=0,c100=0;
+     for(var k=1;k<R.length;k++){var r=R[k]; if(!r||r.length<3||!r[0])continue; n++;
+       var iv=parseFloat(r[ii]), ov=parseFloat(r[oi]), cv=parseFloat(r[ci]);
+       if(iv>0&&ov>0)dual++; if(cv>=100000)c100++;}
+     if(n>100) el.textContent='当前 '+n+' 个模型，其中 '+dual+' 个同时有输入价和输出价，'+c100+' 个上下文 ≥ 100k';
+   }).catch(function(){});
+})();
+</script>
 </body>
 </html>
