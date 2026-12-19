@@ -40,12 +40,12 @@ li{margin-bottom:7px}
 
 <div class="kicker">AI Model Cost Audit · 样例</div>
 <h1>你的模型账单还能降 67%，而且不用换供应商</h1>
-<div class="sub">以「月调用 1 亿 token、输入输出 7:3、全部走 GPT-6.2 Sol」为例，用当天 472 个模型的挂牌价重算。</div>
+<div class="sub">以「月调用 1 亿 token、输入输出 7:3、全部走 GPT-6.2 Sol」为例，用当天 475 个模型的挂牌价重算。</div>
 
 <div class="meta">
 <div>报告编号 <b>AUDIT-2026-1219-SAMPLE</b></div>
 <div>数据日期 <b>2026-12-19</b></div>
-<div>样本 <b>472 个模型 / 444 个付费</b></div>
+<div>样本 <b>475 个模型 / 447 个付费</b></div>
 <div>复核机制 <b>次日复核（THRESH 0.5%）</b></div>
 </div>
 
@@ -86,12 +86,12 @@ li{margin-bottom:7px}
 <td class="num strong">$220.00</td>
 <td class="num">$220.00</td>
 <td class="num">-50.0%</td></tr><tr><td>同档降价：DeepSeek v4-pro<div class="mid">deepseek/deepseek-v4-pro</div></td>
-<td class="num">0.888188 / 1.5082</td>
-<td class="num">1.70×</td>
+<td class="num">0.8812 / 1.5082</td>
+<td class="num">1.71×</td>
 <td class="num">1049k</td>
-<td class="num strong">$107.42</td>
-<td class="num">$332.58</td>
-<td class="num">-75.6%</td></tr><tr><td>降档：DeepSeek v4.1-flash<div class="mid">deepseek/deepseek-v4.1-flash</div></td>
+<td class="num strong">$106.93</td>
+<td class="num">$333.07</td>
+<td class="num">-75.7%</td></tr><tr><td>降档：DeepSeek v4.1-flash<div class="mid">deepseek/deepseek-v4.1-flash</div></td>
 <td class="num">0.05 / 0.48</td>
 <td class="num">9.60×</td>
 <td class="num">1049k</td>
@@ -110,7 +110,7 @@ li{margin-bottom:7px}
 <h2>三、建议的执行顺序（收益 / 风险比排序）</h2>
 <ol>
 <li><b>第一步，零风险：把能异步的任务全部改走 batch。</b>现行 $440.00 → $220.00，省 $220.00（50%）。不需要改模型、不需要重新评测，只改调用方式。</li>
-<li><b>第二步，中风险：旗舰位换倍率结构更优的同档模型。</b>Sol → DeepSeek v4-pro（0.888 / 1.508，倍率 1.70×），月成本 $107.42，省 $332.58（75.6%）。需要跑一轮质量对齐，重点看长文与代码两类。</li>
+<li><b>第二步，中风险：旗舰位换倍率结构更优的同档模型。</b>Sol → DeepSeek v4-pro（0.8812 / 1.5082，倍率 1.71×），月成本 $106.93，省 $333.07（75.7%）。需要跑一轮质量对齐，重点看长文与代码两类。</li>
 <li><b>第三步，结构性：按任务难度分层路由。</b>把结构化抽取、分类、摘要、翻译这类轻任务切到 flash 档（0.05 / 0.48），旗舰只留复杂推理与长文生成。按 70/30 分流，月成本 $144.53，比全量 batch 再省 34%。</li>
 </ol>
 <div class="note"><b>不要一步到位全量降档。</b>flash 档的输出倍率是 9.6×（0.05 / 0.48），输出重的工作负载会被倍率吃掉大部分优势——它只适合短输出任务。这是最容易被算错的地方。</div>
@@ -124,12 +124,12 @@ li{margin-bottom:7px}
 
 <h2>五、口径与边界</h2>
 <ul>
-<li>价格为单位百万 token 的美元挂牌价，取自 472 个模型的每日抓取，按「次日复核」规则发布：只有今天价格仍等于昨天才计入变更，抖动值（如 0.117→0.12）不算调价。</li>
+<li>价格为单位百万 token 的美元挂牌价，取自 475 个模型的每日抓取，按「次日复核」规则发布：只有今天价格仍等于昨天才计入变更，抖动值（如 0.117→0.12）不算调价。</li>
 <li>月成本 = 输入量 × 输入价 + 输出量 × 输出价，两条单价均按每百万 token 折算；未计入缓存命中折扣、阶梯价与最低消费。</li>
 <li>本报告是成本测算，不构成对模型效果、合规性或供应商稳定性的评价。质量结论必须由你自己的评测集给出。</li>
 </ul>
 
-<div class="foot">数据来源：AI 模型价格库（472 模型 / 444 付费 / 65 厂商）· 生成于 2026-12-19 · 本页为样例，客户名称与用量为假设值</div>
+<div class="foot">数据来源：AI 模型价格库（475 模型 / 447 付费 / 58 厂商）· 生成于 2026-12-19 · 本页为样例，客户名称与用量为假设值</div>
 
 <div class="note" style="background:#0f3d2e;border-color:#0f3d2e;color:#fff;margin-top:26px">
 <div style="font-size:14px;font-weight:600;margin-bottom:6px">你的账单，也按这个样子出一份</div>
