@@ -15,11 +15,16 @@ from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, 'dist')
 SITE = os.environ.get('SITE_URL', 'https://aimodelprice.com').rstrip('/')
+# 站点根（audit / answers 在仓库根层级，不在 /price/site 下）
+ROOT = SITE.split('/price/')[0].rstrip('/')
+REPORT = ROOT + '/audit/report/'
+CASE = ROOT + '/audit/case/'
+AUDIT = ROOT + '/audit/'
 
 TARGETS = [
     ('requesty', 'Requesty', 'A', '做模型路由，需要一个可引用的第二方价格口径来支撑比价页', '官网表单 / X', 'en'),
     ('martian', 'Martian', 'A', '主打自动选最合适的模型，价格对比是它对外解释成本的核心', '官网表单', 'en'),
-    ('unify', 'Unify', 'A', '路由器产品，对外展示价格差异能直接说明路由价值', '官网 / GitHub', 'en'),
+    ('unify', 'Unify', 'A', '路由器产品，对外展示价格差异能直接说明路由价值', '官网表单', 'en'),
     ('portkey', 'Portkey', 'A', 'LLM 网关，客户最常问“换模型能省多少”', 'GitHub issue / 官网', 'en'),
     ('litellm', 'LiteLLM (BerriAI)', 'A', '开源网关，配置里自带价格表且需要持续维护', 'GitHub issue', 'en'),
     ('helicone', 'Helicone', 'A', '观测与成本看板，价格表是它的基础设施', 'GitHub / 官网', 'en'),
@@ -64,61 +69,89 @@ def money(x):
     return 'n/a' if x is None else ('$%.4f' % x if x < 0.01 else '$%.2f' % x)
 
 
+def top_moves(conf, k=3):
+    """取当日涨跌幅最大的几条，用作邮件里的可核查事实。"""
+    rows = []
+    for c in conf:
+        ch = c.get('change_pct')
+        if ch is None:
+            continue
+        rows.append((abs(ch), c.get('name') or c.get('id', '?'), ch))
+    rows.sort(reverse=True)
+    return rows[:k]
+
+
 def body(t, n, median, cheapest, conf, day):
     slug, name, cat, why, entry, lang = t
-    dom = SITE.split('//')[-1]
+    moves = top_moves(conf)
+    if moves:
+        mv_en = '; '.join(f"{nm} {ch:+.1f}%" for _, nm, ch in moves)
+        mv_zh = '；'.join(f"{nm} {ch:+.1f}%" for _, nm, ch in moves)
+        fact_en = (f"To show how fast the numbers move: yesterday {len(conf)} confirmed changes "
+                   f"(only changes that still hold the next day get published). Biggest: {mv_en}.")
+        fact_zh = (f"价格动得有多快：昨天有 {len(conf)} 条通过次日复核的调价"
+                   f"（只有第二天仍成立的才发布）。幅度最大：{mv_zh}。")
+    else:
+        fact_en = "Changes are published only after they still hold the next day, so quiet days are published as empty."
+        fact_zh = "变动只发布次日复核仍成立的条目；没有变动的日子会公开发布为空，方便核对口径。"
+
     if cat == 'A':
-        return f"""Subject: Daily price-change feed for {n} LLM APIs (free to cite)
+        return f"""Subject: A free 30-second cost report your users can run themselves
 
 Hi {name} team,
 
-I run {dom} — a daily snapshot of list prices for {n} models, sourced from OpenRouter's
-public API. Median paid input price today is {money(median)}/M.
+The question your users keep asking is "what would this workload cost on a cheaper model?"
+I built a small free tool that answers it in one page: monthly input tokens, output tokens,
+current model — out comes nominal cost, retry-adjusted cost, and a 70/30 routed alternative
+with the monthly and annual saving. No signup, runs entirely in the browser, data is today's
+list prices for {n} models.
 
-The part that might be useful: a machine-readable change feed, not a scrape. Each
-change is published only after it still holds the next day, so hour-scale source
-fluctuations don't show up as "price drops".
+  Free report: {REPORT}
+  Worked example (anonymized, formula in the footer): {CASE}
 
-  Feed: {SITE}/feed.xml   Snapshot: {SITE}/feed.json
-  Change log: {SITE}/changes/   Machine summary: {SITE}/llms.txt
+{fact_en}
 
-If a price table inside {name} is still maintained by hand, I can supply a daily
-diff feed ($220/mo) or a one-off comparison page ($420). Happy to send the last
-7 days of diffs first, free, so you can check coverage before paying.
+Useful for {name} because {why}. If you'd rather answer that question inside your own product,
+the same numbers are available as a daily feed: {SITE}/feed.json (CC BY 4.0, free to cite).
+No charge for the report page; I do paid cost audits when a team wants it done for them.
 
 — ModelPrice
 """
     if cat == 'B':
-        return f"""主题：{name} 的模型价格表，要不要接一个自动源
+        return f"""主题：{name} 的用户常问「换个模型能省多少」，这有个 30 秒出答案的免费工具
 
 你好，
 
-我维护一个 AI 模型价格库：{n} 个模型的挂牌价，每天 09:17 自动抓取、自动生成页面、自动记录变动。
+我维护一个 AI 模型价格库（{n} 个模型挂牌价，每日抓取、次日复核后发布），并做了一个免费的自助成本报告页：
+填月输入 token、月输出 token、当前模型三个数，直接出名义成本、含重试成本、分层路由替代方案，
+以及每月/每年能省多少。不用注册，全程在浏览器本地计算，数据是当日真实挂牌价。
 
-一个可能对你有用的点：变动只发“第二天价格还是这个数”的条目，源站一小时内抖来抖去的值不会被当成降价写进去。当日输入价中位 {money(median)}/M，最低 {money(cheapest)}/M。
+  免费报告：{REPORT}
+  脱敏样例（公式在页脚）：{CASE}
 
-  变动 RSS：{SITE}/feed.xml
-  全量快照：{SITE}/feed.json
-  变动归档：{SITE}/changes/
+{fact_zh}
 
-如果 {name} 里的价格提示现在是手工维护的，可以直接接这个源；也可以按你们的场景定制一页对比。我可以先免费给一周的 diff，你看覆盖够不够再谈钱。
+对 {name} 的用处：{why}。同样的数字也有每日 JSON 源（CC BY 4.0，可免费引用）：{SITE}/feed.json。
+报告页本身免费；需要我替团队把账算完并给落地建议时，才有付费的成本体检。
 
 — ModelPrice
 """
-    return f"""主题：一份可直接引用的 AI 模型价格变动数据（{n} 个模型，每日更新）
+    return f"""主题：{day} 已复核的 AI 模型调价（{len(conf)} 条）+ 一个可复算的成本样例
 
 你好，
 
-我做一个 AI 模型价格库，每天自动抓 {n} 个模型的挂牌价并记录涨跌，变动只发布“次日复核仍成立”的条目，避免把源站短时抖动写成“降价”。
+我维护一个 AI 模型价格库，每天自动抓 {n} 个模型的挂牌价，变动只发布「次日复核仍成立」的条目，
+避免把源站短时抖动写成「降价」。{fact_zh}
 
-最近一次确认记录：{day}，{len(conf)} 条（空结果也公开，方便核对口径）。
-
-对选题可能有用的是：不用自己抓，直接拿到结构化历史——
   变动归档（按日）：{SITE}/changes/
+  已复核变动（JSON）：{SITE}/confirmed.json
   RSS：{SITE}/feed.xml
-  全量快照：{SITE}/feed.json
 
-引用只需注明来源。如果你们需要固定节奏的素材（每周一份变动摘要，或某个模型的价格曲线），也可以按篇提供，$420/篇 起。
+另有一个可直接引用、可复算的成本样例：月输入 400M、输出 120M、重试 8%，以 GPT-6.2-sol 为基线，
+名义 $2,000.00/月、含重试 $2,160.00/月、分层路由 $643.20/月，月省 $1,516.80、年化 $18,201.60。
+读者可以自己动手改参数验证：{REPORT}
+
+引用只需注明来源与快照日期。
 
 — ModelPrice
 """
