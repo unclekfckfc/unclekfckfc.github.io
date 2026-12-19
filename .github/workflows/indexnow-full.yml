@@ -42,6 +42,7 @@ jobs:
               base + '/answers/',
               base + '/audit/',
               base + '/audit/sample/',
+              base + '/audit/self/',
           ]
           for u in extra:
               if u not in seen:
