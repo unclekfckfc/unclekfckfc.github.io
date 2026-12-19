@@ -1,0 +1,30 @@
+name: bill-lead
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/patch_bill_lead.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Patch /bill/ page with anonymous pageview + lead form
+        run: python3 scripts/patch_bill_lead.py bill/index.html
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add bill/index.html
+          git commit -m "feat(bill): anonymous pageview + email-me-this-bill lead form"
+          git pull --rebase --autostash origin main || true
+          git push origin main
