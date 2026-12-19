@@ -4,6 +4,11 @@ on:
   workflow_run:
     workflows: ["deploy-price"]
     types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bill-links.yml'
+      - 'scripts/patch_bill_link.py'
   schedule:
     - cron: "10 3,15 * * *"
   workflow_dispatch:
