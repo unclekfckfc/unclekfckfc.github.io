@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 成本体检 · 输入你的用量，直接看月账单和最省替代</title>
+<meta name="description" content="选一个模型、填月输入与输出 token 量，立刻算出当前月成本、同模态最便宜的替代，以及年化能省多少。数据来自 475 个模型的每日快照。">
+<link rel="canonical" href="https://unclekfckfc.github.io/audit/self/">
+<style>
+:root{--bg:#0B0F14;--fg:#E6EDF7;--dim:#8A99AC;--line:#1E2733;--card:#121821;--acc:#5AB0FF;--good:#7FD1A0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:44px 20px 72px}
+h1{font-size:26px;line-height:1.35;margin:0 0 10px}
+.sub{color:var(--dim);margin:0 0 28px;font-size:15px}
+form{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 26px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.f{flex:1 1 180px;margin:0 0 14px}
+label{display:block;font-size:13px;color:var(--dim);margin:0 0 6px}
+select,input{width:100%;background:#0F151D;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:10px 12px;font:15px/1.4 inherit}
+select:focus,input:focus{outline:2px solid var(--acc);outline-offset:-1px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);margin:0 0 14px}
+.chk input{width:auto}
+button{width:100%;background:var(--acc);color:#04121F;border:0;border-radius:8px;padding:12px;font:600 15px/1 inherit;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+.out{display:none}
+.out.on{display:block}
+.big{font-size:32px;line-height:1.2;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.big b{color:var(--good)}
+.meta{color:var(--dim);font-size:13px;margin:0 0 20px}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--dim);font-weight:500;border-bottom:1px solid var(--line);padding:9px 10px 9px 0;white-space:nowrap}
+td{padding:9px 10px 9px 0;border-bottom:1px solid #161D27;white-space:nowrap}
+td.save{color:var(--good)}
+code{background:#161D27;padding:1px 5px;border-radius:4px;font-size:12.5px}
+.cta{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:20px;margin:24px 0 0}
+.cta h3{font-size:16px;margin:0 0 8px}
+.cta p{margin:0 0 12px;color:var(--dim);font-size:14px}
+.cta a{display:inline-block;background:transparent;border:1px solid var(--acc);color:var(--acc);text-decoration:none;padding:9px 16px;border-radius:8px;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:36px;padding-top:20px;color:var(--dim);font-size:12.5px}
+footer a{color:var(--acc);text-decoration:none}
+.err{color:#FF9B9B;font-size:14px;margin:12px 0 0}
+</style>
+</head>
+<body>
+<main>
+<h1>算一下：你现在为 AI 付多少钱，最少能花多少</h1>
+<p class="sub">选一个在用的模型，填月输入 / 输出 token 量。立刻出当前月成本、同模态最便宜的替代，以及年化能省多少。数据是 475 个模型的每日快照，不是估算。</p>
+
+<form id="f" onsubmit="return false">
+  <div class="f">
+    <label for="m">你现在用的模型</label>
+    <select id="m"><option value="">加载中…</option></select>
+  </div>
+  <div class="row">
+    <div class="f">
+      <label for="i">月输入 token（百万）</label>
+      <input id="i" type="number" min="0" step="1" value="70">
+    </div>
+    <div class="f">
+      <label for="o">月输出 token（百万）</label>
+      <input id="o" type="number" min="0" step="1" value="30">
+    </div>
+  </div>
+  <div class="chk">
+    <input id="b" type="checkbox">
+    <label for="b" style="margin:0">允许推荐 batch 变体（便宜但非实时，适合离线批跑）</label>
+  </div>
+</form>
+
+<div class="out" id="out">
+  <p class="big" id="cur"></p>
+  <p class="meta" id="curmeta"></p>
+  <p class="big" id="best"></p>
+  <p class="meta" id="bestmeta"></p>
+  <div class="tw">
+    <table>
+      <thead><tr><th>替代模型</th><th>输入 $/M</th><th>输出 $/M</th><th>月成本</th><th>对比省</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <p class="meta" id="note"></p>
+
+  <div class="cta">
+    <h3>这不只是换个便宜模型</h3>
+    <p>真实迁移要改 prompt、参数上限、超时、输出格式与重试策略，还要用你自己的任务样本验证质量能不能扛住。想一次拿到这份东西：20 页报告，含 5 个候选的对比、按你样本设计的回归方案、迁移步骤与回滚条件。</p>
+    <a href="/audit/">看三档报价 →</a>
+  </div>
+</div>
+
+<p class="err" id="err"></p>
+
+<footer>
+<p><b>口径</b>：单价为每百万 token 挂牌价（USD）。月成本 = 输入价 × 输入 M + 输出价 × 输出 M。不含缓存命中折扣与企业协议价，不含自建推理的 GPU 与运维。</p>
+<p><b>数据</b>：单源 OpenRouter 公开目录，每天 09:17 / 21:17（UTC+8）各抓一次；调价只在次日复核仍成立时发布。<span id="snap"></span></p>
+<p>原始数据：<a href="/price/site/feed.json">feed.json</a> · <a href="/price/site/api/v1/models.json">models.json</a> · 只看数字不看工具？<a href="/answers/">12 个直接答案</a></p>
+</footer>
+</main>
+
+<script>
+(function(){
+  var FEED='/price/site/feed.json';
+  var DATA=null;
+  var $=function(id){return document.getElementById(id)};
+  var money=function(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+  var price=function(v){
+    var s=v.toFixed(4).replace(/0+$/,'');
+    if(s.charAt(s.length-1)==='.') s+='00';
+    else if(s.length-s.indexOf('.')===2) s+='0';
+    return '$'+s;
+  };
+
+  function usable(m){
+    return m.input_per_mtok_usd>0 && m.output_per_mtok_usd>0;
+  }
+  function cost(m,i,o){
+    return i*m.input_per_mtok_usd + o*m.output_per_mtok_usd;
+  }
+
+  function fill(){
+    var sel=$('m'), list=DATA.models.slice().sort(function(a,b){return a.name.localeCompare(b.name)});
+    var html='';
+    for(var k=0;k<list.length;k++){
+      var m=list[k];
+      if(!usable(m)) continue;
+      html+='<option value="'+m.id+'">'+m.name+' · '+m.vendor+' ('+price(m.input_per_mtok_usd)+'/'+price(m.output_per_mtok_usd)+')</option>';
+    }
+    sel.innerHTML=html;
+    var want='openai/gpt-6.2-sol';
+    if(document.querySelector('option[value="'+want+'"]')) sel.value=want;
+    else if(sel.options.length) sel.selectedIndex=0;
+  }
+
+  function run(){
+    if(!DATA) return;
+    var id=$('m').value;
+    var i=parseFloat($('i').value)||0;
+    var o=parseFloat($('o').value)||0;
+    var allowBatch=$('b').checked;
+    var base=null, k;
+    for(k=0;k<DATA.models.length;k++) if(DATA.models[k].id===id) base=DATA.models[k];
+    if(!base){ $('err').textContent='请先选一个模型'; return; }
+    $('err').textContent='';
+
+    var cur=cost(base,i,o);
+    $('cur').innerHTML='当前：<b>'+money(cur)+'</b> / 月';
+    $('curmeta').textContent=base.name+' · 输入 '+price(base.input_per_mtok_usd)+' · 输出 '+price(base.output_per_mtok_usd)+' 每百万 token · 上下文 '+base.context.toLocaleString();
+
+    var cands=[];
+    for(k=0;k<DATA.models.length;k++){
+      var m=DATA.models[k];
+      if(m.id===id) continue;
+      if(!usable(m)) continue;
+      if(m.modality!==base.modality) continue;
+      if(!allowBatch && m.id.indexOf(':batch')>=0) continue;
+      if(!allowBatch && m.id.indexOf(':free')>=0) continue;
+      var c=cost(m,i,o);
+      if(c>=cur) continue;
+      cands.push({m:m,c:c});
+    }
+    cands.sort(function(a,b){return a.c-b.c});
+    var top=cands.slice(0,5);
+
+    if(!top.length){
+      $('best').innerHTML='已经是这个用量下最便宜的选项';
+      $('bestmeta').textContent='同模态里没有更便宜的可用模型。';
+      $('tb').innerHTML='';
+    } else {
+      var b0=top[0], save=cur-b0.c, pct=cur>0?save/cur*100:0;
+      $('best').innerHTML='最省：<b>'+money(b0.c)+'</b> / 月（省 '+pct.toFixed(1)+'%）';
+      $('bestmeta').textContent=b0.m.name+' · 年化省 '+money(save*12)+' · 输入 '+price(b0.m.input_per_mtok_usd)+' · 输出 '+price(b0.m.output_per_mtok_usd)+' 每百万 token';
+      var rows='';
+      for(k=0;k<top.length;k++){
+        var t=top[k];
+        rows+='<tr><td><code>'+t.m.id+'</code></td><td>'+price(t.m.input_per_mtok_usd)+'</td><td>'+price(t.m.output_per_mtok_usd)+'</td><td>'+money(t.c)+'</td><td class="save">'+money(cur-t.c)+' ('+(cur>0?((cur-t.c)/cur*100).toFixed(1):'0')+'%)</td></tr>';
+      }
+      $('tb').innerHTML=rows;
+    }
+    $('note').textContent='价格更低不等于能力够用：这里只按 modality 字段筛同模态，没有做任何能力评分，跨档位的替代（如 sol → nano）质量不可直接比。切换前请用自己的任务样本（建议 50–200 条）在新旧模型上各跑一遍，比对准确率与返工率，再算「每次成功任务成本」。输入输出比也按你填的比例固定，比例变了排名会变。';
+    $('out').classList.add('on');
+  }
+
+  fetch(FEED,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    DATA=d;
+    fill();
+    $('snap').textContent='当前快照 '+(d.generated_at||'')+'，共 '+d.count+' 个模型。';
+    run();
+  }).catch(function(e){
+    $('err').textContent='数据加载失败，请刷新重试（'+e.message+'）';
+  });
+
+  ['m','i','o','b'].forEach(function(x){$(x).addEventListener('input',run);$(x).addEventListener('change',run)});
+})();
+</script>
+</body>
+</html>
