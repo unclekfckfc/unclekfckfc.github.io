@@ -28,9 +28,14 @@ BTN = ('display:inline-block;background:#1F6FEB;color:#fff;padding:10px 18px;bor
 
 AFDIAN = os.environ.get('AFDIAN_URL', 'https://afdian.com/a/ai-model-prices').strip()
 
+try:
+    from subscribe_block import SUB_BLOCK
+except Exception:
+    SUB_BLOCK = ''
+
 TIERS = [
     ('数据授权', '¥68', '月', 'PAY_URL_DATA',
-     ['每日更新的 CSV / JSON 价目表（473 个模型，链接不变）',
+     ['每日更新的 CSV / JSON 价目表（{count} 个模型，链接不变）',
       '变更摘要（价格真变了才发，多数日子没有）：本周谁涨价、谁降价、幅度多少',
       '可商用（CC BY 4.0）；不转售原始数据',
       '按月起停，未使用天数按比例退'], '数据授权'),
@@ -113,11 +118,12 @@ def build_subscribe():
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>订阅 AI 模型价格表 · 免费 CSV / ¥68 每月变更摘要</title>
-<meta name="description" content="473 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含变更摘要与定制导出。变更只在次日复核通过后发布。">
+<meta name="description" content="{count} 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含变更摘要与定制导出。变更只在次日复核通过后发布。">
 <link rel="canonical" href="{SITE}/subscribe/">
 </head><body style="{DARK}">
 <p><a style="{A}" href="{BASE}/">← 返回价格库</a></p>
 <h1>先免费拿，再决定要不要订阅</h1>
+{SUB_BLOCK}
 <p>{count} 个模型，单位是每百万 token 的美元价，每天重新抓取。下面两条路都不用注册。</p>
 
 <div style="{CARD}">
