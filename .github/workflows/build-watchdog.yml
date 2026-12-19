@@ -1,6 +1,6 @@
 name: build-watchdog
 
-# 自救：定时构建若未落地（GitHub cron 带延迟或被跳过），数据超过 6 小时未更新就手动触发一次 deploy-price。
+# 自救：定时构建若未落地（GitHub cron 延迟或被跳过），数据超过 6 小时未更新就手动触发一次 deploy-price。
 # 不替代 site-health：watchdog 负责“拉起来”，site-health 负责“拉不起来就开 issue”。
 
 on:
@@ -21,19 +21,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -u
-          curl -s --retry 3 --retry-all-errors --max-time 30 \
-            https://unclekfckfc.github.io/price/site/api/v1/models.json -o /tmp/m.json || true
-          AGE=$(python3 - <<'PY'
-import json, datetime
-try:
-    stamp = json.load(open('/tmp/m.json'))['generated_at']
-    t = datetime.datetime.strptime(stamp, '%Y-%m-%d %H:%M')
-    now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
-    print(int((now - t).total_seconds() // 3600))
-except Exception:
-    print(999)
-PY
-          )
+          curl -s --retry 5 --retry-delay 3 --retry-all-errors --max-time 30 https://unclekfckfc.github.io/price/site/api/v1/models.json -o /tmp/m.json || true
+          AGE=$(python3 -c "import json,datetime;d=json.load(open('/tmp/m.json'));t=datetime.datetime.strptime(d['generated_at'],'%Y-%m-%d %H:%M');n=datetime.datetime.utcnow()+datetime.timedelta(hours=8);print(int((n-t).total_seconds()//3600))" 2>/dev/null || echo 999)
           echo "data age: ${AGE}h"
           if [ "$AGE" -ge 6 ]; then
             gh workflow run build-price.yml --repo "${{ github.repository }}"
