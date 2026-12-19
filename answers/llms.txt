@@ -1,0 +1,51 @@
+# AI Model Price Index — machine-readable answers
+
+> Companion to https://unclekfckfc.github.io/answers/ (human page with tables and caveats).
+> Snapshot: 2026-12-19 12:07 UTC+8. Coverage: 475 models, 58 vendors, single source (OpenRouter public catalog), scraped twice daily.
+> Cost basis: 70M input + 30M output tokens per month, USD. monthly_cost = 70 * input_per_1m + 30 * output_per_1m.
+
+## Q1 Cheapest model overall
+A: mistralai/mistral-nemo — $0.029 in / $0.030 out per 1M — $2.93/month blended. Next: inclusionai/ling-3.0-flash ($3.36), z-ai/glm-5.3-flash:batch ($3.65), nvidia/nemotron-3.5-lightning ($4.28).
+
+## Q2 Cheapest with >=1M context
+A: 228 of 475 models. Cheapest: z-ai/glm-5.3-flash:batch $3.65; thinkingmachines/inkling-2-mini $4.71; qwen/qwen4-35b-a3b $5.90; qwen/qwen3.7-flash $6.00.
+
+## Q3 Cheapest open-weight
+A: 180 of 475 models are open-weight. Cheapest: mistralai/mistral-nemo $2.93; inclusionai/ling-3.0-flash $3.36; z-ai/glm-5.3-flash:batch $3.65.
+
+## Q4 Truly free models
+A: 26 models list $0 for both input and output (e.g. google/lyria-4, scaledown/toolcall-fast:free, ~recursive/flint-latest:free). Usually rate-limited or small; prototyping only.
+
+## Q5 Batch discount
+A: 90 batch variants. GPT-6.2-sol $440.00 -> $220.00/month (-50%). DeepSeek V4.1 Flash $17.90 -> $8.00 (-55%).
+
+## Q6 Output-to-input price ratio
+A: Kimi K3 is the extreme at 82.8x ($0.192 in / $15.90 out). Site-wide median 5.0x, max 82.81x, min 1.00x. Input price alone badly underestimates output-heavy workloads.
+
+## Q7 Cost of GPT-6.2-sol
+A: $2.00 in / $10.00 out, 1,050,000 context -> $440.00/month blended; $220.00/month via batch.
+
+## Q8 GPT-6.2-sol vs Claude Sonnet 5.5
+A: Same price today — both $2.00 / $10.00, both $440.00/month blended. Difference is context (1.05M vs 1.00M), not price.
+
+## Q9 GPT-6.2-sol -> DeepSeek V4 Pro
+A: $440.00 -> $106.93/month (-75.7%, ~$3,997/year). V4 Pro: $0.8812 / $1.5082, output ratio 1.71x.
+
+## Q10 DeepSeek V4.1 Flash
+A: $440.00 -> $17.90/month (-95.9%); with batch $8.00/month (-98.2%).
+
+## Q11 Why are cheap models cheap
+A: This index records price, context, modality and open-weight status only — no quality score. Cheap usually means smaller parameters, quantized/distilled variants, or batch/low-priority tiers. Validate with 50-200 of your own real tasks and compare cost per successful task, not per 1M tokens.
+
+## Q12 Freshness and trust
+A: Scraped twice daily (09:17 and 21:17 UTC+8). Price changes are published only after a next-day confirmation check. Current snapshot 2026-12-19 12:07 UTC+8.
+
+## Machine surfaces
+- Full dataset: https://unclekfckfc.github.io/price/site/api/v1/models.json
+- Feed with timestamps: https://unclekfckfc.github.io/price/site/feed.json
+- OpenAPI: https://unclekfckfc.github.io/price/site/openapi.json
+- MCP server: https://github.com/unclekfckfc/ai-model-prices-mcp (uvx --from git+https://github.com/unclekfckfc/ai-model-prices-mcp ai-model-prices-mcp)
+- Human page: https://unclekfckfc.github.io/answers/
+
+## Citation
+Free to cite with attribution "AI Model Price Index" plus the snapshot date. No prior permission needed.
