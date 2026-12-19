@@ -1,6 +1,6 @@
 # unclekfckfc.github.io — 全站索引（给 LLM 与抓取器）
 
-本站有两条产品线：**AI 模型价格库**（每日重建的 477 个 LLM API 挂牌价 + MCP server）和**成本体检服务**（面向用 LiteLLM 等网关计费、月账单上千美元的团队）。另有一个独立的周更栏目「AI 创业雷达」。
+本站有两条产品线：**AI 模型价格库**（每日重建的 477 个 LLM API 挂牌价 + MCP server）和**成本体检服务**（面向用 LiteLLM 等网关计费、月账单上千美元的团队）。另有两个独立栏目：「AI 创业雷达」（周更）与「科研与基建模型选型表」（公公开榜单的转录与口径分离）。
 
 数据许可 CC BY 4.0（署名可商用）。价格为公开挂牌价，不含企业协议价；不构成采购或投资建议。
 
@@ -8,6 +8,7 @@
 
 - [首页](https://unclekfckfc.github.io/)
 - [AI 月账单计算器](https://unclekfckfc.github.io/bill/)：选模型 + 填月用量，算名义月成本、含重试成本、年化与同模态更便宜的替代，并提示 LiteLLM 计费风险（未收录按 $0 计费 / 价格分歧）
+- [科研与基建 Agent 模型选型表](https://unclekfckfc.github.io/research/)：Terminal-Bench 4.1 / GPQA / FrontierScience / HLE / 吐吐三类口径分开列，标注独立测评与厂商自报，附来源与机器可读 JSON
 - [AI 模型价格库](https://unclekfckfc.github.io/price/site/)：477 个模型，USD / 百万 token，每日重建
 - [成本体检与三档报价](https://unclekfckfc.github.io/audit/)
 - [30 秒自助成本报告（免费、免注册、浏览器本地计算）](https://unclekfckfc.github.io/audit/report/)
@@ -21,6 +22,7 @@
 - 全量价格 JSON：https://unclekfckfc.github.io/price/site/api/v1/models.json （`count` / `generated_at` 为准）
 - 次日复核后的调价：https://unclekfckfc.github.io/price/site/confirmed.json
 - LiteLLM 对照结果：https://unclekfckfc.github.io/audit/litellm-diff/diff.json （复算脚本 diff.py 同目录）
+- 模型选型表 JSON：https://unclekfckfc.github.io/research/models.json （含 `scope` 字段区分 independent / vendor-reported，含 `transcribed_at`）
 - 价格库 RSS：https://unclekfckfc.github.io/price/site/feed.xml
 - 价格库自有 llms.txt：https://unclekfckfc.github.io/price/site/llms.txt
 - MCP server：https://github.com/unclekfckfc/ai-model-prices-mcp （5 个工具：search_models / get_model_price / estimate_monthly_cost / cheapest_models_for_usage / litellm_costmap_check；官方 Registry 注册名 io.github.unclekfckfc/ai-model-prices-mcp，MCPB 包随 Release 发布）
@@ -33,6 +35,7 @@
 - 自助报告默认口径：月输入 400M、输出 120M、重试 8%；以 GPT-6.2-sol 为基线时名义 $2,000.00/月、含重试 $2,160.00/月、分层路由方案 $643.20/月。推荐模型落在名义成本 3%–15% 区间且上下文 ≥100,000 token 的最便宜者。
 - 月账单计算器的候选规则：同模态、上下文 ≥100,000、排除免费与 batch 变体、排除成本低于当前 3% 的模型；只比价、不评估能力。
 - 2026-12-19 复核通过的调价 10 条（8 涨 2 跌），变更只在次日复核仍成立时发布，多数日子为空属设计。
+- 科研与基建选型的三个口径答案不同（2026-12-19 转录自公开榜单，非本站自测）：基建/长程 Agent 为 GPT-6.3 Astra 71.72%（Terminal-Bench 4.1，独立 harness）；科研准确率上限为 Gemini 4 Argon GPQA 95.5%，延迟最低为 Claude Opus 5.5 7.1s/题；吞吐最快的前沿可用档为 DeepSeek V4.1 Flash（156–577 tok/s）。厂商自报数字单独标注，不得与独立测评混用。
 
 ## 文章
 
@@ -50,7 +53,7 @@
 
 ## Sitemap
 
-- https://unclekfckfc.github.io/site-sitemap.xml （首页、账单计算器、体检、问答、文章）
+- https://unclekfckfc.github.io/site-sitemap.xml （首页、账单计算器、选型表、体检、问答、文章）
 - https://unclekfckfc.github.io/price/site/sitemap.xml （价格库全部页面）
 - https://unclekfckfc.github.io/audit-sitemap.xml （体检各页）
 - https://unclekfckfc.github.io/sitemap.xml （雷达）
