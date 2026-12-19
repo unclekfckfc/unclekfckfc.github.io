@@ -16,6 +16,11 @@
 - [开放 API 说明](https://unclekfckfc.github.io/price/site/api/)：字段定义与调用示例
 - [站点地图](https://unclekfckfc.github.io/price/site/sitemap.xml)
 
+## 机器接口（给 AI 客户端与 Agent）
+- MCP server：https://github.com/unclekfckfc/ai-model-prices-mcp （stdio，本地运行，无需密钥）
+- MCP 工具：search_models / get_model_price / estimate_monthly_cost / cheapest_models_for_usage
+- REST：https://unclekfckfc.github.io/price/site/openapi.json
+
 ## 页面
 - [价格总榜](https://unclekfckfc.github.io/price/site/pricing.html)：475 个模型按输入价排序
 - [新上架](https://unclekfckfc.github.io/price/site/new.html)：近期新增模型

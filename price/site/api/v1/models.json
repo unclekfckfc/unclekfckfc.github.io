@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 11:33",
+ "generated_at": "2026-12-19 11:42",
  "count": 475,
  "currency": "USD",
  "unit": "per_million_tokens",
@@ -2758,8 +2758,8 @@
    "id": "qwen/qwen3.6-35b-a3b",
    "name": "Qwen: Qwen3.6 35B A3B",
    "vendor": "qwen",
-   "input_usd_per_mtok": 0.111,
-   "output_usd_per_mtok": 0.835,
+   "input_usd_per_mtok": 0.117,
+   "output_usd_per_mtok": 0.878,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
