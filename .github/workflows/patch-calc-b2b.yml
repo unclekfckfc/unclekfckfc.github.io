@@ -1,0 +1,31 @@
+name: patch-calc-b2b
+
+# 一次性修补：给计算器页（及其生成模板）插入 B 端出口回链。
+# 脚本幂等：已存在标记则不改写，避免循环提交。
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/patch_calc_b2b.py'
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: python3 scripts/patch_calc_b2b.py
+      - name: Commit if changed
+        run: |
+          git config user.name "unclekfckfc-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "no change"; exit 0
+          fi
+          git add price/gen.py price/site/calculator.html
+          git commit -m "calculator: 算完的下一步接回 B 端报价与私信（gen.py 同步）"
+          git push
