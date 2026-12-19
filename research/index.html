@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科研与基建 Agent 模型选型表（2026-12-19 快照）— AI 模型价格库</title>
+<meta name="description" content="Terminal-Bench 4.1、GPQA Diamond、FrontierScience、HLE 与吞吐三类口径分开列，标注独立测评与厂商自报，附机器可读 JSON 与来源链接。">
+<link rel="canonical" href="https://unclekfckfc.github.io/research/">
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--line:#30363d;--acc:#58a6ff;--ok:#3fb950;--warn:#d29922}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:30px;line-height:1.3;margin:0 0 12px}
+h2{font-size:20px;margin:44px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:16px;margin:26px 0 8px;color:var(--acc)}
+p{margin:12px 0}
+.sub{color:var(--mut);font-size:14px;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px;background:#161b22}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:hover td{background:#161b22}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;border:1px solid var(--line);color:var(--mut)}
+.ind{border-color:var(--ok);color:var(--ok)}
+.ven{border-color:var(--warn);color:var(--warn)}
+.note{background:#161b22;border-left:3px solid var(--acc);padding:12px 16px;margin:18px 0;font-size:14px;color:#c9d1d9}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+ul{padding-left:22px}
+li{margin:6px 0}
+code{background:#161b22;padding:1px 6px;border-radius:4px;font-size:13px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>科研与基建 Agent 模型选型表</h1>
+<div class="sub">2026-12-19 快照 · 只做口径分离，不做综合排名 · 数据为第三方榜单原文，本站不跑评测</div>
+
+<div class="note">
+<b>先说结论：</b>「最快的模型」在这三个口径下是三个不同的答案。基建/长程 Agent 是 <b>GPT-6.3 Astra</b>（Terminal-Bench 4.1，独立 harness 71.72%）；科研推理的准确率上限是 <b>Gemini 4 Argon</b>（GPQA Diamond 95.5%）、而延迟最低是 <b>Claude Opus 5.5</b>（7.1 秒/题）；字面吞吐最快的前沿可用档是 <b>DeepSeek V4.1 Flash</b>（priority tier 可达 577 tok/s）。三者不可互换。
+</div>
+
+<h2>一、基建 / 长程 Agent 工程</h2>
+<p>口径：<b>Terminal-Bench 4.1</b>，Mini-SWE-agent harness，Vals AI 独立运行（2026-12-17）。分数为任务完成率，成本与耗时是同一次跑的平均值——高分但贵且慢的模型，在生产里未必能用。</p>
+
+<table>
+<thead><tr><th>#</th><th>模型</th><th>完成率</th><th>单次成本</th><th>平均 tokens</th><th>平均耗时</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td>GPT-6.3 Astra</td><td class="n">71.72%</td><td class="n">$5.53</td><td class="n">4.59M</td><td class="n">32m31s</td></tr>
+<tr><td class="n">2</td><td>Claude Fable 5.2</td><td class="n">66.16%</td><td class="n">$14.56</td><td class="n">20.62M</td><td class="n">55m07s</td></tr>
+<tr><td class="n">3</td><td>GPT-6.2 Astra</td><td class="n">65.66%</td><td class="n">$4.69</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="n">4</td><td>Gemini 4 Carbon</td><td class="n">64.14%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="n">5</td><td>Kimi K3.1 Pro</td><td class="n">64.14%</td><td class="n">$4.57</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="n">6</td><td>Gemini 4 Neon</td><td class="n">63.64%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="n">7</td><td>Claude Sonnet 5.5</td><td class="n">63.64%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="n">8</td><td>Claude Opus 5.5</td><td class="n">62.12%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+<tr><td class="n">9</td><td>GPT-6.2 Sol</td><td class="n">58.08%</td><td class="n">$1.13</td><td class="n">—</td><td class="n">—</td></tr>
+</tbody>
+</table>
+<p class="sub">「—」为该榜未公开字段，不用其他来源补齐。同分并列按原文顺序。</p>
+
+<div class="note">
+<b>成本杠杆比准确率更值得看：</b>第 1 名与第 2 名差 5.6 个百分点，但单次成本差 2.6 倍、耗时差 70%。第 9 名 GPT-6.2 Sol 用 1/5 的钱拿到第 1 名 81% 的完成率——长程任务跑批时，它是更可能算得过来的那一档。
+</div>
+
+<h3>跨 harness 的稳定性</h3>
+<p>换一套 harness（benchlm 汇总的 Terminal-Bench 4.1）名次会变：Copilot Fusion 71.21% 居首，GPT-6.3 Astra 68.18%，Claude Opus 5.5 与 Fable 5.2 均 65.76%。<b>结论：前 2 名在 5~7 分区间内会被 harness 选择翻转</b>，选型时不要引用单一榜单的百分位差当作能力差距。</p>
+
+<h3>开源侧</h3>
+<p>INTELLECT-4（284B MoE / 13B active，基于 DeepSeek-V4-Flash，Prime Intellect 2026-12-18）在 Terminal-Bench 2.1 报 81.0；GLM-5.3 Flash 84.3、DeepSeek-V4-Flash-0731 82.7。<b>注意</b>：这是 2.1 版本口径，与上表 4.1 不可直接比较。</p>
+
+<h2>二、科研 / 科学推理</h2>
+<p>口径：<b>ALCF 独立测评</b>（同一套 prompt 与判分，厂商不参与）。这一类里「准确率最高」和「延迟最低」是不同模型，要按用途拆开用。</p>
+
+<table>
+<thead><tr><th>基准</th><th>题量</th><th>第一</th><th>分数</th><th>延迟</th><th>第二名</th></tr></thead>
+<tbody>
+<tr><td>GPQA Diamond</td><td class="n">—</td><td>Gemini 4 Argon</td><td class="n">95.5%</td><td class="n">16s/题</td><td>Gemini 3.8 Flash 93.9%</td></tr>
+<tr><td>GPQA Diamond</td><td class="n">—</td><td>Claude Opus 5.5</td><td class="n">93.4%</td><td class="n"><b>7.1s/题</b></td><td>GPT-6.1 Sol 93.4%</td></tr>
+<tr><td>FrontierScience</td><td class="n">160</td><td>Gemini 4 Argon</td><td class="n">71.5%</td><td class="n">—</td><td>—</td></tr>
+<tr><td>HLE（verified-gold）</td><td class="n">575</td><td>Claude Opus 5.5</td><td class="n">81.6%</td><td class="n">—</td><td>—</td></tr>
+<tr><td>ChemBench</td><td class="n">—</td><td>GPT-6.1 Sol</td><td class="n">74.3%</td><td class="n">—</td><td>—</td></tr>
+<tr><td>AA-Omniscience（净分）</td><td class="n">—</td><td>Claude Opus 5.5</td><td class="n">+39.7</td><td class="n">—</td><td>—</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<b>可操作的读法：</b>准确率差 2 分以内时，延迟差 2 倍就是可以换算成钱的差异（在线问答 ≈ 2.25 倍并发容量）。线上科研问答选 Claude Opus 5.5，离线批量精算选 Gemini 4 Argon。
+</div>
+
+<h3>厂商自报口径（不可与上表混用）</h3>
+<p>FrontierScience 上另有 LongCat-2.5（美团，开源）自报 77%、GPT-5.4 Pro 36.7%；Research 子集里 Muse Spark（Meta）自报 38.3%、Seed 2.1 Turbo 33.3%。<span class="tag ven">厂商自报</span> 这些数字没有第三方复现，只能作为上限参考。</p>
+
+<h3>长程科研的「奖励密度」</h3>
+<p>arXiv LHTB 2.0（15 个前沿模型 / 1145 次运行）：GPT-6-astra 平均奖励 0.69、37 个任务 ≥0.95 居首；GPT-5.6-sol 0.67 / 32 个第二。但单任务成本是 <b>$397.16</b> 对 <b>$67.60</b>，Gemini 3.8 Flash 只要 $37.31。<b>长程科研场景下，能力提升的边际成本极高</b>，先确认任务价值再选档。</p>
+
+<h2>三、字面吞吐（tok/s）</h2>
+<p>口径：Traictory / llmbase / i10x 汇总的厂商与托管商实测（2026-12 月）。这是「快」的第三种含义——每秒输出 token 数，与上面两个准确率口径无关。</p>
+
+<table>
+<thead><tr><th>模型</th><th>吞吐</th><th>价格（输入/输出，USD/百万 token）</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>DeepSeek V4.1 Flash</td><td class="n">156–276（标准）<br>333–577（priority）</td><td class="n">$0.90–1.20 / fast $2.00–2.40</td><td>前沿可用档里最快；托管商 BaseTen 577、Particle 390、Modal 368、Together 333</td></tr>
+<tr><td>Mistral 5 Nano</td><td class="n">349</td><td class="n">$0.10 / $0.30</td><td>单价最低档</td></tr>
+<tr><td>Gemini 3.5 Flash-Lite</td><td class="n">324</td><td class="n">$0.30 / $2.50</td><td>输出价偏高</td></tr>
+<tr><td>GPT OSS 20B</td><td class="n">1000</td><td class="n">—</td><td>非前沿，适合分类/抽取</td></tr>
+<tr><td>Gemini 4 Neon</td><td class="n">78（AI Studio）/ 76（Vertex）</td><td class="n">—</td><td><span class="tag">反例</span> 名字里带新，吞吐是同期最低档</td></tr>
+<tr><td>Claude Fable 5.2</td><td class="n">≈68</td><td class="n">—</td><td><span class="tag">反例</span> 首字延迟 100s+，只适合离线长任务</td></tr>
+</tbody>
+</table>
+
+<h2>四、这套表怎么用</h2>
+<ul>
+<li><b>按任务形态选口径</b>：跑脚本改仓库 → 看第一节；答题/推公式 → 看第二节；批量抽取/打标 → 看第三节。不要拿 Terminal-Bench 的分数去选客服模型。</li>
+<li><b>先算账再选档</b>：把候选模型的单价代入月用量，用 <a href="https://unclekfckfc.github.io/bill/">月账单计算器</a> 算名义成本与含重试成本，再决定值不值得为几个百分点付 2~5 倍单价。</li>
+<li><b>警惕三种假领先</b>：单一 harness 的百分位差（会被 harness 翻转）、厂商自报（无第三方复现）、以及用旧版本口径（Terminal-Bench 2.1 vs 4.1）跨榜比较。</li>
+</ul>
+
+<div class="note">
+<b>数据边界（必读）：</b>本页不跑评测，全部数值转录自下列公开榜单的原文；转录日期 2026-12-19。榜单更新后本页不会自动跟随，引用前请回到原始来源核对。本站的价格库（477 个模型挂牌价）与该表<b>互不校验</b>：价格来自 OpenRouter 公开接口，榜单分数来自第三方评测，两者不构成同一个事实。
+</div>
+
+<h2>五、来源</h2>
+<ul>
+<li>Terminal-Bench 4.1（Vals AI，独立）：<a href="https://www.vals.ai/benchmarks/terminal-bench-4-1" rel="nofollow">vals.ai/benchmarks/terminal-bench-4-1</a></li>
+<li>科研基准（ALCF 独立测评）：<a href="https://www.alcf.anl.gov/science-leaderboard" rel="nofollow">alcf.anl.gov/science-leaderboard</a></li>
+<li>FrontierScience 汇总：<a href="https://benchlm.ai/benchmarks/frontierscience" rel="nofollow">benchlm.ai/benchmarks/frontierscience</a></li>
+<li>吞吐与延迟：<a href="https://i10x.ai/news/ai-model-speed-index-december-2026-fastest-providers-uptime" rel="nofollow">i10x speed index</a> · <a href="https://llmbase.ai/leaderboard/fastest/" rel="nofollow">llmbase fastest</a> · <a href="https://traictory.com/" rel="nofollow">Traictory</a></li>
+<li>LHTB 2.0 论文：<a href="https://arxiv.org/html/2610.14146" rel="nofollow">arxiv.org/html/2610.14146</a></li>
+<li>开源模型（INTELLECT-4）：<a href="https://www.primeintellect.ai/blog/intellect-4" rel="nofollow">primeintellect.ai/blog/intellect-4</a></li>
+</ul>
+
+<h2>六、机器可读</h2>
+<p>同一份数据的 JSON：<a href="/research/models.json">/research/models.json</a>（含 <code>scope</code> 字段区分 independent / vendor-reported，含 <code>transcribed_at</code>）。</p>
+
+<footer>
+本站只做价格与公开榜单的转录与口径分离，不评估模型能力，不构成采购建议。数据许可 CC BY 4.0（署名可商用）。<br>
+维护：unclekfckfc · AI model pricing analyst · <a href="/">首页</a> · <a href="/price/site/">价格库</a> · <a href="/bill/">账单计算器</a>
+</footer>
+
+</div>
+</body>
+</html>
