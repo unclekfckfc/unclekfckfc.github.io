@@ -10,77 +10,34 @@ jobs:
   patch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: patch source and pages
+      - name: inject MCP block into extra.py
         run: |
           python3 - <<'PY'
-          import os, re
-
-          SUB = r'''<div data-sub="form" style="margin:18px 0 22px;padding:18px 20px;border:1px solid #1E4E8C;border-radius:12px;background:#0E1723">
-          <div style="color:#E6EDF7;font-size:16px;font-weight:600;margin-bottom:4px">哪家涨价、哪家降价，第一时间收到</div>
-          <div style="color:#8A99AC;font-size:13px;margin-bottom:12px">只在价格真的变了才发，多数日子没有；也可以只订 RSS，不留邮箱</div>
-          <form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
-          <input id="sube" type="email" required placeholder="your@email.com" style="flex:1 1 240px;padding:11px 13px;border-radius:8px;border:1px solid #2A3A4E;background:#080C12;color:#E6EDF6;font-size:15px">
-          <button type="submit" style="padding:11px 20px;border-radius:8px;border:0;background:#1F6FEB;color:#fff;font-size:15px;font-weight:600;cursor:pointer">免费收提醒</button>
-          </form>
-          <div id="subm" style="color:#8A99AC;font-size:12px;margin-top:8px">不发广告，随时可退。</div>
-          </div>
-          <script data-sub="1">(function(){var f=document.getElementById('subf');if(!f)return;
-          f.addEventListener('submit',function(e){e.preventDefault();
-          var i=document.getElementById('sube'),m=document.getElementById('subm');var v=(i.value||'').trim();
-          if(!v||v.indexOf('@')<1){m.textContent='邮箱格式不对';return;}
-          var r='';try{var q=(new URLSearchParams(location.search).get('src')||'').slice(0,40);r=q||(document.referrer?new URL(document.referrer).hostname:'');}catch(x){}
-          fetch('__BASE__/rest/v1/subscribers',{method:'POST',keepalive:true,
-          headers:{'apikey':'__KEY__','Authorization':'Bearer __KEY__','Content-Type':'application/json','Prefer':'return=minimal'},
-          body:JSON.stringify({email:v,path:location.pathname+location.search,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
-          .then(function(x){m.textContent=x.ok?'已记录，有变动第一个告诉你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
-          .catch(function(){m.textContent='网络错误，稍后再试';});});})();</script>'''
-
-          LIVE = SUB.replace('__BASE__', 'https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com')
-          LIVE = LIVE.replace('__KEY__', os.environ.get('SUPABASE_ANON', ''))
-
-          blk = ('# -*- coding: utf-8 -*-\n'
-                 'import os\nfrom urllib.parse import urlparse\n'
-                 '_S = os.environ.get("SITE_URL", "https://aimodelprice.com").rstrip("/")\n'
-                 '_B = os.environ.get("BASE_PATH", "").rstrip("/") or urlparse(_S).path.rstrip("/")\n'
-                 '_H = os.environ.get("SUPABASE_URL", "https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com").rstrip("/")\n'
-                 '_K = os.environ.get("SUPABASE_ANON", "")\n'
-                 'SUB_BLOCK = ' + repr(SUB) + '.replace("__BASE__", _H).replace("__KEY__", _K)\n')
-          open('price/subscribe_block.py', 'w', encoding='utf-8').write(blk)
-          print('wrote price/subscribe_block.py')
-
-          p = 'price/pay.py'
-          if os.path.exists(p):
-              s = open(p, encoding='utf-8').read()
-              anchor = "AFDIAN = os.environ.get('AFDIAN_URL', 'https://afdian.com/a/ai-model-prices').strip()"
-              if 'subscribe_block' not in s and anchor in s:
-                  s = s.replace(anchor, anchor + "\n\ntry:\n    from subscribe_block import SUB_BLOCK\nexcept Exception:\n    SUB_BLOCK = ''", 1)
-              h1 = '<h1>先免费拿，再决定要不要订阅</h1>'
-              if h1 in s and '{SUB_BLOCK}' not in s:
-                  s = s.replace(h1, h1 + '\n{SUB_BLOCK}', 1)
-              s = s.replace('content="473 个 AI 模型的每日挂牌价', 'content="{count} 个 AI 模型的每日挂牌价', 1)
-              s = s.replace('（473 个模型，链接不变）', '（{count} 个模型，链接不变）', 1)
+          p = 'price/extra.py'
+          s = open(p, encoding='utf-8').read()
+          o = s
+          anchor = "        '## 页面',"
+          add = '\n'.join([
+              "        '## 机器接口（给 AI 客户端与 Agent）',",
+              "        '- MCP server：[ai-model-prices-mcp](https://github.com/unclekfckfc/ai-model-prices-mcp)：stdio 本地运行，无需密钥；冷启动联网取数，断网回落本地缓存',",
+              "        '- MCP 工具：search_models / get_model_price / estimate_monthly_cost / cheapest_models_for_usage',",
+              "        f'- [OpenAPI]({SITE}/openapi.json)：REST 字段与示例；数据 CC BY 4.0，署名即可商用',",
+              "        '',",
+          ]) + '\n'
+          if 'ai-model-prices-mcp' in s:
+              print('already injected')
+          elif anchor in s:
+              s = s.replace(anchor, add + anchor, 1)
+              print('injected before ## 页面')
+          else:
+              print('WARN anchor not found')
+          if s != o:
               open(p, 'w', encoding='utf-8').write(s)
-              print('patched price/pay.py')
-
-          for f in ('price/site/subscribe/index.html', 'price/site/subscribe.html'):
-              if not os.path.exists(f):
-                  print('skip missing', f); continue
-              s = open(f, encoding='utf-8').read()
-              s = re.sub(r'<div data-sub="form".*?</script>', '', s, flags=re.S)
-              h1 = '<h1>先免费拿，再决定要不要订阅</h1>'
-              i = s.find(h1)
-              if i < 0:
-                  print('no h1 in', f); continue
-              j = i + len(h1)
-              s = s[:j] + '\n' + LIVE + s[j:]
-              open(f, 'w', encoding='utf-8').write(s)
-              k = s.find('data-sub="form"')
-              print('patched', f, 'len=', len(s), 'form_pct=', round(k * 100.0 / len(s), 1))
+              print('written')
           PY
       - name: commit
         run: |
           git config user.name price-bot
           git config user.email price-bot@users.noreply.github.com
           git add -A
-          if git diff --cached --quiet; then echo "no changes"; else git commit -m "patch: 订阅表单移到第一屏（源码 + 两个订阅页）"; git push; fi
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "llms: 源码补 MCP 分发入口（防构建覆盖）"; git push; fi
