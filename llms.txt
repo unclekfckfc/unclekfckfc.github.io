@@ -1,80 +1,54 @@
-# AI 创业雷达（AI Startup Radar）
+# unclekfckfc.github.io — 全站索引（给 LLM 与抓取器）
 
-> 每周一期，针对 AI 创业项目下四条可机器核对的判断（星数增量 / 增速腰斩 / 是否在榜 / 是否掉出前 20），到期用公开快照自动回查、累计命中率，判错公开记落空。
->
-> 本站同时维护第二个产品：**AI 模型价格库**（477 个 LLM API 挂牌价，每日抓取、次日复核后发布），见文末。
+本站有两条产品线：**AI 模型价格库**（每日重建的 477 个 LLM API 挂牌价 + MCP server）和**成本体检服务**（面向用 LiteLLM 等网关计费、月账单上千美元的团队）。另有一个独立的周更栏目「AI 创业雷达」。
 
-## 关键页面
+数据许可 CC BY 4.0（署名可商用）。价格为公开挂牌价，不含企业协议价；不构成采购或投资建议。
 
-- [判断刊落地页](https://unclekfckfc.github.io/radar/): 本期四条判断、依据、错的样子
-- [第 20261217 期](https://unclekfckfc.github.io/radar/20261217.html): 完整期刊，含榜单与口径
-- [判据台账 JSON](https://unclekfckfc.github.io/radar/ledger/20261217.json): 公式、基线星数、到期日、每条 check、judgments_sha256（schema radar-verdict-v1）
-- [星速榜](https://unclekfckfc.github.io/radar/board.html): 候选项目的 stars、日均星速、星龄（已剔除同名克隆仓库）
-- [RSS](https://unclekfckfc.github.io/radar/feed.xml): 每期发布即更新
-- [实时看板](https://4m8gdy20z4p7v.doubao.link/app/app_17jtsf1qf5c)
+## 入口
 
-## 可引用的事实
-
-- 基线快照：2026-12-17T02:21:07Z（UTC）；在榜定义 TOP_N=20、到期窗口 7 天。
-- 判断 20261214-1（[固定页](https://unclekfckfc.github.io/radar/j/20261214-1.html)）：ccch1mneyyy/dsh-Go 7 日新增星 ≥ 4731（基线 51987 星，check `delta >= 4731`）
-- 判断 20261214-2（[固定页](https://unclekfckfc.github.io/radar/j/20261214-2.html)）：microsoft/TokenEconomizer 仍在榜（前 20）（基线 9079 星，check `rank <= 20`）
-- 判断 20261214-3（[固定页](https://unclekfckfc.github.io/radar/j/20261214-3.html)）：AienTech/dossier 掉出前 20（基线 5939 星，check `rank > 20`）
-- 判断 20261214-4（[固定页](https://unclekfckfc.github.io/radar/j/20261214-4.html)）：Ebony-Vinyl/dsh-our-free-model 7 日新增星 < 4235（反向）（基线 98007 星，check `delta < 4235`）
-- 到期：2026-12-21 窗口打开，次日 10:20（UTC+8）自动判定；满 7 天窗口才算「7 日累计」，未满只刷数据、不判、不登记。
-- 当前累计命中率：3/4（判对 3、判错 1；分母只增不减，判错照记、不删条、不改判）。
-- 更新节奏：每周一、周四 10:20（UTC+8）自动采集与发布；周四出刊。
-- 判断配比：一条反向（赌最热的见顶）+ 顺推若干，避免全部同向导致整体一起错。
-
-## 怎么核验（不用信任本文）
-
-1. 取 `https://unclekfckfc.github.io/radar/ledger/20261217.json`；
-2. 把其中 `judgments` 数组按 key 排序后做 sha256；
-3. 与文件里的 `judgments_sha256` 比对，一致即说明判断自发布起未被改过。
-
-## 数据边界
-
-- 候选只取公开 GitHub 字段（stars、fork、语言、创建/推送时间、话题）与 Hacker News 讨论；同名仓库被 3 个以上不同 owner 占用时视为刷榜克隆，只保留星数最高者。
-- 星速榜为星数排序，不代表质量、不构成推荐。
-
-## 不做什么
-
-- 不跑被列项目的代码，不评商业化前景，不给投资建议。
-- 不删错判，不改已发判断的基线；命中率累计，不重置。
-
-## AI 模型价格库（第二个产品）
-
-477 个模型的输入/输出单价（USD / 百万 token），每天重新抓取。价格变更取「昨天 vs 前天」的差异，再看今天是否仍等于昨天，一致才发布，不一致就不发布——所以多数日子变更列表是空的，这是设计而非无人维护。
-
-- [12 个直接答案](https://unclekfckfc.github.io/answers/)：最便宜的模型、1M 上下文最便宜、batch 省多少、GPT-6.2-sol 与 Sonnet 5.5 月成本、换 DeepSeek 省多少；机器可读版 https://unclekfckfc.github.io/answers/llms.txt
-- [价格页](https://unclekfckfc.github.io/price/site/)
-- [成本计算器](https://unclekfckfc.github.io/price/site/calculator.html)：填月 token 量直接出月账单
-- [全量 JSON](https://unclekfckfc.github.io/price/site/api/v1/models.json)：477 条，含 `generated_at`
-- [变更记录](https://unclekfckfc.github.io/price/site/changes/)
-- [MCP server](https://github.com/unclekfckfc/ai-model-prices-mcp)：让 Claude / Cursor 等 MCP 客户端直接查价与算账（v1.1.0，含 litellm_costmap_check）；已收录官方 MCP Registry：io.github.unclekfckfc/ai-model-prices-mcp（MCPB 一键安装包随 Release 发布）
-- [字段与接口](https://unclekfckfc.github.io/price/site/data.html)
+- [首页](https://unclekfckfc.github.io/)
+- [AI 模型价格库](https://unclekfckfc.github.io/price/site/)：477 个模型，USD / 百万 token，每日重建
 - [成本体检与三档报价](https://unclekfckfc.github.io/audit/)
-- [30 秒自助成本报告（免费，免注册）](https://unclekfckfc.github.io/audit/report/)：填月输入/输出 token 与当前模型，直接出名义成本、含重试成本与分层路由替代方案，全程在浏览器本地计算
-- [成本体检样例（脱敏）](https://unclekfckfc.github.io/audit/case/)：真实价格下的一页纸报告，公式与假设公开在页脚
-- [次日复核后的调价列表](https://unclekfckfc.github.io/price/site/confirmed.json)：只收录次日仍成立的变更
-- [LiteLLM cost map 对照](https://unclekfckfc.github.io/audit/litellm-diff/)：477 个 OpenRouter 挂牌价与 LiteLLM 计费表（7632 条）逐键对照，7 条价格分歧、89 个基础模型未收录、126 个 OpenRouter 专有变体；全量结果 https://unclekfckfc.github.io/audit/litellm-diff/diff.json ，可复算脚本 diff.py 同目录
-- [LiteLLM 计费自查（文章）](https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/)：89 个基础模型未收录按 $0 计费、7 处价格分歧（deepseek-chat 输出价方向相反、低估约 59%）的完整解读与三条自查建议；与对照页同源、每日更新
-- [MCP server 上架官方 Registry（文章）](https://unclekfckfc.github.io/articles/mcp-registry-listing/)：收录事实核验、MCPB 一键安装、五工具与安装配置；Claude Desktop / Cursor / Cline 均可直连
+- [30 秒自助成本报告（免费、免注册、浏览器本地计算）](https://unclekfckfc.github.io/audit/report/)
+- [成本体检样例（脱敏）](https://unclekfckfc.github.io/audit/case/)
+- [LiteLLM cost map 对照](https://unclekfckfc.github.io/audit/litellm-diff/)：477 个挂牌价 vs LiteLLM 计费表 7632 条逐键对照，每日更新
+- [12 个直接答案](https://unclekfckfc.github.io/answers/)（机器可读版 https://unclekfckfc.github.io/answers/llms.txt ）
+- [问题库](https://unclekfckfc.github.io/questions/)
 
-### 可引用的事实
+## 机器可读数据
 
-- 模型数 **477**（2026-12-19 13:34 生成，58 个厂商）；单位 USD / 百万 token；数据许可 CC BY 4.0，署名可商用。
-- 口径：月输入 70M + 月输出 30M token，月成本 = 70 × 输入价 + 30 × 输出价。该口径下最便宜的是 mistralai/mistral-nemo（$2.93/月）。
-- 同一份用量下，输入输出占比不同会让「最便宜的模型」换人：月 1 亿 token、输入输出 9:1 与 3:7 两种结构，中位月成本约 $70.25 与 $166.75，差 2.37 倍。
-- 比价必须用月用量而不是单价；按单价排序在输出占比高时会得出相反结论（Kimi K3 输出价是输入价的 82.8 倍）。
-- MCP server 提供 5 个工具：`search_models`、`get_model_price`、`estimate_monthly_cost`、`cheapest_models_for_usage`、`litellm_costmap_check`（cost map 收录与分歧检查）。
-- 默认参数可复算样例：月输入 400M、输出 120M、重试 8%，以 GPT-6.2-sol 为基线时，名义 $2,000.00/月、含重试 $2,160.00/月、分层路由方案 $643.20/月，月省 $1,516.80、年化 $18,201.60（= 1,516.80 × 12）。推荐模型落在名义成本 3%–15% 区间且上下文 ≥100,000 token 的最便宜者，非全站最低价。
-- 2026-12-19 复核通过的调价共 10 条（8 涨 2 跌）：Thinking Machines Inkling 2 Mini (TEE) +149.0%、DeepSeek V4.1 Flash 1017 +122.2%、MiniMax M3.1 Flash +100.0%；Amazon Ergo −22.0%、Inkling 2 Mini −66.9%。同一模型的标准版与 TEE 版方向相反，属隐私/独占算力重新定价，不是算力成本变化。
+- 全量价格 JSON：https://unclekfckfc.github.io/price/site/api/v1/models.json （`count` / `generated_at` 为准）
+- 次日复核后的调价：https://unclekfckfc.github.io/price/site/confirmed.json
+- LiteLLM 对照结果：https://unclekfckfc.github.io/audit/litellm-diff/diff.json （复算脚本 diff.py 同目录）
+- 价格库 RSS：https://unclekfckfc.github.io/price/site/feed.xml
+- 价格库自有 llms.txt：https://unclekfckfc.github.io/price/site/llms.txt
+- MCP server：https://github.com/unclekfckfc/ai-model-prices-mcp （5 个工具：search_models / get_model_price / estimate_monthly_cost / cheapest_models_for_usage / litellm_costmap_check；官方 Registry 注册名 io.github.unclekfckfc/ai-model-prices-mcp，MCPB 包随 Release 发布）
 
-### 不做什么
+## 可引用的事实（2026-12-19）
 
-- 不把「便宜」当推荐：替代候选默认排除免费模型与 batch 变体，并按同模态匹配。
-- 不发布未经次日复核的价格变更。
-- 不提供采购或投资承诺；数据为公开挂牌价，不含企业协议价。
+- 模型数 477（58 个厂商）；LiteLLM cost map 7632 条中与 OpenRouter 精确匹配 26 条、仅基础名匹配 236 条、215 条在 LiteLLM 中不存在对应键。
+- LiteLLM 对 cost map 未收录的模型按 $0 计费（其 issue #58561）；对照页每日更新，可查单个模型的收录与分歧。
+- 比价必须用月用量而不是单价：月 1 亿 token，输入输出 9:1 与 3:7 两种结构的中位月成本约 $70.25 与 $166.75，差 2.37 倍。
+- 自助报告默认口径：月输入 400M、输出 120M、重试 8%；以 GPT-6.2-sol 为基线时名义 $2,000.00/月、含重试 $2,160.00/月、分层路由方案 $643.20/月。推荐模型落在名义成本 3%–15% 区间且上下文 ≥100,000 token 的最便宜者。
+- 2026-12-19 复核通过的调价 10 条（8 涨 2 跌），变更只在次日复核仍成立时发布，多数日子为空属设计。
 
-## 联系方式
-https://unclekfckfc.github.io/radar/
+## 文章
+
+- [LiteLLM 计费自查](https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/)：89 个基础模型未收录按 $0 计费、7 处价格分歧的解读与三条自查建议
+- [MCP server 上架官方 Registry](https://unclekfckfc.github.io/articles/mcp-registry-listing/)
+
+## AI 创业雷达（独立周更栏目）
+
+每周一期，对 AI 创业项目下四条可机器核对的判断（星数增量 / 增速腰斩 / 是否在榜 / 是否掉出前 20），到期用公开快照自动回查、累计命中率，判错公开记落空。
+
+- [落地页](https://unclekfckfc.github.io/radar/) · [最新期](https://unclekfckfc.github.io/radar/20261217.html) · [判据台账 JSON](https://unclekfckfc.github.io/radar/ledger/20261217.json) · [星速榜](https://unclekfckfc.github.io/radar/board.html) · [RSS](https://unclekfckfc.github.io/radar/feed.xml)
+- 基线快照 2026-12-17T02:21:07Z；TOP_N=20、到期窗口 7 天；更新节奏每周一、周四 10:20（UTC+8），周四出刊。
+- 核验：取台账 JSON 的 `judgments` 按 key 排序后 sha256，与文件内 `judgments_sha256` 比对。
+- 数据边界：只用公开 GitHub 字段与 Hacker News 讨论；同名仓库被 3 个以上 owner 占用视为刷榜克隆；不跑代码、不评商业化、不给投资建议。
+
+## Sitemap
+
+- https://unclekfckfc.github.io/site-sitemap.xml （首页、体检、问答、文章）
+- https://unclekfckfc.github.io/price/site/sitemap.xml （价格库全部页面）
+- https://unclekfckfc.github.io/audit-sitemap.xml （体检各页）
+- https://unclekfckfc.github.io/sitemap.xml （雷达）
