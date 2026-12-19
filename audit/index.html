@@ -81,15 +81,15 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 <p>场景：月 1 亿 token，输入输出 7:3，全部走同一个旗舰模型。</p>
 <table>
 <tr><th>方案</th><th>月成本</th><th>相对旗舰</th></tr>
-<tr><td>旗舰 Sol</td><td>$440.00</td><td>—</td></tr>
-<tr><td>同档 Sonnet 5.5</td><td>$440.00</td><td>0%</td></tr>
-<tr><td>Sol batch</td><td>$220.00</td><td>省 50.0%</td></tr>
-<tr><td>DeepSeek v4-pro</td><td>$106.93</td><td>省 75.7%</td></tr>
-<tr><td>v4.1-flash</td><td>$17.90</td><td>省 95.9%</td></tr>
-<tr><td>分层路由 70/30</td><td>$144.53</td><td>省 67.2%</td></tr>
+<tr data-mid="openai/gpt-6.2-sol"><td>旗舰 Sol</td><td data-fig="cost">$440.00</td><td data-fig="vs">—</td></tr>
+<tr data-mid="anthropic/claude-sonnet-5.5"><td>同档 Sonnet 5.5</td><td data-fig="cost">$440.00</td><td data-fig="vs">0%</td></tr>
+<tr data-mid="openai/gpt-6.2-sol:batch"><td>Sol batch</td><td data-fig="cost">$220.00</td><td data-fig="vs">省 50.0%</td></tr>
+<tr data-mid="deepseek/deepseek-v4-pro"><td>DeepSeek v4-pro</td><td data-fig="cost">$106.93</td><td data-fig="vs">省 75.7%</td></tr>
+<tr data-mid="deepseek/deepseek-v4.1-flash"><td>v4.1-flash</td><td data-fig="cost">$17.90</td><td data-fig="vs">省 95.9%</td></tr>
+<tr data-mid="__mix__"><td>分层路由 70/30</td><td data-fig="cost">$144.53</td><td data-fig="vs">省 67.2%</td></tr>
 </table>
 <p class="small">上表按今日挂牌价算（deepseek/deepseek-v4-pro 为 0.8812 / 1.5082，70×0.8812+30×1.5082=$106.93），不含你合同里的折扣、缓存命中价、阶梯价。同样的算法你可以自己跑一遍：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=audit">计算器</a>。数字随每日重建更新，不含承诺。</p>
-<p class="small"><a href="/audit/sample/">看一份完整报告样例 →</a>　8 节结构，客户名与用量均为假设值。</p>
+<p class="small"><a href="/audit/sample/">看一份完整报告样例 →</a>　5 节结构，客户名与用量均为假设值。</p>
 
 <h2>谁不适合买</h2>
 <ul>
@@ -147,5 +147,6 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
    }).catch(function(){});
 })();
 </script>
+<script src="/audit/figures.js"></script>
 </body>
 </html>
