@@ -20,7 +20,8 @@ jobs:
           o = s
 
           old = "      - name: Alert on failure\n        if: failure()\n        run: |"
-          new = "      - name: Alert on failure\n        if: failure()\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: |"
+          gh = '$' + '{{ secrets.GITHUB_TOKEN }}'
+          new = "      - name: Alert on failure\n        if: failure()\n        env:\n          GH_TOKEN: " + gh + "\n        run: |"
           tail = s.split('Alert on failure')[-1][:300] if 'Alert on failure' in s else ''
           if 'GH_TOKEN' in tail:
               print('alert already has token')
