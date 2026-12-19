@@ -37,7 +37,17 @@ jobs:
               if u not in seen:
                   seen.add(u)
                   urls.append(u)
-          print('sitemap_urls', len(urls))
+          # sitemap 之外的手工页面（不在 price/ 构建产物内，但需要被索引）
+          extra = [
+              base + '/answers/',
+              base + '/audit/',
+              base + '/audit/sample/',
+          ]
+          for u in extra:
+              if u not in seen:
+                  seen.add(u)
+                  urls.append(u)
+          print('sitemap_urls', len(locs), 'total', len(urls))
           if not urls:
               print('no urls, abort')
               raise SystemExit(1)
