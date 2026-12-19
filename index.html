@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 模型价格库 · 价格查询、成本体检与 LiteLLM 计费对照</title>
+<meta name="description" content="按日更新的 AI 大模型 API 价格库：查各模型当前价格，按自己的用量算清账单，生成成本体检报告，并每日对照 LiteLLM 计费表。提供免费数据文件与 MCP server。">
+<link rel="canonical" href="https://unclekfckfc.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 模型价格库 · 价格查询、成本体检与 LiteLLM 计费对照">
+<meta property="og:description" content="按日更新的 AI 大模型 API 价格库，附用量测算、成本体检报告、LiteLLM 计费表每日对照、免费数据文件与 MCP server。">
+<meta property="og:url" content="https://unclekfckfc.github.io/">
+<style>
+  :root { --bg:#0B0F14; --card:#121821; --line:#1F2937; --text:#E6EDF7; --muted:#9AA7B8; --link:#7DD3FC; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans SC",sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:48px 20px 64px; }
+  .kicker { margin:0 0 10px; color:var(--muted); font-size:13px; letter-spacing:.04em; }
+  h1 { margin:0 0 10px; font-size:30px; line-height:1.25; letter-spacing:-.01em; }
+  .lead { margin:0 0 22px; max-width:640px; color:var(--muted); font-size:16px; }
+  .cta { display:inline-block; margin:0 0 34px; padding:10px 18px; border-radius:8px; background:var(--link); color:#06121A; font-weight:600; text-decoration:none; }
+  .cta:hover { text-decoration:underline; }
+  h2 { margin:34px 0 12px; font-size:19px; }
+  ul { margin:0; padding:0; list-style:none; }
+  li { margin:0 0 10px; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+  li strong { display:block; margin-bottom:2px; font-size:15px; }
+  li span { display:block; color:var(--muted); }
+  a { color:var(--link); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">unclekfckfc.github.io</p>
+  <h1>AI 模型价格库</h1>
+  <p class="lead">查各大模型当前的 API 价格，按自己的用量算清账单，并在结账前发现计费表漏收或价格不一致。数据每日自动更新。</p>
+  <a class="cta" href="/price/site/">进入价格库</a>
+
+  <section>
+    <h2>算清你的成本</h2>
+    <ul>
+      <li><a href="/audit/self/"><strong>用量测算</strong><span>输入月用量，直接看账单金额和更省的替代模型。</span></a></li>
+      <li><a href="/audit/report/"><strong>一页纸体检报告</strong><span>填写用量，约 30 秒生成一份可以直接给老板看的成本报告。</span></a></li>
+      <li><a href="/audit/sample/"><strong>报告样例</strong><span>一份完整的 AI 模型成本体检报告样例，含六个方案的真实账单。</span></a></li>
+      <li><a href="/audit/case/"><strong>预算表样例</strong><span>脱敏案例：一笔 SaaS 业务如何按当日挂牌价算清支出结构与季度预算。</span></a></li>
+      <li><a href="/audit/"><strong>付费体检服务</strong><span>由我们来做的成本体检：报价与交付方式。</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>给工程团队</h2>
+    <ul>
+      <li><a href="/audit/litellm-diff/"><strong>LiteLLM 计费表每日对照</strong><span>哪些模型未被 cost map 收录、哪些计费价与挂牌价不一致，每天自动重算。</span></a></li>
+      <li><a href="https://github.com/unclekfckfc/ai-model-prices-mcp"><strong>MCP server</strong><span>在 Claude Desktop、Cursor 等客户端里直接查价、估算成本、检查计费表。</span></a></li>
+      <li><a href="/price/site/feed.json"><strong>数据文件</strong><span>全部模型的当前价格，JSON 格式，可自由取用（署名即可商用）。</span></a></li>
+      <li><a href="/llms.txt"><strong>给 AI 阅读的站点索引</strong><span>各板块入口与接口说明的纯文本索引。</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>文章与问答</h2>
+    <ul>
+      <li><a href="/articles/litellm-costmap-selfcheck/"><strong>LiteLLM 计费自查</strong><span>两个会少记账单的坑，附可复算的核对脚本。</span></a></li>
+      <li><a href="/articles/mcp-registry-listing/"><strong>价格库 MCP server 已上架官方 MCP Registry</strong><span>收录事实与安装方式。</span></a></li>
+      <li><a href="/questions/"><strong>最常被问的模型成本问题</strong><span>用真实数字回答。</span></a></li>
+      <li><a href="/answers/"><strong>按模型查真实账单</strong><span>按模型列出常见用量下的月账单。</span></a></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>其他</h2>
+    <ul>
+      <li><a href="/radar/"><strong>AI 创业雷达</strong><span>每周一期，对 AI 创业项目做出可回查的判断，并用公开快照逐条核对。</span></a></li>
+    </ul>
+  </section>
+
+  <footer>价格数据每日自动更新。数据口径为各厂商挂牌价，不含缓存折扣、阶梯价与协议价。</footer>
+</main>
+</body>
+</html>
