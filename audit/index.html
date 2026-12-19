@@ -111,7 +111,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 
 <h2>口径与边界</h2>
 <ul>
-<li>数据源：OpenRouter 公开接口，每日重建；<span id="dsLine">当前 475 个模型，其中 447 个同时有输入价和输出价，228 个上下文 ≥ 100k</span>（按今日快照现算，见页脚）</li>
+<li>数据源：OpenRouter 公开接口，每日重建；<span id="dsLine">当前 475 个模型，其中 447 个同时有输入价和输出价，447 个上下文 ≥ 10 万</span>（两个 447 是巧合，重合 419 个；按今日快照现算）</li>
 <li>成本公式：输入量 × 输入价 + 输出量 × 输出价，单位美元/百万 token；只统计两边价格都大于 0 的模型</li>
 <li>不含：缓存折扣、阶梯价、batch 折扣、你的商务合同价（这些只能你自己提供）</li>
 <li>输出/输入倍率实测 1.00–82.81（中位 5.00）——这是「同价不同账」的根源</li>
@@ -146,7 +146,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
        var iv=parseFloat(r.input_per_mtok_usd), ov=parseFloat(r.output_per_mtok_usd), cv=parseFloat(r.context);
        if(iv>0&&ov>0)dual++; if(cv>=100000)c100++;}
      if(n>100){
-       el.textContent='当前 '+n+' 个模型，其中 '+dual+' 个同时有输入价和输出价，'+c100+' 个上下文 ≥ 100k（数据时间 '+(d.generated_at||'')+'）';
+       el.textContent='当前 '+n+' 个模型，其中 '+dual+' 个同时有输入价和输出价，'+c100+' 个上下文 ≥ 10 万（数据时间 '+(d.generated_at||'')+'）';
        var ln=document.getElementById('leadN'); if(ln) ln.textContent=n;
      }
    }).catch(function(){});
