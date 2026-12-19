@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """LiteLLM cost map 对照脚本（可复算）。
-用法: python3 diff.py  → 输出 diff.json 到 stdout
-输入均为公开 URL，无凭据。
-口径: 键转小写、去 openrouter/ 前缀后精确匹配；裸名单列且标歧义；
-价格换算到 USD/百万 token，容差 0.1%；缺失分「专有变体」与「基础模型」。
+用法: python3 diff.py  → 输出 diff.json 到 stdout。输入均为公开 URL，无凭据。
 """
 import json, re, sys, time, urllib.request
 

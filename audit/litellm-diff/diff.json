@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-19 13:34",
+ "generated_at": "2026-12-19 13:51",
  "compare_day": "2026-12-19",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -20,13 +20,62 @@
   "absent_base_models": 89
  },
  "price_mismatch": [
-  {"id": "scaledown/summarize", "litellm_key": "scaledown/summarize", "ours_in": 0.04, "ours_out": 0.0, "litellm_in": 0.05, "litellm_out": 0.0},
-  {"id": "scaledown/extract", "litellm_key": "scaledown/extract", "ours_in": 0.04, "ours_out": 0.0, "litellm_in": 0.05, "litellm_out": 0.0},
-  {"id": "deepseek/deepseek-v4-flash-vision-exp", "litellm_key": "deepseek/deepseek-v4-flash-vision-exp", "ours_in": 0.2156, "ours_out": 0.6468, "litellm_in": 0.3, "litellm_out": 1.2},
-  {"id": "deepseek/deepseek-v4-pro", "litellm_key": "deepseek/deepseek-v4-pro", "ours_in": 0.8812, "ours_out": 1.5082, "litellm_in": 1.32, "litellm_out": 3.96},
-  {"id": "deepseek/deepseek-v4-flash", "litellm_key": "deepseek/deepseek-v4-flash", "ours_in": 0.09, "ours_out": 0.18, "litellm_in": 0.3, "litellm_out": 1.2},
-  {"id": "deepseek/deepseek-v3.2", "litellm_key": "deepseek/deepseek-v3.2", "ours_in": 0.26, "ours_out": 0.38, "litellm_in": 0.28, "litellm_out": 0.4},
-  {"id": "deepseek/deepseek-chat", "litellm_key": "deepseek/deepseek-chat", "ours_in": 0.2574, "ours_out": 1.0287, "litellm_in": 0.28, "litellm_out": 0.42}
+  {
+   "id": "scaledown/summarize",
+   "litellm_key": "scaledown/summarize",
+   "ours_in": 0.04,
+   "ours_out": 0.0,
+   "litellm_in": 0.05,
+   "litellm_out": 0.0
+  },
+  {
+   "id": "scaledown/extract",
+   "litellm_key": "scaledown/extract",
+   "ours_in": 0.04,
+   "ours_out": 0.0,
+   "litellm_in": 0.05,
+   "litellm_out": 0.0
+  },
+  {
+   "id": "deepseek/deepseek-v4-flash-vision-exp",
+   "litellm_key": "deepseek/deepseek-v4-flash-vision-exp",
+   "ours_in": 0.2156,
+   "ours_out": 0.6468,
+   "litellm_in": 0.3,
+   "litellm_out": 1.2
+  },
+  {
+   "id": "deepseek/deepseek-v4-pro",
+   "litellm_key": "deepseek/deepseek-v4-pro",
+   "ours_in": 0.8812,
+   "ours_out": 1.5082,
+   "litellm_in": 1.32,
+   "litellm_out": 3.96
+  },
+  {
+   "id": "deepseek/deepseek-v4-flash",
+   "litellm_key": "deepseek/deepseek-v4-flash",
+   "ours_in": 0.09,
+   "ours_out": 0.18,
+   "litellm_in": 0.3,
+   "litellm_out": 1.2
+  },
+  {
+   "id": "deepseek/deepseek-v3.2",
+   "litellm_key": "deepseek/deepseek-v3.2",
+   "ours_in": 0.26,
+   "ours_out": 0.38,
+   "litellm_in": 0.28,
+   "litellm_out": 0.4
+  },
+  {
+   "id": "deepseek/deepseek-chat",
+   "litellm_key": "deepseek/deepseek-chat",
+   "ours_in": 0.2574,
+   "ours_out": 1.0287,
+   "litellm_in": 0.28,
+   "litellm_out": 0.42
+  }
  ],
  "absent_base_models": [
   "prime-intellect/intellect-4",

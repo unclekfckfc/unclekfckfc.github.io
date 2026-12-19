@@ -1,7 +1,7 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LiteLLM cost map 对照 · 2026-12-19 · AI 模型价格库</title>
-<meta name="description" content="477 个 OpenRouter 挂牌价与 LiteLLM model_prices_and_context_window.json（7632 条）逐键对照：7 条价格分歧、89 个基础模型未收录、126 个 OpenRouter 专有变体。方法与全量 JSON 公开。">
+<meta name="description" content="477 个 OpenRouter 挂牌价与 LiteLLM model_prices_and_context_window.json（7632 条）逐键对照：7 条价格分歧、89 个基础模型未收录、126 个 OpenRouter 专有变体。每日自动重建，方法与全量 JSON 公开。">
 <style>
 body{background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;max-width:960px;margin:0 auto;padding:36px 20px}
 a{color:#5AB0FF;text-decoration:none}code{background:#131A23;padding:1px 5px;border-radius:4px;font-size:13px}
@@ -12,7 +12,7 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #1E2733}
 </style></head><body>
 <p class="small"><a href="/audit/">← 成本体检</a> · <a href="/price/site/">价格库首页</a></p>
 <h1>LiteLLM cost map 对照 · 2026-12-19</h1>
-<p>LiteLLM 用 <code>model_prices_and_context_window.json</code> 给请求计费；模型不在表里时按 $0 计（见其 issue #58561）。本页把我们的 <b>477 个 OpenRouter 挂牌价</b>（2026-12-19 13:34 快照）与 LiteLLM 该文件 <b>7632 条</b>（main 分支，2026-12-19 拉取）逐键对照。全部可复算：<a href="./diff.json">diff.json</a> · <a href="./diff.py">diff.py</a>。</p>
+<p>LiteLLM 用 <code>model_prices_and_context_window.json</code> 给请求计费；模型不在表里时按 $0 计（见其 issue #58561）。本页把我们的 <b>477 个 OpenRouter 挂牌价</b>（2026-12-19 13:51 快照）与 LiteLLM 该文件 <b>7632 条</b>（main 分支，2026-12-19 拉取）逐键对照，每日随价格库自动重建。全部可复算：<a href="./diff.json">diff.json</a> · <a href="./diff.py">diff.py</a>。</p>
 <h2>结果一览</h2>
 <table><thead><tr><th>类别</th><th>数量</th><th>说明</th></tr></thead><tbody>
 <tr><td>键完全匹配</td><td>26</td><td>其中 19 条价格一致（±0.1%），7 条分歧</td></tr>
