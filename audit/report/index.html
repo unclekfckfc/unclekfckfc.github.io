@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 成本体检 · 填用量，30 秒出一份可以直接给老板看的报告</title>
+<meta name="description" content="输入月输入/输出 token 量和当前模型，按 475 个模型的当日挂牌价即时算出你的真实月成本、可替代方案与年化节省。全部在浏览器计算，不上传任何数据，可生成可分享链接。">
+<link rel="canonical" href="https://unclekfckfc.github.io/audit/report/">
+<style>
+:root{--bg:#0B0F14;--fg:#E6EDF7;--dim:#8A99AC;--line:#1E2733;--card:#121821;--acc:#5AB0FF;--good:#7FD1A0;--warn:#FFC978}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:40px 20px 72px}
+h1{font-size:26px;line-height:1.35;margin:0 0 10px}
+h2{font-size:18px;margin:32px 0 12px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:14.5px;margin:20px 0 8px;color:var(--acc)}
+p{margin:0 0 12px}
+.sub{color:var(--dim);font-size:14px}
+label{display:block;font-size:13px;color:var(--dim);margin:0 0 5px}
+input,select{width:100%;padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:#0E141C;color:var(--fg);font-size:15px;font-family:inherit}
+input:focus,select:focus{outline:none;border-color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 16px}
+button{background:var(--acc);color:#06131F;border:0;border-radius:9px;padding:12px 20px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+button.ghost{background:transparent;color:var(--acc);border:1px solid #2B4B6B}
+button:active{transform:translateY(1px)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:14px 0 18px}
+.kpi{display:flex;gap:22px;flex-wrap:wrap}
+.kpi div{flex:1 1 140px}
+.kpi .n{font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:12.5px;color:var(--dim)}
+.g{color:var(--good)}
+.tw{overflow-x:auto;margin:10px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--dim);font-weight:500;border-bottom:1px solid var(--line);padding:9px 10px 9px 0;white-space:nowrap}
+td{padding:9px 10px 9px 0;border-bottom:1px solid #161D27;vertical-align:top}
+td.num{white-space:nowrap}
+code{background:#161D27;padding:1px 5px;border-radius:4px;font-size:12.5px}
+ol,ul{margin:0 0 14px;padding-left:22px}
+li{margin:0 0 7px}
+.note{color:var(--dim);font-size:12.5px;margin:10px 0 0}
+#report{display:none}
+.memo{background:#0E141C;border:1px solid #1B2431;border-radius:10px;padding:14px 16px;font-size:13.5px;color:var(--dim);margin:10px 0}
+.memo a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(90,176,255,.4)}
+.copied{color:var(--good);font-size:13px;margin-left:8px}
+footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:var(--dim);font-size:12.5px}
+footer a{color:var(--acc);text-decoration:none}
+@media print{
+  :root{--bg:#fff;--fg:#111;--dim:#555;--line:#ddd;--card:#fff;--acc:#0B62C4}
+  body{background:#fff;color:#111;font-size:12pt}
+  main{padding:0;max-width:none}
+  .no-print{display:none!important}
+  h2{border-top:1px solid #ccc}
+  .box{border:1px solid #ccc}
+  td,th{border-bottom:1px solid #ddd}
+  a{color:#111;text-decoration:none}
+  footer{border-top:1px solid #ccc}
+}
+</style>
+</head>
+<body>
+<main>
+
+<h1>AI 成本体检</h1>
+<p class="sub">填三个数字，30 秒得到一份能直接给财务看的成本报告。全部在你自己浏览器里计算，不上传、不登录、不记录。</p>
+
+<div class="no-print">
+  <div class="grid">
+    <div><label>公司 / 项目名（选填）</label><input id="f-co" placeholder="留空则显示「你的项目」"></div>
+    <div><label>月输入 token（百万）</label><input id="f-in" type="number" min="0" step="1" value="400"></div>
+    <div><label>月输出 token（百万）</label><input id="f-out" type="number" min="0" step="1" value="120"></div>
+    <div><label>当前主力模型</label><select id="f-model"></select></div>
+    <div><label>重试与失败重跑率（%）</label><input id="f-retry" type="number" min="0" max="80" step="1" value="8"></div>
+  </div>
+  <div class="actions">
+    <button id="go">生成报告</button>
+    <button class="ghost" id="share">复制分享链接</button>
+    <span id="copied" class="copied"></span>
+  </div>
+  <p class="note">不知道填什么？先按默认值跑一遍——它代表"月 4 亿输入 + 1.2 亿输出、重试 8%"的典型 AI 产品形态，多数 Agent 与内容生成类产品落在同一个量级。</p>
+</div>
+
+<div id="report">
+
+<h2 id="r-title">成本报告</h2>
+
+<div class="box">
+  <div class="kpi">
+    <div><div class="n" id="k1">—</div><div class="l">名义月成本</div></div>
+    <div><div class="n" id="k2">—</div><div class="l">含重试的真实月成本</div></div>
+    <div><div class="n g" id="k3">—</div><div class="l">推荐方案月成本</div></div>
+    <div><div class="n g" id="k4">—</div><div class="l">月度可省 / 年化</div></div>
+  </div>
+  <p class="note" id="k5"></p>
+</div>
+
+<h2>一、钱花在哪</h2>
+<div class="tw">
+<table>
+<thead><tr><th>项目</th><th>金额 / 月</th><th>占比</th><th>能不能动</th></tr></thead>
+<tbody id="cost-rows"></tbody>
+</table>
+</div>
+
+<h2>二、价格分布：最便宜的 5 个 + 建议方案</h2>
+<div class="tw">
+<table>
+<thead><tr><th>方案</th><th>月成本</th><th>相对当前</th><th>需要付出的代价</th></tr></thead>
+<tbody id="alt-rows"></tbody>
+</table>
+</div>
+<p class="note" id="alt-note"></p>
+
+<h2>三、建议的落地顺序</h2>
+<ol>
+  <li><b>先埋点，别急着切</b>：把现用模型的输入、输出、重试、耗时按调用类型打点 3 天，拿到真实结构。上面这张表的口径就来自这里。</li>
+  <li><b>100 条真实样本做回归</b>：同一批请求新旧各跑一遍，比准确率、格式合规率、人工返工率，三项都不掉超过 3 个百分点才继续。这个阈值是建议值，按你的业务容忍度校准。</li>
+  <li><b>灰度 10%</b>：观察 48 小时成本与错误率，错误率升 1 个百分点就回滚。</li>
+  <li><b>分层路由</b>：简单请求走低价模型，复杂请求留旗舰。这一步通常贡献总节省的一半以上。</li>
+  <li><b>固化一个指标</b>：把「每千次成功调用成本」做成日报。单价会变，这个指标不会骗人。</li>
+</ol>
+<p><b>回滚条件</b>：任一层错误率 +1pp，或用户可见的格式错误出现，立刻切回原模型，不辩论。低价模型的失败成本通常远高于省下的钱。</p>
+
+<h2>四、这份报告不做什么</h2>
+<ul>
+  <li>不评模型效果。只算钱，效果得你自己的样本说话。</li>
+  <li>不承诺省多少。省多少由你的输入输出结构和重试率决定，每个数字都可以用页脚的公式复算。</li>
+  <li>不碰你的合同价、阶梯价与缓存命中价。</li>
+</ul>
+
+<div class="memo no-print">
+  想把这份报告换成正式版（含迁移排期、回归方案、季度预算表，签字的版本）→ <a href="/audit/">看三档服务</a>。
+</div>
+
+<footer>
+<p>口径：单价为每百万 token 挂牌价（USD）。月成本 = 输入 M × 输入价 + 输出 M × 输出价；真实成本 = 名义 ×（1 + 重试率）。数据源 OpenRouter 公开接口，每日 09:17 / 21:17（UTC+8）各抓一次，<span id="snap"></span>。</p>
+<p>本页所有金额由浏览器从当日 feed.json 现算，不是写死的数字。报告可打印为 PDF 或复制链接分享，链接里只含你填的用量，不含任何身份信息。</p>
+</footer>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var FEED='/price/site/feed.json';
+  var $=function(id){return document.getElementById(id)};
+  var feed=null, byId={};
+
+  function money(v){return '$'+v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function price(v){var s=(+v).toFixed(4).replace(/0+$/,'');if(s.charAt(s.length-1)==='.')s+='00';else if(s.length-s.indexOf('.')===2)s+='0';return '$'+s}
+  function cost(m,i,o){return i*m.input_per_mtok_usd + o*m.output_per_mtok_usd}
+  function usable(m){return m && m.input_per_mtok_usd>0 && m.output_per_mtok_usd>0 && m.id.indexOf(':batch')<0 && m.id.indexOf(':free')<0}
+
+  function readURL(){
+    var q=new URLSearchParams(location.search);
+    if(q.get('c')) $('f-co').value=q.get('c');
+    if(q.get('i')) $('f-in').value=q.get('i');
+    if(q.get('o')) $('f-out').value=q.get('o');
+    if(q.get('r')) $('f-retry').value=q.get('r');
+    return q.get('m');
+  }
+
+  function fillSelect(pick){
+    var sel=$('f-model'), groups={};
+    Object.keys(byId).forEach(function(k){
+      var m=byId[k]; if(!usable(m)) return;
+      (groups[m.vendor]=groups[m.vendor]||[]).push(m);
+    });
+    var html='';
+    Object.keys(groups).sort().forEach(function(v){
+      html+='<optgroup label="'+v+'">';
+      groups[v].sort(function(a,b){return a.name<b.name?-1:1}).forEach(function(m){
+        html+='<option value="'+m.id+'">'+m.name+'</option>';
+      });
+      html+='</optgroup>';
+    });
+    sel.innerHTML=html;
+    sel.value = (pick && byId[pick] && usable(byId[pick])) ? pick : 'openai/gpt-6.2-sol';
+  }
+
+  function render(){
+    var co=$('f-co').value.trim()||'你的项目';
+    var IN_M=parseFloat($('f-in').value)||0;
+    var OUT_M=parseFloat($('f-out').value)||0;
+    var RETRY=(parseFloat($('f-retry').value)||0)/100;
+    var mid=$('f-model').value;
+    var base=byId[mid];
+    if(!base){alert('请选择一个有双边价格的模型');return}
+
+    var nominal=cost(base,IN_M,OUT_M);
+    var real=nominal*(1+RETRY);
+    var denom=real||1;
+
+    var rows='';
+    var inC=IN_M*base.input_per_mtok_usd, outC=OUT_M*base.output_per_mtok_usd, retryC=nominal*RETRY;
+    function pct(v){return denom>0?((v/denom*100).toFixed(1)+'%'):'—'}
+    rows+='<tr><td>输入 token</td><td class="num">'+money(inC)+'</td><td class="num">'+pct(inC)+'</td><td>可动：压 prompt、减少重复上下文</td></tr>';
+    rows+='<tr><td>输出 token</td><td class="num">'+money(outC)+'</td><td class="num">'+pct(outC)+'</td><td>最难动：输出量由产品形态决定</td></tr>';
+    rows+='<tr><td>重试与失败重跑</td><td class="num">'+money(retryC)+'</td><td class="num">'+pct(retryC)+'</td><td>可动：先修成功率，再谈换模型</td></tr>';
+    $('cost-rows').innerHTML=rows;
+
+    var all=[];
+    Object.keys(byId).forEach(function(k){
+      var m=byId[k];
+      if(!usable(m)||m.id===mid) return;
+      all.push({m:m,v:cost(m,IN_M,OUT_M)});
+    });
+    all.sort(function(a,b){return a.v-b.v});
+    var top=all.slice(0,5);
+
+    var rec=null, lo=nominal*0.03, hi=nominal*0.15;
+    for(var i=0;i<all.length;i++){
+      var c=all[i], cx=+c.m.context||0;
+      if(cx>=100000 && c.v>=lo && c.v<=hi){rec=c;break}
+    }
+    if(!rec){
+      for(var j=0;j<all.length;j++){ if((+all[j].m.context||0)>=100000){rec=all[j];break} }
+    }
+    if(!rec) rec=all[0]||null;
+    var recModel=rec;
+    var mixCost = recModel ? (0.7*recModel.v + 0.3*nominal) : nominal;
+
+    var html='';
+    top.forEach(function(c){
+      var save=nominal>0?(nominal-c.v)/nominal*100:0;
+      var risk = (nominal>0 && c.v<nominal*0.05) ? '价格低一个量级，能力上限明显下降，只适合简单请求'
+               : ((nominal>0 && c.v<nominal*0.3) ? '需用自己的样本回归，确认质量不掉'
+               : '同档位替换，主要价值是避开单点依赖');
+      html+='<tr><td>'+c.m.name+'<br><span style="color:#8A99AC;font-size:12px">'+price(c.m.input_per_mtok_usd)+' / '+price(c.m.output_per_mtok_usd)+'</span></td>'
+        +'<td class="num">'+money(c.v)+'</td>'
+        +'<td class="num">'+(save>0?'<span class="g">省 '+save.toFixed(1)+'%</span>':(save<0?'多 '+(0-save).toFixed(1)+'%':'持平'))+'</td>'
+        +'<td>'+risk+'</td></tr>';
+    });
+    if(recModel){
+      var mixSave=nominal>0?(nominal-mixCost)/nominal*100:0;
+      html+='<tr><td><b>分层路由 70 / 30（建议方案）</b><br><span style="color:#8A99AC;font-size:12px">70% 走 '+recModel.m.name+'，30% 留当前</span></td>'
+        +'<td class="num"><b>'+money(mixCost)+'</b></td>'
+        +'<td class="num">'+(mixSave>0?'<span class="g">省 '+mixSave.toFixed(1)+'%</span>':'持平')+'</td>'
+        +'<td>工程成本最高，但通常是唯一能同时保质量又省钱的做法</td></tr>';
+    }
+    $('alt-rows').innerHTML=html;
+
+    var plan=mixCost;
+    var save=real-plan;
+
+    $('r-title').textContent=co+' 的 AI 成本报告';
+    $('k1').textContent=money(nominal);
+    $('k2').textContent=money(real);
+    $('k3').textContent=money(plan);
+    var sv=Math.round(save*100)/100;
+    $('k4').textContent=money(sv)+' / '+money(Math.round(sv*12*100)/100);
+    $('k5').textContent='基准 '+base.name+'（'+price(base.input_per_mtok_usd)+' / '+price(base.output_per_mtok_usd)+' 每百万 token），用量 '+IN_M+'M 输入 + '+OUT_M+'M 输出，重试率 '+(RETRY*100).toFixed(0)+'%。推荐方案 = 70% 流量走 '+(recModel?recModel.m.name:'低价模型')+'，30% 留旗舰。';
+
+    $('alt-note').textContent='前 5 行是纯按价格从低到高排的，便宜不等于适合你——省 99% 的那几个能力上限明显低，只能接简单请求。真正建议的是最后一行分层路由。表格里的「省多少」以名义月成本为分母；上方「月度可省」以含重试的真实成本为分母，两处百分比不完全一致不是笔误，是口径不同。';
+
+    $('report').style.display='block';
+    document.title=co+' · AI 成本报告';
+  }
+
+  function buildURL(){
+    var p=new URLSearchParams();
+    if($('f-co').value.trim()) p.set('c',$('f-co').value.trim());
+    p.set('i',$('f-in').value); p.set('o',$('f-out').value);
+    p.set('m',$('f-model').value); p.set('r',$('f-retry').value);
+    return location.origin+location.pathname+'?'+p.toString();
+  }
+
+  fetch(FEED,{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    feed=d;
+    (d.models||[]).forEach(function(m){byId[m.id]=m});
+    var pick=readURL();
+    fillSelect(pick);
+    $('snap').textContent='当前快照 '+(d.generated_at||'')+'，共 '+d.count+' 个模型';
+    if(location.search) render();
+  }).catch(function(e){
+    document.body.insertAdjacentHTML('afterbegin','<p style="color:#FF9B9B;padding:20px">价格数据加载失败：'+e.message+'</p>');
+  });
+
+  $('go').addEventListener('click',function(){
+    render();
+    history.replaceState(null,'',buildURL());
+  });
+  $('share').addEventListener('click',function(){
+    var u=buildURL();
+    var done=function(){$('copied').textContent='已复制，发给同事就能看到同一份报告';setTimeout(function(){$('copied').textContent=''},4000)};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('复制这个链接：',u)})}
+    else{prompt('复制这个链接：',u)}
+  });
+})();
+</script>
+</body>
+</html>
