@@ -1,0 +1,115 @@
+{
+  "generated_at": "2026-12-19",
+  "transcribed_at": "2026-12-19",
+  "publisher": "unclekfckfc.github.io",
+  "note": "数值转录自公开榜单原文，本文件不产出评测结果。scope=independent 为第三方独立运行，scope=vendor-reported 为厂商自报。跨基准版本不可比较。",
+  "license": "CC BY 4.0",
+  "sources": [
+    {"id": "vals-tb41", "title": "Terminal-Bench 4.1 (Mini-SWE-agent harness)", "url": "https://www.vals.ai/benchmarks/terminal-bench-4-1", "scope": "independent", "date": "2026-12-17"},
+    {"id": "alcf", "title": "ALCF Science Leaderboard", "url": "https://www.alcf.anl.gov/science-leaderboard", "scope": "independent"},
+    {"id": "benchlm-frontier", "title": "FrontierScience leaderboard (aggregated)", "url": "https://benchlm.ai/benchmarks/frontierscience", "scope": "mixed", "caveat": "部分条目为厂商自报"},
+    {"id": "i10x-speed", "title": "AI model speed index, December 2026", "url": "https://i10x.ai/news/ai-model-speed-index-december-2026-fastest-providers-uptime", "scope": "independent"},
+    {"id": "llmbase-fast", "title": "Fastest models leaderboard", "url": "https://llmbase.ai/leaderboard/fastest/", "scope": "independent"},
+    {"id": "traictory", "title": "Traictory throughput tracking", "url": "https://traictory.com/", "scope": "independent"},
+    {"id": "lhtb2", "title": "LHTB 2.0 (arXiv)", "url": "https://arxiv.org/html/2610.14146", "scope": "independent"},
+    {"id": "pi-intellect4", "title": "INTELLECT-4 release", "url": "https://www.primeintellect.ai/blog/intellect-4", "scope": "vendor-reported", "date": "2026-12-18"}
+  ],
+  "boards": {
+    "terminal_bench_4_1": {
+      "benchmark": "Terminal-Bench 4.1",
+      "harness": "Mini-SWE-agent",
+      "scope": "independent",
+      "source_id": "vals-tb41",
+      "metric": "task completion rate",
+      "rows": [
+        {"rank": 1, "model": "GPT-6.3 Astra", "score": 0.7172, "cost_usd": 5.53, "tokens_m": 4.59, "wall_clock": "32m31s"},
+        {"rank": 2, "model": "Claude Fable 5.2", "score": 0.6616, "cost_usd": 14.56, "tokens_m": 20.62, "wall_clock": "55m07s"},
+        {"rank": 3, "model": "GPT-6.2 Astra", "score": 0.6566, "cost_usd": 4.69},
+        {"rank": 4, "model": "Gemini 4 Carbon", "score": 0.6414},
+        {"rank": 5, "model": "Kimi K3.1 Pro", "score": 0.6414, "cost_usd": 4.57},
+        {"rank": 6, "model": "Gemini 4 Neon", "score": 0.6364},
+        {"rank": 7, "model": "Claude Sonnet 5.5", "score": 0.6364},
+        {"rank": 8, "model": "Claude Opus 5.5", "score": 0.6212},
+        {"rank": 9, "model": "GPT-6.2 Sol", "score": 0.5808, "cost_usd": 1.13}
+      ],
+      "alternate_harness": {
+        "source": "benchlm aggregation of Terminal-Bench 4.1",
+        "rows": [
+          {"model": "Copilot Fusion", "score": 0.7121},
+          {"model": "GPT-6.3 Astra", "score": 0.6818},
+          {"model": "Claude Opus 5.5", "score": 0.6576},
+          {"model": "Claude Fable 5.2", "score": 0.6576}
+        ],
+        "caveat": "同一基准换 harness 后名次变化，前 2 名差距落在 5-7 个百分点噪声区间"
+      }
+    },
+    "science_reasoning_alcf": {
+      "scope": "independent",
+      "source_id": "alcf",
+      "rows": [
+        {"benchmark": "GPQA Diamond", "model": "Gemini 4 Argon", "score": 0.955, "latency_s_per_q": 16, "p90_s": 31},
+        {"benchmark": "GPQA Diamond", "model": "Gemini 3.8 Flash", "score": 0.939, "latency_s_per_q": 12},
+        {"benchmark": "GPQA Diamond", "model": "Claude Opus 5.5", "score": 0.934, "latency_s_per_q": 7.1, "p90_s": 15},
+        {"benchmark": "GPQA Diamond", "model": "GPT-6.1 Sol", "score": 0.934},
+        {"benchmark": "FrontierScience", "items": 160, "model": "Gemini 4 Argon", "score": 0.715},
+        {"benchmark": "HLE verified-gold", "items": 575, "model": "Claude Opus 5.5", "score": 0.816},
+        {"benchmark": "ChemBench", "model": "GPT-6.1 Sol", "score": 0.743},
+        {"benchmark": "AA-Omniscience", "metric": "net score", "model": "Claude Opus 5.5", "score_net": 39.7}
+      ]
+    },
+    "science_vendor_reported": {
+      "scope": "vendor-reported",
+      "source_id": "benchlm-frontier",
+      "caveat": "无第三方复现，只能作为上限参考",
+      "rows": [
+        {"benchmark": "FrontierScience", "model": "LongCat-2.5 (Meituan, open)", "score": 0.77},
+        {"benchmark": "FrontierScience", "model": "GPT-5.4 Pro", "score": 0.367},
+        {"benchmark": "FrontierScience Research subset", "model": "Muse Spark (Meta)", "score": 0.383},
+        {"benchmark": "FrontierScience Research subset", "model": "Seed 2.1 Turbo", "score": 0.333}
+      ]
+    },
+    "long_horizon_reward": {
+      "benchmark": "LHTB 2.0",
+      "scope": "independent",
+      "source_id": "lhtb2",
+      "runs": 1145,
+      "models_tested": 15,
+      "rows": [
+        {"model": "GPT-6-astra", "mean_reward": 0.69, "tasks_ge_0_95": 37, "cost_per_task_usd": 397.16},
+        {"model": "GPT-5.6-sol", "mean_reward": 0.67, "tasks_ge_0_95": 32, "cost_per_task_usd": 67.6},
+        {"model": "Gemini 3.8 Flash", "cost_per_task_usd": 37.31}
+      ]
+    },
+    "throughput": {
+      "metric": "output tokens per second",
+      "scope": "independent (provider and host measurements aggregated)",
+      "source_ids": ["i10x-speed", "llmbase-fast", "traictory"],
+      "rows": [
+        {"model": "DeepSeek V4.1 Flash", "tok_s_standard": [156, 276], "tok_s_priority": [333, 577], "price_in_out_usd_per_m": [0.9, 1.2], "price_fast": [2.0, 2.4], "hosts": {"BaseTen": 577, "Particle": 390, "Modal": 368, "Together": 333}},
+        {"model": "Mistral 5 Nano", "tok_s_standard": [349, 349], "price_in_out_usd_per_m": [0.1, 0.3]},
+        {"model": "Gemini 3.5 Flash-Lite", "tok_s_standard": [324, 324], "price_in_out_usd_per_m": [0.3, 2.5]},
+        {"model": "GPT OSS 20B", "tok_s_standard": [1000, 1000], "note": "非前沿，适合分类/抽取"},
+        {"model": "Gemini 4 Neon", "tok_s_standard": [76, 78], "note": "反例：同期最低档"},
+        {"model": "Claude Fable 5.2", "tok_s_standard": [68, 68], "note": "反例：首字延迟 100s+"}
+      ]
+    },
+    "open_source_terminal_bench_2_1": {
+      "benchmark": "Terminal-Bench 2.1",
+      "scope": "vendor-reported",
+      "source_id": "pi-intellect4",
+      "caveat": "2.1 版本口径，不可与 4.1 直接比较",
+      "rows": [
+        {"model": "GLM-5.3 Flash", "score": 0.843},
+        {"model": "DeepSeek-V4-Flash-0731", "score": 0.827},
+        {"model": "INTELLECT-4 (284B MoE / 13B active)", "score": 0.81}
+      ]
+    }
+  },
+  "reading_rules": [
+    "按任务形态选口径，不要跨口径比较",
+    "单一 harness 的百分位差会被 harness 选择翻转",
+    "厂商自报数字只作上限参考",
+    "跨基准版本（2.1 vs 4.1）不可比较",
+    "价格为公开挂牌价，与榜单分数互不校验"
+  ]
+}
