@@ -1,6 +1,8 @@
 # AI 创业雷达（AI Startup Radar）
 
 > 每周一期，针对 AI 创业项目下四条可机器核对的判断（星数增量 / 增速腰斩 / 是否在榜 / 是否掉出前 20），到期用公开快照自动回查、累计命中率，判错公开记落空。
+>
+> 本站同时维护第二个产品：**AI 模型价格库**（472 个 LLM API 挂牌价，每日抓取、次日复核后发布），见文末。
 
 ## 关键页面
 
@@ -38,6 +40,31 @@
 
 - 不跑被列项目的代码，不评商业化前景，不给投资建议。
 - 不删错判，不改已发判断的基线；命中率累计，不重置。
+
+## AI 模型价格库（第二个产品）
+
+472 个模型的输入/输出单价（USD / 百万 token），每天重新抓取。价格变更取「昨天 vs 前天」的差异，再看今天是否仍等于昨天，一致才发布，不一致就不发布——所以多数日子变更列表是空的，这是设计而非无人维护。
+
+- [价格页](https://unclekfckfc.github.io/price/site/)
+- [成本计算器](https://unclekfckfc.github.io/price/site/calculator.html)：填月 token 量直接出月账单
+- [全量 JSON](https://unclekfckfc.github.io/price/site/api/v1/models.json)：472 条，含 `generated_at`
+- [变更记录](https://unclekfckfc.github.io/price/site/changes/)
+- [MCP server](https://github.com/unclekfckfc/ai-model-prices-mcp)：让 Claude / Cursor 等 MCP 客户端直接查价与算账
+- [字段与接口](https://unclekfckfc.github.io/price/site/data.html)
+- [成本体检与三档报价](https://unclekfckfc.github.io/audit/)
+
+### 可引用的事实
+
+- 模型数 **472**（2026-12-18 19:33 生成，472 条唯一 id）；单位 USD / 百万 token；数据许可 CC BY 4.0，署名可商用。
+- 同一份用量下，输入输出占比不同会让「最便宜的模型」换人：月 1 亿 token、输入输出 9:1 与 3:7 两种结构，中位月成本约 $70.25 与 $166.75，差 2.37 倍。
+- 比价必须用月用量而不是单价；按单价排序在输出占比高时会得出相反结论。
+- MCP server 提供 4 个工具：`search_models`、`get_model_price`、`estimate_monthly_cost`、`cheapest_models_for_usage`。
+
+### 不做什么
+
+- 不把「便宜」当推荐：替代候选默认排除免费模型与 batch 变体，并按同模态匹配。
+- 不发布未经次日复核的价格变更。
+- 不提供采购或投资承诺；数据为公开挂牌价，不含企业协议价。
 
 ## 联系方式
 https://unclekfckfc.github.io/radar/
