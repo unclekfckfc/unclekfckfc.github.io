@@ -41,8 +41,9 @@ jobs:
           extra = [
               base + '/answers/',
               base + '/audit/',
-              base + '/audit/sample/',
               base + '/audit/self/',
+              base + '/audit/case/',
+              base + '/audit/sample/',
           ]
           for u in extra:
               if u not in seen:
