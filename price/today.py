@@ -7,6 +7,7 @@ outreach.py 已经每天按优先级轮换选 5 家，这里只做抽取，不�
 
 注：本文件在 workflow 的 paths 里，改动它会触发一次整站重建（手动重跑用）。
 """
+# 2026-12-19: 手动重跑一次（当日 09:17 cron 未产出构建，此处只动注释）
 import json, os, re, html
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dist')
