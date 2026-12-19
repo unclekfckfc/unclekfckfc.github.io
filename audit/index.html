@@ -39,8 +39,13 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 <p style="margin:0">这件事的本质是一道帐：<b>成本 = 输入 token × 输入价 + 输出 token × 输出价</b>。同一句「便宜」，在不同用量结构下能差 2.37 倍（月 1 亿 token 时，9:1 的中位月成本 $70.25，3:7 是 $166.75）。所以不能只看单价榜单，得把你的用量填进去。</p>
 </div>
 
+<a class="cta" href="/audit/report/" style="background:#0F2A1C;border-color:#2A6B44">
+<b>免费：30 秒出一份带你公司名的成本报告 →</b>
+填三个数字，直接看到名义成本、含重试的真实成本、建议方案与年化节省。可打印成 PDF 交给财务，可复制链接发给同事。不注册、不留手机号。
+</a>
+
 <a class="cta" href="https://unclekfckfc.github.io/price/site/calculator.html?src=audit">
-<b>先自己算一版 →</b> 填月输入 / 月输出 / 现用模型，30 秒看到你的月成本和三档替换方案。不用填表、不用留手机号。
+<b>只想自己拨单价 →</b> 填月输入 / 月输出 / 现用模型，30 秒看到你的月成本和三档替换方案。不用填表、不用留手机号。
 </a>
 
 <div class="card">
@@ -89,7 +94,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 <tr data-mid="__mix__"><td>分层路由 70/30</td><td data-fig="cost">$144.53</td><td data-fig="vs">省 67.2%</td></tr>
 </table>
 <p class="small">上表按今日挂牌价算（deepseek/deepseek-v4-pro 为 0.8812 / 1.5082，70×0.8812+30×1.5082=$106.93），不含你合同里的折扣、缓存命中价、阶梯价。同样的算法你可以自己跑一遍：<a href="https://unclekfckfc.github.io/price/site/calculator.html?src=audit">计算器</a>。数字随每日重建更新，不含承诺。</p>
-<p class="small"><a href="/audit/sample/">看一份完整报告样例 →</a>　5 节结构，客户名与用量均为假设值。</p>
+<p class="small"><a href="/audit/case/">看一份能直接抄进预算表的脱敏样例 →</a>　<a href="/audit/sample/">看一份完整报告样例 →</a>　客户名与用量均为假设值。</p>
 
 <h2>谁不适合买</h2>
 <ul>
@@ -106,7 +111,7 @@ code{background:#0A0F16;border:1px solid var(--line);border-radius:6px;padding:1
 
 <h2>口径与边界</h2>
 <ul>
-<li>数据源：OpenRouter 公开接口，每日重建；<span id="dsLine">当前 475 个模型，其中 447 个同时有输入价和输出价，447 个上下文 ≥ 100k</span>（按今日快照现算，见页脚）</li>
+<li>数据源：OpenRouter 公开接口，每日重建；<span id="dsLine">当前 475 个模型，其中 447 个同时有输入价和输出价，228 个上下文 ≥ 100k</span>（按今日快照现算，见页脚）</li>
 <li>成本公式：输入量 × 输入价 + 输出量 × 输出价，单位美元/百万 token；只统计两边价格都大于 0 的模型</li>
 <li>不含：缓存折扣、阶梯价、batch 折扣、你的商务合同价（这些只能你自己提供）</li>
 <li>输出/输入倍率实测 1.00–82.81（中位 5.00）——这是「同价不同账」的根源</li>
