@@ -110,6 +110,20 @@ jobs:
             test -f "price/dist/$f" || { echo "missing $f"; exit 1; }
           done
           python3 -c "import json;d=json.load(open('price/dist/api/v1/models.json'));assert d['count']>400;print('api_models',d['count'])"
+          python3 - <<'EOF'
+          p = 'price/dist/llms.txt'
+          s = open(p, encoding='utf-8').read()
+          if 'ai-model-prices-mcp' not in s:
+              blk = ("\n## 机器接口（给 AI 客户端与 Agent）\n"
+                     "- MCP server：https://github.com/unclekfckfc/ai-model-prices-mcp （stdio，本地运行，无需密钥）\n"
+                     "- MCP 工具：search_models / get_model_price / estimate_monthly_cost / cheapest_models_for_usage\n"
+                     "- REST：https://unclekfckfc.github.io/price/site/openapi.json\n")
+              s = s.replace('\n## 页面', blk + '\n## 页面', 1)
+              open(p, 'w', encoding='utf-8').write(s)
+              print('llms: mcp block injected')
+          else:
+              print('llms: mcp block present')
+          EOF
 
       - name: Pay page
         env:
