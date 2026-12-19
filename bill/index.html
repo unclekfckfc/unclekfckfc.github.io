@@ -74,7 +74,7 @@ li{margin:4px 0}
 <body>
 <div class="wrap">
 <h1>AI 月账单计算器</h1>
-<p class="lead">选一个你在用的模型，填月用量，30 秒算出每月在 AI 上花多少钱、含重试的真实成本，以及同模态更便宜的替代。全部在浏览器本地计算，不上传你的用量。</p>
+<p class="lead">选一个你在用的模型，填月用量，30 秒算出每月在 AI 上花多少钱、含重试的真实成本，以及同模态更便宜的替代。计算全部在浏览器本地完成；页面只上报一次匿名浏览（不含身份、不种 cookie），留邮箱才会把邮箱和这笔账单交给我们。</p>
 <p class="fresh" id="fresh">正在加载价格数据…</p>
 
 <div class="card">
@@ -114,6 +114,7 @@ li{margin:4px 0}
   <li>数据：<a href="/price/site/api/v1/models.json">全量 JSON</a>（477 个模型，含 <code>generated_at</code>）、<a href="/audit/litellm-diff/diff.json">LiteLLM 对照结果</a>。</li>
   <li>许可：CC BY 4.0，署名即可商用。</li>
   <li>不做什么：不提供采购或投资建议；不判定 LiteLLM 与渠道哪一方正确；不把「便宜」当推荐。</li>
+  <li>统计：页面加载时上报一次匿名浏览（路径、来源、UA 截断、本地随机访客号），不种 cookie、不取 IP；只有你主动留邮箱，我们才会收到邮箱。</li>
 </ul>
 <p class="small">相关：<a href="/price/site/">AI 模型价格库</a> · <a href="/audit/report/">30 秒自助成本报告</a> · <a href="/audit/">成本体检与报价</a> · <a href="/audit/litellm-diff/">LiteLLM cost map 对照</a> · <a href="/llms.txt">llms.txt</a></p>
 </div>
@@ -187,6 +188,42 @@ const Calc = (() => {
     return '$' + v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
   };
   var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  var SB = 'https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com';
+  var SBKEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA';
+  var SID = (function(){ try{ var k = 'pv_sid', s = localStorage.getItem(k); if(!s){ s = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, s); } return s; }catch(e){ return ''; } })();
+  var REF = (function(){ try{ var q = (new URLSearchParams(location.search).get('src') || '').slice(0, 40); return q || (document.referrer ? new URL(document.referrer).hostname : ''); }catch(e){ return ''; } })();
+
+  function post(table, body){
+    try{
+      return fetch(SB + '/rest/v1/' + table, {method: 'POST', keepalive: true,
+        headers: {'apikey': SBKEY, 'Authorization': 'Bearer ' + SBKEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
+        body: JSON.stringify(body)});
+    }catch(e){ return Promise.reject(e); }
+  }
+  function sendLead(model, inM, outM, withRetry, top){
+    var em = ($('leadEmail').value || '').trim(), co = ($('leadCompany').value || '').trim(), msg = $('leadMsg');
+    if(em.indexOf('@') < 1){ msg.textContent = '邮箱格式不对'; return; }
+    var summary = 'bill|' + (model ? model.id : '') + '|' + Math.round(withRetry) + '|' + (top ? Math.round(top.cost) : '') + (co ? '|' + co : '');
+    msg.textContent = '发送中…';
+    post('subscribers', {email: em, path: location.pathname, ref: summary.slice(0, 80), ua: (navigator.userAgent || '').slice(0, 120)})
+      .then(function(r){
+        msg.textContent = r.ok ? ('已收到。我会把这笔账单和候选替代发到 ' + em + '，只发这一封。')
+                               : (r.status === 409 ? '这个邮箱已经留过了，我按最新这笔账单回你。' : '提交失败，稍后再试。');
+      })
+      .catch(function(){ msg.textContent = '网络错误，稍后再试。'; });
+  }
+  function leadBox(){
+    return '<div class="card" style="margin:14px 0 0;background:#0A0F15">' +
+      '<div style="font-weight:600;margin-bottom:6px">把这笔账单发到我的邮箱</div>' +
+      '<p class="note" style="margin:0 0 10px">只发这一封：你的月账单、候选替代，以及换模型前要自己核对的三件事。不发广告，不加入任何列表。</p>' +
+      '<form id="leadForm" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">' +
+      '<input id="leadEmail" type="email" required placeholder="you@company.com" style="flex:1 1 220px;padding:10px 12px;background:#0B1118;border:1px solid var(--line);border-radius:8px;color:var(--tx);font-size:15px">' +
+      '<input id="leadCompany" type="text" placeholder="公司（可不填）" style="flex:0 1 180px;padding:10px 12px;background:#0B1118;border:1px solid var(--line);border-radius:8px;color:var(--tx);font-size:15px">' +
+      '<button type="submit" class="primary" style="padding:10px 18px">发送</button></form>' +
+      '<p class="note" id="leadMsg" style="margin:8px 0 0">邮箱只用于回这一封账单。</p></div>';
+  }
+  post('pageviews', {path: location.pathname, ref: REF, ua: (navigator.userAgent || '').slice(0, 120), sid: SID}).catch(function(){});
 
   var PRESETS = {
     light: Calc.estimate(10, 1500, 600),
@@ -279,10 +316,13 @@ const Calc = (() => {
     }
     h += '<p class="note">本工具只比价，不评估能力。价格低不代表质量等价，换模型前请用你自己的评测跑一遍。</p>';
     h += '<div class="cta"><a class="primary" href="/audit/report/?src=bill">生成可给老板看的 30 秒报告</a><a href="/audit/?src=bill">需要人工成本体检与报价</a><a href="https://afdian.com/a/ai-model-prices" rel="noopener">支持这份数据</a></div>';
+    h += leadBox();
     h += '</div>';
 
     h += '<div class="card"><h2 style="margin-top:0">保存一张账单图</h2><canvas id="card" width="1200" height="630"></canvas><button type="button" id="save">保存图片</button><p class="note">图片在本机生成，不上传任何地方。</p></div>';
     box.innerHTML = h;
+    var lf = $('leadForm');
+    if(lf){ lf.addEventListener('submit', function(e){ e.preventDefault(); sendLead(cur, inM, outM, withRetry, cand.list[0] || null); }); }
     drawCard(base, withRetry, yearly, cand.list[0] ? cand.list[0] : null, cur);
     $('save').onclick = function(){
       var cv = $('card');
