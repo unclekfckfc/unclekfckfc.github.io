@@ -53,6 +53,9 @@
 - [MCP server](https://github.com/unclekfckfc/ai-model-prices-mcp)：让 Claude / Cursor 等 MCP 客户端直接查价与算账（v1.0.1）
 - [字段与接口](https://unclekfckfc.github.io/price/site/data.html)
 - [成本体检与三档报价](https://unclekfckfc.github.io/audit/)
+- [30 秒自助成本报告（免费，免注册）](https://unclekfckfc.github.io/audit/report/)：填月输入/输出 token 与当前模型，直接出名义成本、含重试成本与分层路由替代方案，全程在浏览器本地计算
+- [成本体检样例（脱敏）](https://unclekfckfc.github.io/audit/case/)：真实价格下的一页纸报告，公式与假设公开在页脚
+- [次日复核后的调价列表](https://unclekfckfc.github.io/price/site/confirmed.json)：只收录次日仍成立的变更
 
 ### 可引用的事实
 
@@ -61,6 +64,8 @@
 - 同一份用量下，输入输出占比不同会让「最便宜的模型」换人：月 1 亿 token、输入输出 9:1 与 3:7 两种结构，中位月成本约 $70.25 与 $166.75，差 2.37 倍。
 - 比价必须用月用量而不是单价；按单价排序在输出占比高时会得出相反结论（Kimi K3 输出价是输入价的 82.8 倍）。
 - MCP server 提供 4 个工具：`search_models`、`get_model_price`、`estimate_monthly_cost`、`cheapest_models_for_usage`。
+- 默认参数可复算样例：月输入 400M、输出 120M、重试 8%，以 GPT-6.2-sol 为基线时，名义 $2,000.00/月、含重试 $2,160.00/月、分层路由方案 $643.20/月，月省 $1,516.80、年化 $18,201.60（= 1,516.80 × 12）。推荐模型落在名义成本 3%–15% 区间且上下文 ≥100,000 token 的最便宜者，非全站最低价。
+- 2026-12-19 复核通过的调价共 10 条（8 涨 2 跌）：Thinking Machines Inkling 2 Mini (TEE) +149.0%、DeepSeek V4.1 Flash 1017 +122.2%、MiniMax M3.1 Flash +100.0%；Amazon Ergo −22.0%、Inkling 2 Mini −66.9%。同一模型的标准版与 TEE 版方向相反，属隐私/独占算力重新定价，不是算力成本变化。
 
 ### 不做什么
 
