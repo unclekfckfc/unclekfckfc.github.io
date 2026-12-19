@@ -33,6 +33,7 @@
 - [成本体检样例与三档报价](https://unclekfckfc.github.io/audit/)：企业级 cost map 覆盖与账单偏差体检
 - [LiteLLM cost map 对照](https://unclekfckfc.github.io/audit/litellm-diff/)：每日自动重建，7 分歧 / 89 未收录 / 126 变体；diff.json 与 diff.py 同目录
 - [LiteLLM 计费自查（文章）](https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/)：$0 计费风险与三条自查建议的完整解读
+- [MCP server 上架官方 Registry（文章）](https://unclekfckfc.github.io/articles/mcp-registry-listing/)：收录核验、MCPB 一键安装、五工具清单
 - [模型两两对比](https://unclekfckfc.github.io/price/site/static/compare/)：同价位/同厂/同能力对照
 - [厂商页](https://unclekfckfc.github.io/price/site/vendor/)：按厂商看产品线与价位
 

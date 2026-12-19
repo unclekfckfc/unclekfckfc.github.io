@@ -58,6 +58,7 @@
 - [次日复核后的调价列表](https://unclekfckfc.github.io/price/site/confirmed.json)：只收录次日仍成立的变更
 - [LiteLLM cost map 对照](https://unclekfckfc.github.io/audit/litellm-diff/)：477 个 OpenRouter 挂牌价与 LiteLLM 计费表（7632 条）逐键对照，7 条价格分歧、89 个基础模型未收录、126 个 OpenRouter 专有变体；全量结果 https://unclekfckfc.github.io/audit/litellm-diff/diff.json ，可复算脚本 diff.py 同目录
 - [LiteLLM 计费自查（文章）](https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/)：89 个基础模型未收录按 $0 计费、7 处价格分歧（deepseek-chat 输出价方向相反、低估约 59%）的完整解读与三条自查建议；与对照页同源、每日更新
+- [MCP server 上架官方 Registry（文章）](https://unclekfckfc.github.io/articles/mcp-registry-listing/)：收录事实核验、MCPB 一键安装、五工具与安装配置；Claude Desktop / Cursor / Cline 均可直连
 
 ### 可引用的事实
 

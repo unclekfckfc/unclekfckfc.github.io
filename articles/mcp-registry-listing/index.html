@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 模型价格库 MCP server 已上架官方 MCP Registry</title>
+<meta name="description" content="ai-model-prices-mcp 已被官方 MCP Registry 收录（io.github.unclekfckfc/ai-model-prices-mcp，status active）：收录事实可核验、MCPB 一键安装、五个工具与 LiteLLM 计费自查联动。">
+<link rel="canonical" href="https://unclekfckfc.github.io/articles/mcp-registry-listing/">
+<meta property="og:title" content="AI 模型价格库 MCP server 已上架官方 MCP Registry">
+<meta property="og:description" content="收录事实可核验、MCPB 一键安装、五个工具；Claude Desktop / Cursor / Cline 均可直连。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://unclekfckfc.github.io/articles/mcp-registry-listing/">
+<style>
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;color:#1f2328;line-height:1.75}
+h1{font-size:1.7em;line-height:1.3}h2{font-size:1.25em;margin-top:2em;border-bottom:1px solid #e5e7eb;padding-bottom:6px}
+code{background:#f2f3f5;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#f6f8fa;padding:14px;border-radius:8px;overflow-x:auto}pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;margin:14px 0}th,td{border:1px solid #d9dbe0;padding:8px 10px;text-align:left;font-size:.95em}th{background:#f2f3f5}
+.meta{color:#6b7280;font-size:.9em}
+a{color:#0969da}
+.footer{margin-top:3em;padding-top:1em;border-top:1px solid #e5e7eb;color:#6b7280;font-size:.88em}
+</style>
+</head>
+<body>
+<p class="meta">2026-12-19 · AI 模型价格库 · 数据与收录状态均附可核验链接</p>
+<h1>AI 模型价格库 MCP server 已上架官方 MCP Registry</h1>
+<p>给在用 Claude Desktop / Cursor / Cline 的朋友：我们的 <strong>AI 模型价格库 MCP server</strong>（ai-model-prices-mcp）今天已上架 <strong>官方 MCP Registry</strong>（registry.modelcontextprotocol.io，MCP 生态的官方「应用商店」），注册名与状态可以直接调 API 核验，不用信本文。</p>
+<h2>上架事实（可核验）</h2>
+<ul>
+<li>注册名：<code>io.github.unclekfckfc/ai-model-prices-mcp</code></li>
+<li>状态：<strong>active</strong>；版本 v1.1.0；收录时间 2026-12-19T10:56:30Z</li>
+<li>核验接口（浏览器直接打开）：<a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.unclekfckfc">registry.modelcontextprotocol.io/v0.1/servers?search=io.github.unclekfckfc</a></li>
+<li>源码仓库：<a href="https://github.com/unclekfckfc/ai-model-prices-mcp">github.com/unclekfckfc/ai-model-prices-mcp</a>（零依赖纯标准库，Python 3.9+）</li>
+</ul>
+<h2>三种安装方式</h2>
+<p><strong>1) 一行启动</strong>（Claude Desktop / Cursor / Cline 的 mcpServers 配置里填这一条即可）：</p>
+<pre><code>uvx --from git+https://github.com/unclekfckfc/ai-model-prices-mcp ai-model-prices-mcp</code></pre>
+<p>没装 uv 就先装：<code>curl -LsSf https://astral.sh/uv/install.sh | sh</code>（macOS/Linux）或 <code>powershell -c "irm https://astral.sh/uv/install.ps1 | iex"</code>（Windows）。</p>
+<p><strong>2) MCPB 一键安装包</strong>（不想配 uv 的，下载双击装进 Claude Desktop）：</p>
+<pre><code>https://github.com/unclekfckfc/ai-model-prices-mcp/releases/latest/download/ai-model-prices-mcp.mcpb</code></pre>
+<p>包条目在 Registry 里有 SHA-256 校验，防篡改。</p>
+<p><strong>3) 不装 MCP 也能用</strong>：30 秒自助成本报告（免注册、浏览器本地计算）：<a href="https://unclekfckfc.github.io/audit/report/">unclekfckfc.github.io/audit/report/</a></p>
+<h2>五个工具</h2>
+<table>
+<tr><th>工具</th><th>用途</th></tr>
+<tr><td>search_models</td><td>按关键词 / 厂商 / 价格上限搜模型</td></tr>
+<tr><td>get_model_price</td><td>单模型完整报价、上下文、模态、输出/输入价格比</td></tr>
+<tr><td>estimate_monthly_cost</td><td>给定月输入输出 token 算当前成本，并列同模态更便宜的替代</td></tr>
+<tr><td>cheapest_models_for_usage</td><td>按真实月成本排序（不是按单价）</td></tr>
+<tr><td>litellm_costmap_check</td><td>查 LiteLLM cost map 是否收录某模型、计费价与挂牌价有无分歧</td></tr>
+</table>
+<p>价格类工具默认排除 $0 免费模型与 :batch 变体（半价但小时级延迟），并按同模态匹配候选——不会把文生音模型推荐给对话场景。</p>
+<h2>为什么值得装：LiteLLM 计费自查联动</h2>
+<p>第五个工具 <code>litellm_costmap_check</code> 接每日自动重建的 LiteLLM 对照线：477 个 OpenRouter 挂牌价与 LiteLLM main 的 cost map（7632 条）逐键对照——<strong>89 个基础模型未收录（按 $0 计费）</strong>、26 条精确匹配里 <strong>7 条价格分歧</strong>、另有 126 个 OpenRouter 专有变体。分歧例：deepseek-chat 输出价 cost map 记 $0.42、渠道挂牌 $1.0287，报表会低估约 59%。用 LiteLLM 做计费网关的，结账前先查一下。</p>
+<p>对照页与复算脚本：<a href="https://unclekfckfc.github.io/audit/litellm-diff/">unclekfckfc.github.io/audit/litellm-diff/</a>（diff.json 与 diff.py 同目录，每日自动重建）；完整解读见<a href="https://unclekfckfc.github.io/articles/litellm-costmap-selfcheck/">上一篇</a>。</p>
+<h2>维护口径</h2>
+<p>数据每天重新抓取，价格变更只在次日复核仍成立后才发布；版本升级全自动（manifest/server.py 变更推 main 后，GitHub Actions 自动重打包 MCPB、经 Actions OIDC 重新发布到 Registry，无人工步骤）。数据许可 CC BY 4.0，署名可商用。</p>
+<div class="footer">
+<p>相关入口：<a href="https://unclekfckfc.github.io/price/site/">价格站</a> · <a href="https://unclekfckfc.github.io/audit/report/">自助成本报告</a> · <a href="https://unclekfckfc.github.io/audit/litellm-diff/">LiteLLM 对照</a> · <a href="https://unclekfckfc.github.io/audit/">企业体检三档</a> · 联系 330190191@qq.com</p>
+<p>分歧与价格为事实陈述，随每日数据更新，本文数字取 2026-12-19 快照。</p>
+</div>
+</body>
+</html>
