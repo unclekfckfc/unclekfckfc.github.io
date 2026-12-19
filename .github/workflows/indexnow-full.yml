@@ -1,0 +1,77 @@
+name: indexnow-full
+# 每日把 sitemap 全量 URL 分批提交 IndexNow（Bing/Yandex/Seznam/Naver），补上 build 里只推 18 个的缺口
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 2 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/indexnow-full.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-full
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Push all sitemap URLs to IndexNow
+        env:
+          IDX_KEY: 6b8f2d9c4a7e5f1b3c0d8e6a2f4b7c91
+        run: |
+          python3 - <<'EOF'
+          import json, os, re, time, urllib.request, urllib.error
+          base = 'https://unclekfckfc.github.io'
+          key = os.environ['IDX_KEY']
+          host = 'unclekfckfc.github.io'
+          sm = urllib.request.urlopen(base + '/price/site/sitemap.xml', timeout=60).read().decode('utf-8', 'replace')
+          locs = [u for u in re.findall(r'<loc>\s*([^<\s]+)\s*</loc>', sm) if u.startswith(base)]
+          seen, urls = set(), []
+          for u in locs:
+              if u not in seen:
+                  seen.add(u)
+                  urls.append(u)
+          print('sitemap_urls', len(urls))
+          if not urls:
+              print('no urls, abort')
+              raise SystemExit(1)
+          total = 0
+          for i in range(0, len(urls), 500):
+              batch = urls[i:i + 500]
+              data = {'host': host, 'key': key,
+                      'keyLocation': 'https://' + host + '/' + key + '.txt',
+                      'urlList': batch}
+              body = json.dumps(data).encode('utf-8')
+              ok = False
+              for attempt in (1, 2, 3):
+                  req = urllib.request.Request('https://api.indexnow.org/indexnow', data=body,
+                                               headers={'Content-Type': 'application/json; charset=utf-8'})
+                  try:
+                      r = urllib.request.urlopen(req, timeout=60)
+                      print('batch', i // 500 + 1, 'status', r.status, 'n', len(batch))
+                      ok = True
+                      break
+                  except urllib.error.HTTPError as e:
+                      msg = e.read()[:160]
+                      print('batch', i // 500 + 1, 'http', e.code, msg)
+                      if e.code in (200, 202):
+                          ok = True
+                          break
+                      time.sleep(4 * attempt)
+                  except Exception as e:
+                      print('batch', i // 500 + 1, 'err', repr(e)[:160])
+                      time.sleep(4 * attempt)
+              if ok:
+                  total += len(batch)
+              time.sleep(2)
+          print('pushed_total', total, 'of', len(urls))
+          if total < len(urls) * 0.9:
+              print('too many failed batches')
+              raise SystemExit(1)
+          EOF
