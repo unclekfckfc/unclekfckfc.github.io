@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI API 价格问答 · 475 个模型的真实账单（2026-12-19）</title>
+<meta name="description" content="12 个最常见问题的直接答案：现在最便宜的 AI API、1M 上下文最便宜选择、batch 能省多少、GPT-6.2-sol 与 Claude Sonnet 5.5 月成本、换 DeepSeek 能省多少。数据取自 475 个模型的每日快照（2026-12-19 12:07 北京时间）。">
+<link rel="canonical" href="https://unclekfckfc.github.io/answers/">
+<meta property="og:title" content="AI API 价格问答 · 直接给数字和口径">
+<meta property="og:description" content="475 个模型、58 个厂商的每日快照，按 7:3 混合用量折算真实月账单。">
+<style>
+:root{--bg:#0B0F14;--fg:#E6EDF7;--dim:#8A99AC;--line:#1E2733;--card:#121821;--acc:#5AB0FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",system-ui,sans-serif}
+main{max-width:880px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px}
+.lead{color:var(--dim);margin:0 0 8px}
+.meta{color:var(--dim);font-size:13px;margin:0 0 32px}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:0 0 36px}
+nav p{margin:0 0 8px;font-size:13px;color:var(--dim)}
+nav ol{margin:0;padding-left:20px;columns:2;column-gap:28px}
+nav li{margin:0 0 6px;font-size:14px}
+nav a{color:var(--acc);text-decoration:none}
+section{border-top:1px solid var(--line);padding:28px 0 8px}
+h2{font-size:19px;line-height:1.5;margin:0 0 14px}
+.a{margin:0 0 10px}
+.a b{color:#7FD1A0}
+.en{margin:0 0 14px;color:#9FB0C4;font-size:14px;border-left:2px solid var(--line);padding-left:12px}
+.note{margin:10px 0 0;color:var(--dim);font-size:13px}
+.tw{overflow-x:auto;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--dim);font-weight:500;border-bottom:1px solid var(--line);padding:8px 10px 8px 0;white-space:nowrap}
+td{padding:8px 10px 8px 0;border-bottom:1px solid #161D27;white-space:nowrap}
+code{background:#161D27;padding:1px 5px;border-radius:4px;font-size:12px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding-top:24px;color:var(--dim);font-size:13px}
+footer a{color:var(--acc);text-decoration:none}
+@media(max-width:600px){nav ol{columns:1}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<main>
+<h1>AI API 价格问答：12 个问题的直接答案</h1>
+<p class="lead">不写导语，直接给数字和口径。所有金额按「月输入 7,000 万 + 月输出 3,000 万 token」折算，单位美元。</p>
+<p class="meta">数据快照 2026-12-19 12:07（北京时间）· 475 个模型 · 58 个厂商 · 每日自动更新</p>
+
+<nav>
+<p>跳到某一题</p>
+<ol><li><a href="#q1">现在最便宜的 AI API 模型是哪个？</a></li><li><a href="#q2">需要 100 万上下文、又要便宜，选哪些？</a></li><li><a href="#q3">开源权重的模型里，最便宜的是哪些？</a></li><li><a href="#q4">有没有真正免费的 API 模型？</a></li><li><a href="#q5">批处理（batch）能省多少？</a></li><li><a href="#q6">哪个模型的输出比输入贵得最多？（最容易算错账的地方）</a></li><li><a href="#q7">GPT-6.2-sol 一个月大概多少钱？</a></li><li><a href="#q8">Claude Sonnet 5.5 和 GPT-6.2-sol 哪个便宜？</a></li><li><a href="#q9">把 GPT-6.2-sol 换成 DeepSeek V4 Pro，能省多少？</a></li><li><a href="#q10">再往下换到 DeepSeek V4.1 Flash，能省多少？</a></li><li><a href="#q11">便宜模型为什么便宜？我该怎么判断能不能用？</a></li><li><a href="#q12">这份数据多久更新一次？可信吗？</a></li></ol>
+</nav>
+
+<section id="q1">
+<h2>1. 现在最便宜的 AI API 模型是哪个？</h2>
+<p class="a">按「月输入 7,000 万 token + 月输出 3,000 万 token」（7:3 混合，最常见的内容生成比例）折算，当前最便宜的是 <b>Mistral Nemo（mistralai/mistral-nemo）</b>：输入 $0.029 / 输出 $0.030 每百万 token，这个用量下月成本约 <b>$2.93</b>。</p>
+<p class="en">Blended at 70M input + 30M output tokens per month, the cheapest is Mistral Nemo at $0.029 / $0.030 per 1M tokens — about <b>$2.93/month</b>.</p>
+<div class="tw"><table><thead><tr><th>模型 / Model</th><th>输入 $/M</th><th>输出 $/M</th><th>上下文</th><th>月成本 (70M/30M)</th></tr></thead><tbody><tr><td><code>mistralai/mistral-nemo</code></td><td>$0.0290</td><td>$0.0300</td><td>131,072</td><td>$2.93</td></tr><tr><td><code>inclusionai/ling-3.0-flash</code></td><td>$0.0210</td><td>$0.0630</td><td>262,144</td><td>$3.36</td></tr><tr><td><code>z-ai/glm-5.3-flash:batch</code></td><td>$0.0230</td><td>$0.0680</td><td>1,048,576</td><td>$3.65</td></tr><tr><td><code>nvidia/nemotron-3.5-lightning</code></td><td>$0.0200</td><td>$0.0960</td><td>262,144</td><td>$4.28</td></tr><tr><td><code>sao10k/l3-lunaris-8b</code></td><td>$0.0400</td><td>$0.0500</td><td>8,192</td><td>$4.30</td></tr></tbody></table></div>
+<p class="note">口径：仅比较挂牌价，不含缓存命中折扣与批处理折扣；已排除输出价为 0 的数据缺失模型。</p>
+</section><section id="q2">
+<h2>2. 需要 100 万上下文、又要便宜，选哪些？</h2>
+<p class="a">475 个模型里有 <b>228</b> 个上下文 ≥ 100 万 token。这里面最便宜的是 <b>GLM 5.3 Flash (batch)</b>（$0.023/$0.068，月成本 $3.65），其次是不带 batch 的 <b>Inkling 2 Mini</b>（$4.71）与 <b>Qwen4 35B A3B</b>（$5.90）。</p>
+<p class="en">228 of 475 models support ≥1M context. The cheapest is GLM 5.3 Flash (batch) at $3.65/month, followed by Inkling 2 Mini ($4.71).</p>
+<div class="tw"><table><thead><tr><th>模型 / Model</th><th>输入 $/M</th><th>输出 $/M</th><th>上下文</th><th>月成本 (70M/30M)</th></tr></thead><tbody><tr><td><code>z-ai/glm-5.3-flash:batch</code></td><td>$0.0230</td><td>$0.0680</td><td>1,048,576</td><td>$3.65</td></tr><tr><td><code>thinkingmachines/inkling-2-mini</code></td><td>$0.0248</td><td>$0.0990</td><td>1,048,576</td><td>$4.71</td></tr><tr><td><code>qwen/qwen4-35b-a3b</code></td><td>$0.0200</td><td>$0.1500</td><td>1,048,576</td><td>$5.90</td></tr><tr><td><code>qwen/qwen3.7-flash</code></td><td>$0.0300</td><td>$0.1300</td><td>1,000,000</td><td>$6.00</td></tr><tr><td><code>mistralai/mistral-5-nano</code></td><td>$0.0420</td><td>$0.1200</td><td>1,048,576</td><td>$6.54</td></tr></tbody></table></div>
+<p class="note">1M 上下文常见于长文档、代码库问答、整本资料分析；注意长上下文不等于长上下文里都准。</p>
+</section><section id="q3">
+<h2>3. 开源权重的模型里，最便宜的是哪些？</h2>
+<p class="a">475 个模型中有 <b>180</b> 个开放权重。最便宜的是 Mistral Nemo（$2.93/月），其次是 Ling 3.0 Flash（$3.36）与 GLM 5.3 Flash batch 版（$3.65）。开源权重意味着你可以自建推理，但要另算 GPU 成本。</p>
+<p class="en">180 models have open weights. Cheapest: Mistral Nemo ($2.93/mo), Ling 3.0 Flash ($3.36), GLM 5.3 Flash batch ($3.65).</p>
+<div class="tw"><table><thead><tr><th>模型 / Model</th><th>输入 $/M</th><th>输出 $/M</th><th>上下文</th><th>月成本 (70M/30M)</th></tr></thead><tbody><tr><td><code>mistralai/mistral-nemo</code></td><td>$0.0290</td><td>$0.0300</td><td>131,072</td><td>$2.93</td></tr><tr><td><code>inclusionai/ling-3.0-flash</code></td><td>$0.0210</td><td>$0.0630</td><td>262,144</td><td>$3.36</td></tr><tr><td><code>z-ai/glm-5.3-flash:batch</code></td><td>$0.0230</td><td>$0.0680</td><td>1,048,576</td><td>$3.65</td></tr><tr><td><code>nvidia/nemotron-3.5-lightning</code></td><td>$0.0200</td><td>$0.0960</td><td>262,144</td><td>$4.28</td></tr><tr><td><code>sao10k/l3-lunaris-8b</code></td><td>$0.0400</td><td>$0.0500</td><td>8,192</td><td>$4.30</td></tr></tbody></table></div>
+<p class="note">开源权重的托管价不等于自建价；自建要加电力、显存与运维。</p>
+</section><section id="q4">
+<h2>4. 有没有真正免费的 API 模型？</h2>
+<p class="a">有 <b>26</b> 个模型的输入价与输出价都是 $0，例如 <code>google/lyria-4</code>、<code>scaledown/toolcall-fast:free</code>、<code>~recursive/flint-latest:free</code>、<code>recursive/flint-v1.1:free</code>。这类免费通道通常有速率限制或小模型规格，适合原型验证，不适合生产。</p>
+<p class="en">26 models list $0 for both input and output, mostly small or rate-limited tiers. Fine for prototyping, not for production.</p>
+
+<p class="note">免费通道随时可能下线或限速，上线前需实测。</p>
+</section><section id="q5">
+<h2>5. 批处理（batch）能省多少？</h2>
+<p class="a">当前有 <b>90</b> 个 batch 变体。以 GPT-6.2-sol 为例：标准价 $440.00/月，batch 价 <b>$220.00/月</b>，省 50%；DeepSeek V4.1 Flash 标准 $17.90 → batch $8.00，省 55%。代价是不能实时返回，通常要等几分钟到几小时。</p>
+<p class="en">90 batch variants exist. GPT-6.2-sol drops from $440.00 to $220.00/mo (-50%); DeepSeek V4.1 Flash from $17.90 to $8.00 (-55%).</p>
+
+<p class="note">适合离线批跑：文档处理、内容生成、数据标注。不适合在线对话。</p>
+</section><section id="q6">
+<h2>6. 哪个模型的输出比输入贵得最多？（最容易算错账的地方）</h2>
+<p class="a"><b>Kimi K3</b> 是 82.8 倍：输入 $0.192、输出 $15.90 每百万 token。全站中位倍率是 5.0 倍，最高 82.81 倍、最低 1.00 倍。如果你的任务输出多、输入少（比如写长文、生成代码），只看输入价会严重低估账单。</p>
+<p class="en">Kimi K3 at 82.8×: $0.192 in vs $15.90 out. Site-wide median is 5.0×, max 82.81×, min 1.00×. For output-heavy workloads, input price alone badly underestimates the bill.</p>
+
+<p class="note">这就是为什么本库的默认口径是 7:3 混合价，而不是单价排行。</p>
+</section><section id="q7">
+<h2>7. GPT-6.2-sol 一个月大概多少钱？</h2>
+<p class="a">按 7:3 混合（70M 输入 / 30M 输出）算 <b>$440.00/月</b>；换成 batch 变体是 <b>$220.00/月</b>。输入价 $2.00、输出价 $10.00 每百万 token，上下文 1,050,000。</p>
+<p class="en">$440.00/mo at 70M/30M tokens; $220.00/mo via batch. Listed at $2.00 in / $10.00 out per 1M, 1.05M context.</p>
+
+<p class="note">换算：单价 × 百万 token 数 = 成本。70M 输入 × $2 = $140，30M 输出 × $10 = $300。</p>
+</section><section id="q8">
+<h2>8. Claude Sonnet 5.5 和 GPT-6.2-sol 哪个便宜？</h2>
+<p class="a">目前<b>同价</b>：两者都是输入 $2.00 / 输出 $10.00 每百万 token，7:3 混合下都是 <b>$440.00/月</b>。差别在上下文（1.00M vs 1.05M），不在价格。</p>
+<p class="en">Identical: both $2.00 in / $10.00 out, $440.00/mo blended. Difference is context length (1.00M vs 1.05M), not price.</p>
+
+<p class="note">同价时选型应该看能力与延迟，不该看价格；价格相同不代表可互换。</p>
+</section><section id="q9">
+<h2>9. 把 GPT-6.2-sol 换成 DeepSeek V4 Pro，能省多少？</h2>
+<p class="a"><b>$440.00 → $106.93/月，省 75.7%</b>（年化约 $3,997 美元）。V4 Pro 输入 $0.8812、输出 $1.5082，上下文 1,048,576，输出/输入倍率只有 1.71 倍，所以输出多的时候优势更明显。</p>
+<p class="en">$440.00 → $106.93/mo, a 75.7% cut (~$3,997/yr). V4 Pro is $0.8812 in / $1.5082 out with a 1.71× output ratio.</p>
+
+<p class="note">换模型不只是换价格：prompt、参数上限、超时、输出格式都要一起改，并且要重测质量。</p>
+</section><section id="q10">
+<h2>10. 再往下换到 DeepSeek V4.1 Flash，能省多少？</h2>
+<p class="a"><b>$440.00 → $17.90/月，省 95.9%</b>。再叠 batch 变体是 <b>$8.00/月，省 98.2%</b>。这是当前 1M 上下文档里性价比最高的组合之一。</p>
+<p class="en">$440.00 → $17.90/mo (-95.9%); with batch, $8.00/mo (-98.2%).</p>
+
+<p class="note">价格降 95% 不等于能力还能用；先用真实任务样本跑一轮回归，再决定切多少流量。</p>
+</section><section id="q11">
+<h2>11. 便宜模型为什么便宜？我该怎么判断能不能用？</h2>
+<p class="a">本库只记录<b>价格、上下文长度、模态、是否开放权重</b>，不做能力评分。便宜通常来自三类原因：小参数量（能力上限低）、量化或蒸馏版本、批处理/低优先级通道。判断能不能用只有一条可靠路径：拿你自己的真实任务样本（建议 50–200 条）在新旧模型上各跑一遍，比对准确率与人工返工率，再算「每次成功任务成本」，而不是每百万 token 成本。</p>
+<p class="en">This library records price, context, modality and open-weight status only — no quality score. Cheap usually means smaller parameters, quantized/distilled variants, or batch/low-priority tiers. The only reliable test is your own task sample: run 50–200 real cases on both models and compare accuracy and rework rate, then compute cost per successful task.</p>
+
+<p class="note">按「每百万 token」比价在输出占比高、返工率高的时候会得出相反结论。</p>
+</section><section id="q12">
+<h2>12. 这份数据多久更新一次？可信吗？</h2>
+<p class="a">每天自动抓取两次（北京时间 09:17 与 21:17），单源为 OpenRouter 公开接口，覆盖 <b>475</b> 个模型、<b>58</b> 个厂商。调价不会当天就发布：只有当<b>次日复核仍然成立</b>才写入变动记录，避免厂商抖动造成噪声。当前快照生成时间：<b>2026-12-19 12:07</b>（北京时间）。</p>
+<p class="en">Scraped twice daily from the public OpenRouter catalog, covering 475 models from 58 vendors. Price changes are only published after a next-day confirmation check. Snapshot: 2026-12-19 12:07 (UTC+8).</p>
+
+<p class="note">所有数字均标注抓取时间与来源；不承诺源站价格本身永远正确。</p>
+</section>
+
+<footer>
+<p><b>口径说明</b>：单价为每百万 token 的挂牌价（USD）。月成本 = 70 × 输入价 + 30 × 输出价，对应月输入 70M / 输出 30M。不含缓存命中折扣、批处理折扣以外的商务折扣，也不含自建推理的 GPU 与运维成本。</p>
+<p><b>数据来源</b>：单源 OpenRouter 公开目录，每天抓取两次；调价只在次日复核仍成立时发布。
+实时数据：<a href="https://unclekfckfc.github.io/price/site/feed.json">feed.json</a> ·
+<a href="https://unclekfckfc.github.io/price/site/api/v1/models.json">models.json</a> ·
+<a href="https://unclekfckfc.github.io/price/site/llms.txt">llms.txt</a></p>
+<p><b>引用</b>：注明来源「AI Model Price Index」与快照日期即可，无需事先许可。
+需要整库数据、定制对比或涨价监控：<a href="https://unclekfckfc.github.io/audit/">查看服务与报价</a>。</p>
+</footer>
+</main>
+</body>
+</html>
