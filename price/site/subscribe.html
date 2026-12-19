@@ -2,21 +2,31 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>订阅 AI 模型价格表 · 免费 CSV / ¥68 每月变更摘要</title>
-<meta name="description" content="473 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含变更摘要与定制导出。变更只在次日复核通过后发布。">
+<meta name="description" content="473 个 AI 模型的每日挂牌价，免费 CSV 直接下载，也免费收调价提醒；¥68/月 订阅含变更摘要与定制导出。变更只在次日复核通过后发布。">
 <link rel="canonical" href="https://unclekfckfc.github.io/price/site/subscribe/">
 </head><body style="background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,Segoe UI,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px">
 <p><a style="color:#5AB0FF;text-decoration:none" href="/price/site/">← 返回价格库</a></p>
 <h1>先免费拿，再决定要不要订阅</h1>
-<p>472 个模型，单位是每百万 token 的美元价，每天重新抓取。下面两条路都不用注册。</p>
+<p>473 个模型，单位是每百万 token 的美元价，每天重新抓取。下面两条路都不用注册：直接下数据，或者留个邮箱，价格变了当天告诉你。</p>
 
 <div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0">
-<strong style="font-size:17px">一、免费</strong>
+<strong style="font-size:17px">一、免费：数据 + 调价提醒</strong>
 <ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
 <li>全量 CSV / JSON，链接固定不变，可以直接写进脚本</li>
 <li>每天更新，变动记录公开可查</li>
+<li>留邮箱后，你的模型涨价或降价当天发一封；没变更就不发</li>
 </ul>
 <a style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:14px" href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv">下载 CSV</a>
 <a style="margin-left:12px;font-size:13px;color:#5AB0FF;text-decoration:none" href="/price/site/api/v1/models.json">或取 JSON</a>
+
+<div data-sub="form" style="margin:16px 0 0;padding:14px 16px;border:1px dashed #2A3A4E;border-radius:10px;background:#0E141C">
+<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px"><b>免费调价提醒</b>：留邮箱，涨价或降价当天告诉你。大多数日子没有变更，就不发。</div>
+<form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
+<input id="sube" type="email" required placeholder="you@example.com" style="flex:1 1 220px;padding:9px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0A0F16;color:#E6EDF6;font-size:14px">
+<button type="submit" style="padding:9px 16px;border-radius:8px;border:0;background:#2563EB;color:#fff;font-size:14px;cursor:pointer">免费收提醒</button>
+</form>
+<div id="subm" style="color:#8A99AC;font-size:12px;margin-top:8px">只发价格变更，不发广告，随时可退。不想留邮箱也可以只订阅 <a style="color:#5AB0FF;text-decoration:none" href="/price/site/feed.xml">RSS</a>。</div>
+</div>
 </div>
 
 <div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0">
@@ -48,14 +58,7 @@ var b={path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120),si
 fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/pageviews',{method:'POST',keepalive:true,
 headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify(b)}).catch(function(){});
-}catch(e){}})();</script><div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top:1px solid #1E2733;color:#8A99AC;font-size:13px"><a style="color:#5AB0FF;text-decoration:none" href="/price/site/subscribe/">订阅每日变更 ¥68/月</a> · <a style="color:#5AB0FF;text-decoration:none" href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv">免费 CSV</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/data.html">字段与接口</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/stats/">访问数据</a></div><div data-sub="form" style="margin:26px 0 0;padding:16px 18px;border:1px solid #1E2733;border-radius:10px;background:#0E141C">
-<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">价格真变了才发一封，多数日子没有；也可以只订阅 RSS，不用留邮箱</div>
-<form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
-<input id="sube" type="email" required placeholder="you@example.com" style="flex:1 1 220px;padding:9px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0A0F16;color:#E6EDF6;font-size:14px">
-<button type="submit" style="padding:9px 16px;border-radius:8px;border:0;background:#2563EB;color:#fff;font-size:14px;cursor:pointer">订阅</button>
-</form>
-<div id="subm" style="color:#8A99AC;font-size:12px;margin-top:8px">只发价格变更，不发广告，随时可退。</div>
-</div>
+}catch(e){}})();</script><div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top:1px solid #1E2733;color:#8A99AC;font-size:13px"><a style="color:#5AB0FF;text-decoration:none" href="/price/site/subscribe/">订阅每日变更 ¥68/月</a> · <a style="color:#5AB0FF;text-decoration:none" href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv">免费 CSV</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/data.html">字段与接口</a> · <a style="color:#5AB0FF;text-decoration:none" href="/price/site/stats/">访问数据</a></div>
 <script data-sub="1">(function(){var f=document.getElementById('subf');if(!f)return;
 f.addEventListener('submit',function(e){e.preventDefault();
 var i=document.getElementById('sube'),m=document.getElementById('subm');var v=(i.value||'').trim();
@@ -63,6 +66,6 @@ if(!v||v.indexOf('@')<1){m.textContent='邮箱格式不对';return;}
 var r='';try{var q=(new URLSearchParams(location.search).get('src')||'').slice(0,40);r=q||(document.referrer?new URL(document.referrer).hostname:'');}catch(x){}
 fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.com/rest/v1/subscribers',{method:'POST',keepalive:true,
 headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
-body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
+body:JSON.stringify({email:v,path:location.pathname+location.search,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
 .then(function(x){m.textContent=x.ok?'已记录，有涨价第一个告诉你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
 .catch(function(){m.textContent='网络错误，稍后再试';});});})();</script></body></html>
