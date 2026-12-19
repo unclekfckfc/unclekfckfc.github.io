@@ -30,7 +30,7 @@ jobs:
             fi
           done
 
-          curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/price/site/api/v1/models.json" -o /tmp/models.json || true
+          curl -s --retry 5 --retry-delay 3 --retry-all-errors --max-time 30 "$BASE/price/site/api/v1/models.json" -o /tmp/models.json || true
           count=$(python3 -c "import json;print(json.load(open('/tmp/models.json')).get('count',0))" 2>/dev/null || echo 0)
           count=${count:-0}
           echo "models count: $count"
@@ -39,28 +39,19 @@ jobs:
             fail=1
           fi
 
-          # 数据新鲜度：每日两次构建，超过 26 小时未更新说明定时构建静默失败
-          age=$(python3 - <<'PY'
-import json, datetime
-stamp = json.load(open('/tmp/models.json'))['generated_at']
-t = datetime.datetime.strptime(stamp, '%Y-%m-%d %H:%M')
-now = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
-print(int((now - t).total_seconds() // 3600))
-PY
-          ) || age=999
-          echo "data age hours: $age (generated_at above)"
+          age=$(python3 -c "import json,datetime;d=json.load(open('/tmp/models.json'));t=datetime.datetime.strptime(d['generated_at'],'%Y-%m-%d %H:%M');n=datetime.datetime.utcnow()+datetime.timedelta(hours=8);print(int((n-t).total_seconds()//3600))" 2>/dev/null || echo 999)
+          echo "data age hours: $age"
           if [ "$age" -ge 26 ]; then
-            echo "models.json stale: ${age}h old" | tee -a fail.txt
+            echo "models.json stale: ${age}h old (daily builds missing)" | tee -a fail.txt
             fail=1
           fi
 
-          if ! curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/site-sitemap.xml" | grep -q '/bill/'; then
+          if ! curl -s --retry 5 --retry-delay 3 --retry-all-errors --max-time 30 "$BASE/site-sitemap.xml" | grep -q '/bill/'; then
             echo "site-sitemap.xml missing /bill/" | tee -a fail.txt
             fail=1
           fi
 
-          # /bill/ 计算器不能被发布流程或手工改版改坏
-          B=$(curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/bill/" || true)
+          B=$(curl -s --retry 5 --retry-delay 3 --retry-all-errors --max-time 30 "$BASE/bill/" || true)
           for m in 'id="model"' 'id="leadForm"' 'src=bill'; do
             if ! printf '%s' "$B" | grep -q "$m"; then
               echo "/bill/ missing marker $m" | tee -a fail.txt
@@ -68,9 +59,8 @@ PY
             fi
           done
 
-          # 价格库页面必须带 /bill/ 页脚入口（bill-links / site-links 工作流产物）
           for p in /price/site/pricing.html /audit/report/; do
-            if ! curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE$p" | grep -q 'data-bill-link="1"'; then
+            if ! curl -s --retry 5 --retry-delay 3 --retry-all-errors --max-time 30 "$BASE$p" | grep -q 'data-bill-link="1"'; then
               echo "$p missing /bill/ footer link" | tee -a fail.txt
               fail=1
             fi
