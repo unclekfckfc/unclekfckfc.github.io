@@ -1,0 +1,52 @@
+name: site-health
+
+on:
+  schedule:
+    - cron: "40 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check static pages and data
+        id: check
+        run: |
+          set -u
+          BASE="https://unclekfckfc.github.io"
+          : > fail.txt
+          fail=0
+          for p in / /bill/ /audit/ /audit/report/ /audit/self/ /audit/sample/ /audit/case/ /audit/litellm-diff/ /price/site/ /price/site/calculator.html /questions/ /answers/ /articles/litellm-costmap-selfcheck/ /articles/mcp-registry-listing/ /radar/ /llms.txt /robots.txt /site-sitemap.xml /sitemap.xml /audit-sitemap.xml /price/site/sitemap.xml /price/site/api/v1/models.json /audit/litellm-diff/diff.json; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 5 --retry-all-errors --max-time 30 "$BASE$p" || echo 000)
+            if [ "$code" != "200" ]; then
+              echo "$p -> HTTP $code" | tee -a fail.txt
+              fail=1
+            else
+              echo "ok $p"
+            fi
+          done
+          count=$(curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/price/site/api/v1/models.json" | python3 -c "import sys,json;print(json.load(sys.stdin).get('count',0))" || echo 0)
+          count=${count:-0}
+          echo "models count: $count"
+          if [ "$count" -lt 100 ]; then
+            echo "models.json count=$count (<100)" | tee -a fail.txt
+            fail=1
+          fi
+          if ! curl -s --retry 3 --retry-all-errors --max-time 30 "$BASE/site-sitemap.xml" | grep -q '/bill/'; then
+            echo "site-sitemap.xml missing /bill/" | tee -a fail.txt
+            fail=1
+          fi
+          echo "fail=$fail" >> "$GITHUB_OUTPUT"
+
+      - name: Open issue on failure
+        if: steps.check.outputs.fail == '1'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" \
+            --title "site-health: static page check failed $(date -u +%F)" \
+            --body-file fail.txt
