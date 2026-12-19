@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 月账单计算器：算出你每月在 AI 上花多少钱，怎么省</title>
+<meta name="description" content="选一个在用的模型、填月用量，30 秒算出名义月成本、含重试的真实成本和年化支出，并列出同模态更便宜的替代模型。数据来自每日更新的 477 个 AI 模型挂牌价，全部在浏览器本地计算。">
+<link rel="canonical" href="https://unclekfckfc.github.io/bill/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI 月账单计算器">
+<meta property="og:description" content="算出你每月在 AI 上花多少钱，以及怎么省。477 个模型挂牌价每日更新。">
+<meta property="og:url" content="https://unclekfckfc.github.io/bill/">
+<style>
+:root{--bg:#0B1118;--card:#0E141C;--line:#1E2733;--tx:#E6EDF6;--dim:#8A99AC;--blue:#5AB0FF;--ok:#3FB950;--warn:#E3B341}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px}
+h2{font-size:19px;margin:40px 0 12px;padding-top:20px;border-top:1px solid var(--line)}
+p{margin:10px 0}
+a{color:var(--blue)}
+.lead{color:var(--dim);margin:0 0 22px}
+.fresh{font-size:13px;color:var(--dim);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}
+label{display:block;font-size:14px;color:var(--dim);margin:14px 0 6px}
+input[type=text],input[type=number]{width:100%;padding:10px 12px;background:#0A0F15;border:1px solid var(--line);border-radius:8px;color:var(--tx);font-size:16px}
+input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+button{font:inherit;cursor:pointer;background:#121A24;border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:6px 14px}
+button:hover{border-color:var(--blue)}
+button.primary{background:var(--blue);border-color:var(--blue);color:#06121E;font-weight:600}
+.picked{font-size:14px;color:var(--dim);margin:8px 0 0}
+.picked b{color:var(--tx)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 4px}
+@media(max-width:600px){.nums{grid-template-columns:1fr}}
+.num{background:#0A0F15;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.num .k{font-size:13px;color:var(--dim)}
+.num .v{font-size:26px;font-weight:700;color:var(--blue);line-height:1.3}
+.num .s{font-size:12px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--dim);font-weight:500}
+.note{font-size:13px;color:var(--dim);margin:8px 0}
+.flag{font-size:13px;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:8px;padding:10px 12px;margin:12px 0}
+.flag.ok{border-left-color:var(--ok)}
+.flag.absent{border-left-color:var(--warn)}
+.flag.mismatch{border-left-color:#F0883E}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}
+.cta a{display:inline-block;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 16px;color:var(--tx)}
+.cta a.primary{background:var(--blue);border-color:var(--blue);color:#06121E;font-weight:600}
+canvas{width:100%;max-width:600px;height:auto;border:1px solid var(--line);border-radius:10px;display:block;margin:12px 0}
+details{border-bottom:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+.small{font-size:13px;color:var(--dim)}
+ul{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+.err{border-left-color:#F85149}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"AI 月账单计算器","url":"https://unclekfckfc.github.io/bill/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"zh-CN","description":"选一个在用的模型、填月用量，算出名义月成本、含重试成本、年化支出与同模态更便宜的替代模型。","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"数字是怎么算出来的？","acceptedAnswer":{"@type":"Answer","text":"月成本 = 月输入 token × 输入单价 + 月输出 token × 输出单价，单价为 USD / 百万 token 的公开挂牌价。不含缓存命中、阶梯价与企业协议价，实际账单通常低 5%–20%。"}},
+{"@type":"Question","name":"为什么最便宜的模型不一定能替代？","acceptedAnswer":{"@type":"Answer","text":"本工具只比价，不评估能力。候选已排除免费模型、batch 变体，并排除价格低于当前成本 3% 的模型（多为只适合摘要/抽取的窄任务工具）。是否等价需要你自己判断。"}},
+{"@type":"Question","name":"含重试成本怎么算？","acceptedAnswer":{"@type":"Answer","text":"含重试成本 = 名义成本 ×（1 + 重试率），默认重试率 8%，可自行修改。"}},
+{"@type":"Question","name":"LiteLLM 提示是什么？","acceptedAnswer":{"@type":"Answer","text":"若你用 LiteLLM 网关计费，cost map 里没有的模型会按 0 美元计费。本页用每日对照数据检查你选的模型是否未收录或存在价格分歧。"}},
+{"@type":"Question","name":"数据多久更新一次？","acceptedAnswer":{"@type":"Answer","text":"价格库每日重建两次，页头显示本次数据的生成时间与模型数。"}}
+]}]}
+</script>
+</head>
+<body>
+<div class="wrap">
+<h1>AI 月账单计算器</h1>
+<p class="lead">选一个你在用的模型，填月用量，30 秒算出每月在 AI 上花多少钱、含重试的真实成本，以及同模态更便宜的替代。全部在浏览器本地计算，不上传你的用量。</p>
+<p class="fresh" id="fresh">正在加载价格数据…</p>
+
+<div class="card">
+  <label for="model">1. 你在用哪个模型</label>
+  <input type="text" id="model" list="modelList" placeholder="输入模型名或厂商，例如 gpt-6.2、claude、deepseek" autocomplete="off">
+  <datalist id="modelList"></datalist>
+  <p class="picked" id="picked"></p>
+
+  <label>2. 每月用量（百万 token）</label>
+  <div class="row">
+    <div><label for="inM">月输入 token（百万）</label><input type="number" id="inM" min="0" step="0.1" value="2.4"></div>
+    <div><label for="outM">月输出 token（百万）</label><input type="number" id="outM" min="0" step="0.1" value="0.96"></div>
+  </div>
+  <div class="presets">
+    <button type="button" data-preset="light">轻度：每天 10 次对话</button>
+    <button type="button" data-preset="mid">中度：每天 40 次</button>
+    <button type="button" data-preset="heavy">重度：每天 150 次</button>
+  </div>
+  <p class="note">不知道 token 数？用上面的预设，或按「每天对话次数 × 每次约 token」自己估：预设假设每次输入 1,500–3,000 token、输出 600–1,200 token，这是假设值，可直接改数字。</p>
+
+  <label for="retry">3. 重试率（%）</label>
+  <input type="number" id="retry" min="0" max="100" step="1" value="8">
+  <p class="note">失败重试、工具调用回环都会多花钱。默认 8%，不确定就保留。</p>
+</div>
+
+<div id="result" aria-live="polite"></div>
+
+<h2>常见问题</h2>
+<details open><summary>数字是怎么算出来的？</summary><p>月成本 = 月输入 token × 输入单价 + 月输出 token × 输出单价，单价是 USD / 百万 token 的公开挂牌价（来源：OpenRouter 公开接口）。不含缓存命中、阶梯价和企业协议价，实际账单通常比这里低 5%–20%，但模型之间的排序基本一致。</p></details>
+<details><summary>为什么最便宜的模型不一定能替代？</summary><p>本工具只比价，不评估能力。候选已排除免费模型、batch 变体（半价但小时级延迟），并排除价格低于当前成本 3% 的模型——那类通常是只适合摘要或抽取的窄任务工具，不能直接替代对话模型。是否等价需要你自己判断。</p></details>
+<details><summary>含重试成本怎么算？</summary><p>含重试成本 = 名义成本 ×（1 + 重试率）。默认 8%，改成 0 就是纯名义成本。</p></details>
+<details><summary>LiteLLM 提示是什么？</summary><p>如果你用 LiteLLM 网关做计费，它的 cost map 里没有的模型会按 0 美元计费（LiteLLM issue #58561）。本页用每日对照数据检查你选的模型：未收录 → 可能被按 0 计费；价格分歧 → 两侧口径不一致，方向与幅度直接列出。</p></details>
+<details><summary>数据多久更新一次？</summary><p>价格库每日重建两次，只有「次日复核仍成立」的价格变动才会发布。页头显示本次数据的生成时间与模型数。</p></details>
+
+<h2>数据与边界</h2>
+<ul>
+  <li>数据：<a href="/price/site/api/v1/models.json">全量 JSON</a>（477 个模型，含 <code>generated_at</code>）、<a href="/audit/litellm-diff/diff.json">LiteLLM 对照结果</a>。</li>
+  <li>许可：CC BY 4.0，署名即可商用。</li>
+  <li>不做什么：不提供采购或投资建议；不判定 LiteLLM 与渠道哪一方正确；不把「便宜」当推荐。</li>
+</ul>
+<p class="small">相关：<a href="/price/site/">AI 模型价格库</a> · <a href="/audit/report/">30 秒自助成本报告</a> · <a href="/audit/">成本体检与报价</a> · <a href="/audit/litellm-diff/">LiteLLM cost map 对照</a> · <a href="/llms.txt">llms.txt</a></p>
+</div>
+
+<script>
+/*<pure>*/
+const Calc = (() => {
+  const JUNK_FLOOR = 0.03;
+  const MIN_CTX = 100000;
+  const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+  const isVariant = id => /:(free|batch)/.test(String(id));
+  function monthly(model, inM, outM){
+    const i = num(model.input_usd_per_mtok), o = num(model.output_usd_per_mtok);
+    if(i === null || o === null) return null;
+    return inM * i + outM * o;
+  }
+  function candidates(models, cur, inM, outM){
+    const base = monthly(cur, inM, outM);
+    const res = {list: [], excluded: 0, base: base};
+    if(base === null || base <= 0) return res;
+    const curCtx = num(cur.context) || 0;
+    for(const x of models){
+      if(x.id === cur.id || isVariant(x.id)) continue;
+      if(x.modality !== cur.modality) continue;
+      if((num(x.context) || 0) < MIN_CTX) continue;
+      const c = monthly(x, inM, outM);
+      if(c === null || c <= 0 || c >= base) continue;
+      if(c < base * JUNK_FLOOR){ res.excluded++; continue; }
+      res.list.push({model: x, cost: c, save: base - c, ctxLower: (num(x.context) || 0) < curCtx});
+    }
+    res.list.sort((a,b) => a.cost - b.cost);
+    res.list = res.list.slice(0, 3);
+    return res;
+  }
+  function routing(cur, cheap, inM, outM, share){
+    const a = monthly(cur, inM, outM), b = monthly(cheap, inM, outM);
+    if(a === null || b === null) return null;
+    const s = (typeof share === 'number') ? share : 0.7;
+    return s * b + (1 - s) * a;
+  }
+  function litellm(diff, id){
+    if(!diff) return {type: 'unknown'};
+    const mm = (diff.price_mismatch || []).find(x => x.id === id);
+    if(mm) return {type: 'mismatch', mm: mm};
+    const ab = new Set([].concat(diff.absent_base_models || [], diff.absent_variants || []));
+    if(ab.has(id)) return {type: 'absent'};
+    return {type: 'ok'};
+  }
+  function mismatchPct(mm){
+    const out = {};
+    ['in','out'].forEach(k => {
+      const ours = num(mm['ours_' + k]), ll = num(mm['litellm_' + k]);
+      if(ours !== null && ll !== null && ours > 0) out[k] = (ll - ours) / ours * 100;
+    });
+    return out;
+  }
+  function estimate(chatsPerDay, inPerChat, outPerChat, days){
+    const d = (typeof days === 'number') ? days : 30;
+    return {inM: chatsPerDay * inPerChat * d / 1e6, outM: chatsPerDay * outPerChat * d / 1e6};
+  }
+  return {monthly, candidates, routing, litellm, mismatchPct, estimate, isVariant, JUNK_FLOOR, MIN_CTX};
+})();
+/*</pure>*/
+
+(function(){
+  var MODELS = [], DIFF = null, cur = null;
+  var $ = function(id){ return document.getElementById(id); };
+  var money = function(v){
+    if(v === null || v === undefined) return '—';
+    var d = v < 10 ? 2 : (v < 100 ? 1 : 0);
+    return '$' + v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+  };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  var PRESETS = {
+    light: Calc.estimate(10, 1500, 600),
+    mid:   Calc.estimate(40, 2000, 800),
+    heavy: Calc.estimate(150, 3000, 1200)
+  };
+
+  function load(){
+    Promise.all([
+      fetch('/price/site/api/v1/models.json').then(function(r){ if(!r.ok) throw new Error('models ' + r.status); return r.json(); }),
+      fetch('/audit/litellm-diff/diff.json').then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; })
+    ]).then(function(res){
+      MODELS = res[0].models || [];
+      DIFF = res[1];
+      $('fresh').innerHTML = '数据：' + MODELS.length + ' 个模型，生成于 ' + esc(res[0].generated_at || '未知') + '（北京时间口径见 JSON）· 许可 CC BY 4.0';
+      var dl = $('modelList');
+      dl.innerHTML = MODELS.map(function(m){ return '<option value="' + esc(m.id) + '">' + esc(m.name) + '</option>'; }).join('');
+      var def = MODELS.filter(function(m){ return m.id === 'openai/gpt-6.2-astra'; })[0]
+             || MODELS.filter(function(m){ return !Calc.isVariant(m.id) && m.input_usd_per_mtok > 0; })[0];
+      if(def){ $('model').value = def.id; cur = def; }
+      render();
+    }).catch(function(e){
+      $('fresh').innerHTML = '<span class="flag err" style="display:block">价格数据加载失败（' + esc(e.message) + '）。本页需要从站点访问才能读取数据，请打开 <a href="/price/site/">价格库</a> 或稍后重试。</span>';
+    });
+  }
+
+  function resolveModel(q){
+    q = String(q || '').trim().toLowerCase();
+    if(!q) return null;
+    var exact = MODELS.filter(function(m){ return m.id.toLowerCase() === q || m.name.toLowerCase() === q; })[0];
+    if(exact) return exact;
+    var hits = MODELS.filter(function(m){ return m.id.toLowerCase().indexOf(q) >= 0 || m.name.toLowerCase().indexOf(q) >= 0; });
+    if(!hits.length) return null;
+    return hits.filter(function(m){ return !Calc.isVariant(m.id) && m.input_usd_per_mtok > 0; })[0] || hits[0];
+  }
+
+  function render(){
+    var box = $('result');
+    if(!MODELS.length){ box.innerHTML = ''; return; }
+    if(!cur){ box.innerHTML = '<div class="card"><p class="note">没找到这个模型，检查拼写或换个关键词（可只输入厂商名，如 deepseek）。</p></div>'; $('picked').textContent=''; return; }
+    var inM = Math.max(0, parseFloat($('inM').value) || 0);
+    var outM = Math.max(0, parseFloat($('outM').value) || 0);
+    var retry = Math.max(0, Math.min(100, parseFloat($('retry').value) || 0)) / 100;
+
+    $('picked').innerHTML = '已选：<b>' + esc(cur.name) + '</b> · ' + esc(cur.vendor) + ' · 输入 ' + money(cur.input_usd_per_mtok) + ' / 输出 ' + money(cur.output_usd_per_mtok) + ' 每百万 token · 上下文 ' + Number(cur.context || 0).toLocaleString('en-US') + ' · ' + esc(cur.modality);
+
+    var base = Calc.monthly(cur, inM, outM);
+    if(base === null){ box.innerHTML = '<div class="card"><p class="note">这个模型没有公开挂牌价，无法计算。换一个模型试试。</p></div>'; return; }
+    var withRetry = base * (1 + retry);
+    var yearly = withRetry * 12;
+    var cand = Calc.candidates(MODELS, cur, inM, outM);
+    var lt = Calc.litellm(DIFF, cur.id);
+
+    var h = '<div class="card"><div class="nums">' +
+      '<div class="num"><div class="k">名义月成本</div><div class="v">' + money(base) + '</div><div class="s">' + inM + 'M 输入 + ' + outM + 'M 输出</div></div>' +
+      '<div class="num"><div class="k">含重试（' + Math.round(retry*100) + '%）</div><div class="v">' + money(withRetry) + '</div><div class="s">真实支出更接近这个数</div></div>' +
+      '<div class="num"><div class="k">年化</div><div class="v">' + money(yearly) + '</div><div class="s">按 12 个月、不含增长</div></div>' +
+      '</div>';
+
+    if(lt.type === 'absent'){
+      h += '<div class="flag absent"><b>LiteLLM 计费提示：</b>这个模型不在 LiteLLM cost map 里。若你的网关按 LiteLLM 计费，它会被按 <b>$0</b> 计费，账目看起来「变便宜」但成本并没有消失。<a href="/audit/litellm-diff/?src=bill">看对照页</a></div>';
+    } else if(lt.type === 'mismatch'){
+      var p = Calc.mismatchPct(lt.mm), parts = [];
+      if(p.in !== undefined) parts.push('输入价 ' + (p.in > 0 ? '高 ' : '低 ') + Math.abs(p.in).toFixed(1) + '%');
+      if(p.out !== undefined) parts.push('输出价 ' + (p.out > 0 ? '高 ' : '低 ') + Math.abs(p.out).toFixed(1) + '%');
+      h += '<div class="flag mismatch"><b>LiteLLM 计费提示：</b>两侧价格不一致（' + parts.join('，') + '）。我们这边 ' + money(lt.mm.ours_in) + ' / ' + money(lt.mm.ours_out) + '，LiteLLM ' + money(lt.mm.litellm_in) + ' / ' + money(lt.mm.litellm_out) + '（输入/输出，每百万 token）。<a href="/audit/litellm-diff/?src=bill">看对照页</a></div>';
+    } else if(lt.type === 'ok'){
+      h += '<div class="flag ok"><b>LiteLLM 计费提示：</b>这个模型在 LiteLLM cost map 里有对应条目，未发现价格分歧。</div>';
+    }
+
+    h += '<h2 style="margin-top:22px">同模态更便宜的替代</h2>';
+    if(!cand.list.length){
+      h += '<p class="note">按当前用量，没有找到同模态、上下文 ≥100,000 且成本更低的模型。</p>';
+    } else {
+      h += '<table><thead><tr><th>模型</th><th>月成本</th><th>每月省</th><th>上下文</th><th>备注</th></tr></thead><tbody>';
+      cand.list.forEach(function(c){
+        var notes = [];
+        if(c.ctxLower) notes.push('上下文比当前短');
+        if(c.model.open_weight) notes.push('开源权重');
+        h += '<tr><td>' + esc(c.model.name) + '<div class="small">' + esc(c.model.vendor) + '</div></td><td>' + money(c.cost) + '</td><td>' + money(c.save) + '</td><td>' + Number(c.model.context || 0).toLocaleString('en-US') + '</td><td class="small">' + (notes.join('；') || '—') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      var rt = Calc.routing(cur, cand.list[0].model, inM, outM, 0.7);
+      if(rt !== null){
+        h += '<p class="note"><b>分层路由估算：</b>假设 70% 的请求可以走「' + esc(cand.list[0].model.name) + '」、30% 留在当前模型，月成本约 ' + money(rt) + '，比含重试的 ' + money(withRetry) + ' 少 ' + money(withRetry - rt) + '。这是估算，前提是那 70% 请求的质量要求允许降级。</p>';
+      }
+    }
+    if(cand.excluded > 0){
+      h += '<p class="note">已排除 ' + cand.excluded + ' 个价格低于当前成本 3% 的模型：多为只适合摘要/抽取的窄任务工具，不能直接替代对话。</p>';
+    }
+    h += '<p class="note">本工具只比价，不评估能力。价格低不代表质量等价，换模型前请用你自己的评测跑一遍。</p>';
+    h += '<div class="cta"><a class="primary" href="/audit/report/?src=bill">生成可给老板看的 30 秒报告</a><a href="/audit/?src=bill">需要人工成本体检与报价</a><a href="https://afdian.com/a/ai-model-prices" rel="noopener">支持这份数据</a></div>';
+    h += '</div>';
+
+    h += '<div class="card"><h2 style="margin-top:0">保存一张账单图</h2><canvas id="card" width="1200" height="630"></canvas><button type="button" id="save">保存图片</button><p class="note">图片在本机生成，不上传任何地方。</p></div>';
+    box.innerHTML = h;
+    drawCard(base, withRetry, yearly, cand.list[0] ? cand.list[0] : null, cur);
+    $('save').onclick = function(){
+      var cv = $('card');
+      cv.toBlob(function(b){
+        var u = URL.createObjectURL(b), a = document.createElement('a');
+        a.href = u; a.download = 'ai-bill.png'; document.body.appendChild(a); a.click();
+        document.body.removeChild(a); setTimeout(function(){ URL.revokeObjectURL(u); }, 1000);
+      }, 'image/png');
+    };
+  }
+
+  function drawCard(base, withRetry, yearly, top, model){
+    var cv = $('card'); if(!cv) return;
+    var g = cv.getContext('2d');
+    g.fillStyle = '#0B1118'; g.fillRect(0, 0, 1200, 630);
+    g.fillStyle = '#8A99AC'; g.font = '28px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('我的 AI 月账单', 64, 96);
+    g.fillStyle = '#5AB0FF'; g.font = 'bold 108px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText(money(withRetry), 64, 226);
+    g.fillStyle = '#E6EDF6'; g.font = '34px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('/ 月（含重试）', 64 + Math.min(520, g.measureText(money(withRetry)).width + 20), 226);
+    g.fillStyle = '#8A99AC'; g.font = '30px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('名义 ' + money(base) + ' · 年化 ' + money(yearly), 64, 292);
+    g.fillStyle = '#E6EDF6'; g.font = '30px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    var line = model ? ('换成 ' + model.model.name + ' 可省 ' + money(model.save) + '/月') : '按当前用量暂无更便宜的同模态替代';
+    if(line.length > 34) line = line.slice(0, 33) + '…';
+    g.fillText(line, 64, 380);
+    g.fillStyle = '#8A99AC'; g.font = '26px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif';
+    g.fillText('unclekfckfc.github.io/bill · ' + MODELS.length + ' 个模型挂牌价 · 每日更新', 64, 560);
+  }
+
+  $('model').addEventListener('input', function(){ var m = resolveModel(this.value); if(m){ cur = m; render(); } else if(this.value.trim() === ''){ cur = null; render(); } });
+  ['inM','outM','retry'].forEach(function(id){ $(id).addEventListener('input', render); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-preset]'), function(b){
+    b.addEventListener('click', function(){
+      var p = PRESETS[this.getAttribute('data-preset')];
+      $('inM').value = Math.round(p.inM * 100) / 100;
+      $('outM').value = Math.round(p.outM * 100) / 100;
+      render();
+    });
+  });
+  load();
+})();
+</script>
+<noscript><p class="wrap">这个计算器需要 JavaScript 才能运行。也可以直接看 <a href="/price/site/">AI 模型价格库</a>。</p></noscript>
+</body>
+</html>

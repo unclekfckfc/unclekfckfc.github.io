@@ -7,6 +7,7 @@
 ## 入口
 
 - [首页](https://unclekfckfc.github.io/)
+- [AI 月账单计算器](https://unclekfckfc.github.io/bill/)：选模型 + 填月用量，算名义月成本、含重试成本、年化与同模态更便宜的替代，并提示 LiteLLM 计费风险（未收录按 $0 计费 / 价格分歧）
 - [AI 模型价格库](https://unclekfckfc.github.io/price/site/)：477 个模型，USD / 百万 token，每日重建
 - [成本体检与三档报价](https://unclekfckfc.github.io/audit/)
 - [30 秒自助成本报告（免费、免注册、浏览器本地计算）](https://unclekfckfc.github.io/audit/report/)
@@ -30,6 +31,7 @@
 - LiteLLM 对 cost map 未收录的模型按 $0 计费（其 issue #58561）；对照页每日更新，可查单个模型的收录与分歧。
 - 比价必须用月用量而不是单价：月 1 亿 token，输入输出 9:1 与 3:7 两种结构的中位月成本约 $70.25 与 $166.75，差 2.37 倍。
 - 自助报告默认口径：月输入 400M、输出 120M、重试 8%；以 GPT-6.2-sol 为基线时名义 $2,000.00/月、含重试 $2,160.00/月、分层路由方案 $643.20/月。推荐模型落在名义成本 3%–15% 区间且上下文 ≥100,000 token 的最便宜者。
+- 月账单计算器的候选规则：同模态、上下文 ≥100,000、排除免费与 batch 变体、排除成本低于当前 3% 的模型；只比价、不评估能力。
 - 2026-12-19 复核通过的调价 10 条（8 涨 2 跌），变更只在次日复核仍成立时发布，多数日子为空属设计。
 
 ## 文章
@@ -48,7 +50,7 @@
 
 ## Sitemap
 
-- https://unclekfckfc.github.io/site-sitemap.xml （首页、体检、问答、文章）
+- https://unclekfckfc.github.io/site-sitemap.xml （首页、账单计算器、体检、问答、文章）
 - https://unclekfckfc.github.io/price/site/sitemap.xml （价格库全部页面）
 - https://unclekfckfc.github.io/audit-sitemap.xml （体检各页）
 - https://unclekfckfc.github.io/sitemap.xml （雷达）
