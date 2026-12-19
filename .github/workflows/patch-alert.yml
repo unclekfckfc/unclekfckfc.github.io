@@ -1,0 +1,50 @@
+name: patch-alert
+on:
+  push:
+    paths:
+      - '.github/workflows/patch-alert.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: fix failure alert + add second daily slot
+        run: |
+          python3 - <<'PY'
+          import os
+          p = '.github/workflows/build-price.yml'
+          s = open(p, encoding='utf-8').read()
+          o = s
+
+          old = "      - name: Alert on failure\n        if: failure()\n        run: |"
+          new = "      - name: Alert on failure\n        if: failure()\n        env:\n          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}\n        run: |"
+          tail = s.split('Alert on failure')[-1][:300] if 'Alert on failure' in s else ''
+          if 'GH_TOKEN' in tail:
+              print('alert already has token')
+          elif old in s:
+              s = s.replace(old, new, 1)
+              print('alert token added')
+          else:
+              print('WARN alert anchor not found')
+
+          if "- cron: '17 1 * * *'" in s:
+              s = s.replace("- cron: '17 1 * * *'", "- cron: '17 1,13 * * *'", 1)
+              print('cron -> 01:17 and 13:17 UTC')
+          else:
+              print('cron anchor not found or already doubled')
+
+          if s != o:
+              open(p, 'w', encoding='utf-8').write(s)
+              print('written')
+          else:
+              print('no change')
+          PY
+      - name: commit
+        run: |
+          git config user.name price-bot
+          git config user.email price-bot@users.noreply.github.com
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "ci: 失败告警补 GH_TOKEN；每日构建加 13:17 UTC 第二次窗口"; git push; fi
