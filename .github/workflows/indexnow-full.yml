@@ -41,6 +41,7 @@ jobs:
           extra = [
               base + '/answers/',
               base + '/audit/',
+              base + '/audit/report/',
               base + '/audit/self/',
               base + '/audit/case/',
               base + '/audit/sample/',
