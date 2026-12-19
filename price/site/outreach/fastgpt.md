@@ -17,7 +17,7 @@
   免费报告：https://unclekfckfc.github.io/audit/report/
   脱敏样例（公式在页脚）：https://unclekfckfc.github.io/audit/case/
 
-变动只发布次日复核仍成立的条目；没有变动的日子会公开发布为空，方便核对口径。
+价格动得有多快：昨天有 11 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Thinking Machines: Inkling 2 Mini (TEE) +149.0%；DeepSeek: DeepSeek V4.1 Flash 1017 +122.2%；MiniMax: MiniMax M3.1 Flash +100.0%。
 
 对 FastGPT 的用处：知识库场景对上下文价格敏感。同样的数字也有每日 JSON 源（CC BY 4.0，可免费引用）：https://unclekfckfc.github.io/price/site/feed.json。
 报告页本身免费；需要我替团队把账算完并给落地建议时，才有付费的成本体检。

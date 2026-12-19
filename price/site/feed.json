@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19 13:33",
+ "generated_at": "2026-12-19 13:34",
  "source": "OpenRouter public models API",
  "currency": "USD",
  "unit": "per 1,000,000 tokens",
@@ -3056,8 +3056,8 @@
    "id": "qwen/qwen3.6-35b-a3b",
    "name": "Qwen: Qwen3.6 35B A3B",
    "vendor": "qwen",
-   "input_per_mtok_usd": 0.117,
-   "output_per_mtok_usd": 0.878,
+   "input_per_mtok_usd": 0.111,
+   "output_per_mtok_usd": 0.835,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true,

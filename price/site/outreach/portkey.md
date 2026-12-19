@@ -19,9 +19,9 @@ list prices for 477 models.
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-Changes are published only after they still hold the next day, so quiet days are published as empty.
+To show how fast the numbers move: yesterday 11 confirmed changes (only changes that still hold the next day get published). Biggest: Thinking Machines: Inkling 2 Mini (TEE) +149.0%; DeepSeek: DeepSeek V4.1 Flash 1017 +122.2%; MiniMax: MiniMax M3.1 Flash +100.0%.
 
-Useful for Portkey because LLM 网关，客户最常问“换模型能省多少”. If you'd rather answer that question inside your own product,
+Useful for Portkey: "how much would I save on a cheaper model" is the question your users keep asking. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).
 No charge for the report page; I do paid cost audits when a team wants it done for them.
 

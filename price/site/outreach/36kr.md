@@ -11,7 +11,7 @@
 你好，
 
 我维护一个 AI 模型价格库，每天自动抓 477 个模型的挂牌价，变动只发布「次日复核仍成立」的条目，
-避免把源站短时抖动写成「降价」。变动只发布次日复核仍成立的条目；没有变动的日子会公开发布为空，方便核对口径。
+避免把源站短时抖动写成「降价」。价格动得有多快：昨天有 11 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Thinking Machines: Inkling 2 Mini (TEE) +149.0%；DeepSeek: DeepSeek V4.1 Flash 1017 +122.2%；MiniMax: MiniMax M3.1 Flash +100.0%。
 
   变动归档（按日）：https://unclekfckfc.github.io/price/site/changes/
   已复核变动（JSON）：https://unclekfckfc.github.io/price/site/confirmed.json
