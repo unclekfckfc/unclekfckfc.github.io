@@ -73,7 +73,7 @@ def top_moves(conf, k=3):
     """取当日涨跌幅最大的几条，用作邮件里的可核查事实。"""
     rows = []
     for c in conf:
-        ch = c.get('change_pct')
+        ch = c.get('pct', c.get('change_pct'))
         if ch is None:
             continue
         rows.append((abs(ch), c.get('name') or c.get('id', '?'), ch))
@@ -96,6 +96,16 @@ def body(t, n, median, cheapest, conf, day):
         fact_zh = "变动只发布次日复核仍成立的条目；没有变动的日子会公开发布为空，方便核对口径。"
 
     if cat == 'A':
+        reason_en = {
+            'requesty': 'a second-party price source gives your routing comparisons something citable',
+            'martian': 'your pitch is picking the right model, and cost is the axis users understand fastest',
+            'unify': 'showing the price gap is the shortest way to explain what routing buys',
+            'portkey': '"how much would I save on a cheaper model" is the question your users keep asking',
+            'litellm': 'your config already carries a price table, and keeping it current is ongoing work',
+            'helicone': 'cost dashboards need a price source that is updated daily and citable',
+            'langfuse': 'cost attribution is only as good as the price table behind it',
+            'openrouter': 'this is a cross-check of your own public catalog, not a pitch',
+        }.get(slug, 'cost per workload is the question your users keep asking')
         return f"""Subject: A free 30-second cost report your users can run themselves
 
 Hi {name} team,
@@ -111,7 +121,7 @@ list prices for {n} models.
 
 {fact_en}
 
-Useful for {name} because {why}. If you'd rather answer that question inside your own product,
+Useful for {name}: {reason_en}. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: {SITE}/feed.json (CC BY 4.0, free to cite).
 No charge for the report page; I do paid cost audits when a team wants it done for them.
 
