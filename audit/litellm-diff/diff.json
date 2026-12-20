@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-20 01:41",
+ "generated_at": "2026-12-20 14:30",
  "compare_day": "2026-12-20",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -9,10 +9,10 @@
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
   "feed_models": 479,
-  "litellm_entries": 7632,
+  "litellm_entries": 7635,
   "exact_match": 26,
-  "price_agree": 18,
-  "price_mismatch": 8,
+  "price_agree": 19,
+  "price_mismatch": 7,
   "bare_name_only": 236,
   "bare_name_ambiguous": 198,
   "absent_total": 217,
@@ -20,14 +20,6 @@
   "absent_base_models": 90
  },
  "price_mismatch": [
-  {
-   "id": "minimax/minimax-m3.1-flash",
-   "litellm_key": "minimax/MiniMax-M3.1-Flash",
-   "ours_in": 0.075,
-   "ours_out": 0.3,
-   "litellm_in": 0.15,
-   "litellm_out": 0.6
-  },
   {
    "id": "scaledown/summarize",
    "litellm_key": "scaledown/summarize",
