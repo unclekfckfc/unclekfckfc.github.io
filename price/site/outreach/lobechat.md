@@ -3,7 +3,7 @@
 - 为什么找它：客户端模型列表需要价格提示
 - 触达入口：GitHub issue
 - 语言：中文
-- 生成时间：2026-12-20
+- 生成时间：2026-12-21
 
 ```
 主题：LobeChat 的用户常问「换个模型能省多少」，这有个 30 秒出答案的免费工具
@@ -17,7 +17,7 @@
   免费报告：https://unclekfckfc.github.io/audit/report/
   脱敏样例（公式在页脚）：https://unclekfckfc.github.io/audit/case/
 
-价格动得有多快：昨天有 15 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Meta: Muse Glimmer 30B +130.8%；Google: Gemma 4 26B A4B  +70.8%；Qwen: Qwen4 35B A3B -66.7%。
+价格动得有多快：昨天有 10 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：DeepSeek: DeepSeek V4.1 Flash 1214 -77.3%；DeepSeek: DeepSeek Flash Latest -77.3%；MiniMax: MiniMax M3.1 Flash -50.0%。
 
 对 LobeChat 的用处：客户端模型列表需要价格提示。同样的数字也有每日 JSON 源（CC BY 4.0，可免费引用）：https://unclekfckfc.github.io/price/site/feed.json。
 报告页本身免费；需要我替团队把账算完并给落地建议时，才有付费的成本体检。

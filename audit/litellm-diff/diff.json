@@ -1,7 +1,7 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-20 23:48",
- "compare_day": "2026-12-20",
+ "generated_at": "2026-12-21 01:49",
+ "compare_day": "2026-12-21",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
   "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
