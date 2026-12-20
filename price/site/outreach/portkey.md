@@ -19,7 +19,7 @@ list prices for 479 models.
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-To show how fast the numbers move: yesterday 16 confirmed changes (only changes that still hold the next day get published). Biggest: Meta: Muse Glimmer 30B +130.8%; Google: Gemma 4 26B A4B  +70.8%; Qwen: Qwen4 35B A3B -66.7%.
+To show how fast the numbers move: yesterday 15 confirmed changes (only changes that still hold the next day get published). Biggest: Meta: Muse Glimmer 30B +130.8%; Google: Gemma 4 26B A4B  +70.8%; Qwen: Qwen4 35B A3B -66.7%.
 
 Useful for Portkey: "how much would I save on a cheaper model" is the question your users keep asking. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).

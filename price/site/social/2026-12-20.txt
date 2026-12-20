@@ -1,11 +1,11 @@
 === X ===
-2026-12-19 确认调价 16 条（13 降 3 涨）
+2026-12-19 确认调价 15 条（12 降 3 涨）
 Qwen: Qwen4 35B A3B $0.06→$0.02（-66.7%）；OpenAI: gpt-oss-120b $0.09→$0.04（-58.9%）；Z.ai: GLM 5 $1.00→$0.60（-40.0%）
 次日复核过才发，源站短时波动不算。
 https://unclekfckfc.github.io/price/site/changes/
 
 === 即刻 ===
-2026-12-19 确认调价 16 条
+2026-12-19 确认调价 15 条
 
 Qwen: Qwen4 35B A3B $0.06→$0.02（-66.7%）；OpenAI: gpt-oss-120b $0.09→$0.04（-58.9%）；Z.ai: GLM 5 $1.00→$0.60（-40.0%）
 
@@ -14,7 +14,7 @@ Qwen: Qwen4 35B A3B $0.06→$0.02（-66.7%）；OpenAI: gpt-oss-120b $0.09→$0.
 变动归档：https://unclekfckfc.github.io/price/site/changes/
 
 === HN ===
-Confirmed LLM price changes, 2026-12-19 (16 models)
+Confirmed LLM price changes, 2026-12-19 (15 models)
 
 Qwen: Qwen4 35B A3B $0.06→$0.02（-66.7%）；OpenAI: gpt-oss-120b $0.09→$0.04（-58.9%）；Z.ai: GLM 5 $1.00→$0.60（-40.0%）
 

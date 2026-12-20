@@ -17,7 +17,7 @@
   免费报告：https://unclekfckfc.github.io/audit/report/
   脱敏样例（公式在页脚）：https://unclekfckfc.github.io/audit/case/
 
-价格动得有多快：昨天有 16 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Meta: Muse Glimmer 30B +130.8%；Google: Gemma 4 26B A4B  +70.8%；Qwen: Qwen4 35B A3B -66.7%。
+价格动得有多快：昨天有 15 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Meta: Muse Glimmer 30B +130.8%；Google: Gemma 4 26B A4B  +70.8%；Qwen: Qwen4 35B A3B -66.7%。
 
 对 硅基流动 SiliconFlow 的用处：自身有定价，需要第三方口径做竞品对比。同样的数字也有每日 JSON 源（CC BY 4.0，可免费引用）：https://unclekfckfc.github.io/price/site/feed.json。
 报告页本身免费；需要我替团队把账算完并给落地建议时，才有付费的成本体检。
