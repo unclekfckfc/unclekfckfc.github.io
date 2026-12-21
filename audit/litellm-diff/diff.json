@@ -1,25 +1,33 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-21 15:20",
- "compare_day": "2026-12-21",
+ "generated_at": "2026-12-22 03:56",
+ "compare_day": "2026-12-22",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
   "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 480,
-  "litellm_entries": 7635,
+  "feed_models": 487,
+  "litellm_entries": 7640,
   "exact_match": 26,
-  "price_agree": 19,
-  "price_mismatch": 7,
+  "price_agree": 18,
+  "price_mismatch": 8,
   "bare_name_only": 236,
   "bare_name_ambiguous": 198,
-  "absent_total": 218,
-  "absent_openrouter_variants": 128,
-  "absent_base_models": 90
+  "absent_total": 225,
+  "absent_openrouter_variants": 132,
+  "absent_base_models": 93
  },
  "price_mismatch": [
+  {
+   "id": "minimax/minimax-m3.1-flash",
+   "litellm_key": "minimax/MiniMax-M3.1-Flash",
+   "ours_in": 0.075,
+   "ours_out": 0.3,
+   "litellm_in": 0.15,
+   "litellm_out": 0.6
+  },
   {
    "id": "scaledown/summarize",
    "litellm_key": "scaledown/summarize",
@@ -47,8 +55,8 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "litellm_key": "deepseek/deepseek-v4-pro",
-   "ours_in": 0.8882,
-   "ours_out": 1.5082,
+   "ours_in": 0.7961,
+   "ours_out": 1.5652,
    "litellm_in": 1.32,
    "litellm_out": 3.96
   },
@@ -78,6 +86,9 @@
   }
  ],
  "absent_base_models": [
+  "anthropic/claude-opus-5.6",
+  "anthropic/claude-sonnet-5.6",
+  "subquadratic/subq-savant-1.5",
   "prime-intellect/intellect-4",
   "meta/muse-glimmer-1.5",
   "nex-agi/nex-ic",
@@ -187,6 +198,7 @@
   "~google/gemini-carbon-latest",
   "~google/gemini-neon-latest",
   "~moonshotai/kimi-pro-latest",
+  "~moonshotai/kimi-pro-latest:tee",
   "thinkingmachines/inkling-2-mini:tee",
   "google/gemini-4-neon:batch",
   "openai/gpt-6.2-astra-pro:batch",
@@ -200,6 +212,7 @@
   "liquid/lfm-3-1.7b:free",
   "openai/gpt-6.1-terra-pro:batch",
   "openai/gpt-6.1-terra:batch",
+  "moonshotai/kimi-k3.1-pro:tee",
   "moonshotai/kimi-k3.1-pro:batch",
   "deepseek/deepseek-v4.1-flash-1017:tee",
   "deepseek/deepseek-v4.1-flash-1017:batch",
@@ -227,7 +240,9 @@
   "~z-ai/glm-flash-latest:tee",
   "z-ai/glm-5.3-flash:tee",
   "z-ai/glm-5.3-flash:batch",
+  "~z-ai/glm-latest:tee",
   "~z-ai/glm-latest:free",
+  "z-ai/glm-5.3:tee",
   "z-ai/glm-5.3:batch",
   "z-ai/glm-5.3:free",
   "qwen/qwen3.8-27b:tee",

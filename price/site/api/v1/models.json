@@ -1,9 +1,39 @@
 {
- "generated_at": "2026-12-21 15:20",
- "count": 480,
+ "generated_at": "2026-12-22 03:56",
+ "count": 487,
  "currency": "USD",
  "unit": "per_million_tokens",
  "models": [
+  {
+   "id": "anthropic/claude-opus-5.6",
+   "name": "Anthropic: Claude Opus 5.6",
+   "vendor": "anthropic",
+   "input_usd_per_mtok": 4.0,
+   "output_usd_per_mtok": 20.0,
+   "context": 1000000,
+   "modality": "text+image+file->text",
+   "open_weight": false
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.6",
+   "name": "Anthropic: Claude Sonnet 5.6",
+   "vendor": "anthropic",
+   "input_usd_per_mtok": 2.0,
+   "output_usd_per_mtok": 10.0,
+   "context": 1000000,
+   "modality": "text+image+file->text",
+   "open_weight": false
+  },
+  {
+   "id": "subquadratic/subq-savant-1.5",
+   "name": "Subquadratic: SubQ Savant 1.5",
+   "vendor": "subquadratic",
+   "input_usd_per_mtok": 0.05,
+   "output_usd_per_mtok": 0.25,
+   "context": 4194304,
+   "modality": "text+image+file->text",
+   "open_weight": false
+  },
   {
    "id": "prime-intellect/intellect-4",
    "name": "Prime Intellect: INTELLECT-4",
@@ -149,7 +179,7 @@
    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
    "vendor": "deepseek",
    "input_usd_per_mtok": 0.045,
-   "output_usd_per_mtok": 0.191,
+   "output_usd_per_mtok": 0.196,
    "context": 1048576,
    "modality": "text+image->text",
    "open_weight": true
@@ -328,8 +358,18 @@
    "id": "~moonshotai/kimi-pro-latest",
    "name": "MoonshotAI: Kimi Pro Latest",
    "vendor": "moonshotai",
-   "input_usd_per_mtok": 0.207,
-   "output_usd_per_mtok": 8.1,
+   "input_usd_per_mtok": 0.2298,
+   "output_usd_per_mtok": 8.991,
+   "context": 1048576,
+   "modality": "text+image+video->text",
+   "open_weight": false
+  },
+  {
+   "id": "~moonshotai/kimi-pro-latest:tee",
+   "name": "MoonshotAI: Kimi Pro Latest (TEE)",
+   "vendor": "moonshotai",
+   "input_usd_per_mtok": 4.0,
+   "output_usd_per_mtok": 20.0,
    "context": 1048576,
    "modality": "text+image+video->text",
    "open_weight": false
@@ -878,8 +918,18 @@
    "id": "moonshotai/kimi-k3.1-pro",
    "name": "MoonshotAI: Kimi K3.1 Pro",
    "vendor": "moonshotai",
-   "input_usd_per_mtok": 0.207,
-   "output_usd_per_mtok": 8.1,
+   "input_usd_per_mtok": 0.2298,
+   "output_usd_per_mtok": 8.991,
+   "context": 1048576,
+   "modality": "text+image+video->text",
+   "open_weight": true
+  },
+  {
+   "id": "moonshotai/kimi-k3.1-pro:tee",
+   "name": "MoonshotAI: Kimi K3.1 Pro (TEE)",
+   "vendor": "moonshotai",
+   "input_usd_per_mtok": 4.0,
+   "output_usd_per_mtok": 20.0,
    "context": 1048576,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -898,8 +948,8 @@
    "id": "minimax/minimax-m3.1-flash",
    "name": "MiniMax: MiniMax M3.1 Flash",
    "vendor": "minimax",
-   "input_usd_per_mtok": 0.15,
-   "output_usd_per_mtok": 0.6,
+   "input_usd_per_mtok": 0.075,
+   "output_usd_per_mtok": 0.3,
    "context": 1048576,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -1458,8 +1508,8 @@
    "id": "~deepseek/deepseek-pro-latest",
    "name": "DeepSeek: DeepSeek Pro Latest",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 1.32,
-   "output_usd_per_mtok": 3.96,
+   "input_usd_per_mtok": 0.66,
+   "output_usd_per_mtok": 1.98,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": false
@@ -1805,6 +1855,16 @@
    "open_weight": false
   },
   {
+   "id": "~z-ai/glm-latest:tee",
+   "name": "Z.ai: GLM Latest (TEE)",
+   "vendor": "z-ai",
+   "input_usd_per_mtok": 1.8,
+   "output_usd_per_mtok": 5.75,
+   "context": 1048576,
+   "modality": "text->text",
+   "open_weight": false
+  },
+  {
    "id": "~z-ai/glm-latest:free",
    "name": "Z.ai: GLM Latest (free)",
    "vendor": "z-ai",
@@ -1828,8 +1888,18 @@
    "id": "z-ai/glm-5.3",
    "name": "Z.ai: GLM 5.3",
    "vendor": "z-ai",
-   "input_usd_per_mtok": 0.0697,
-   "output_usd_per_mtok": 1.4,
+   "input_usd_per_mtok": 0.0774,
+   "output_usd_per_mtok": 1.554,
+   "context": 1048576,
+   "modality": "text->text",
+   "open_weight": true
+  },
+  {
+   "id": "z-ai/glm-5.3:tee",
+   "name": "Z.ai: GLM 5.3 (TEE)",
+   "vendor": "z-ai",
+   "input_usd_per_mtok": 1.8,
+   "output_usd_per_mtok": 5.75,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -1928,8 +1998,8 @@
    "id": "deepseek/deepseek-v4-pro-0813",
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 1.32,
-   "output_usd_per_mtok": 3.96,
+   "input_usd_per_mtok": 0.66,
+   "output_usd_per_mtok": 1.98,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -2878,8 +2948,8 @@
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.8882,
-   "output_usd_per_mtok": 1.5082,
+   "input_usd_per_mtok": 0.7961,
+   "output_usd_per_mtok": 1.5652,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -2978,8 +3048,8 @@
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Google: Gemma 4 26B A4B ",
    "vendor": "google",
-   "input_usd_per_mtok": 0.075,
-   "output_usd_per_mtok": 0.225,
+   "input_usd_per_mtok": 0.0638,
+   "output_usd_per_mtok": 0.1913,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -3198,8 +3268,8 @@
    "id": "qwen/qwen3.5-9b",
    "name": "Qwen: Qwen3.5-9B",
    "vendor": "qwen",
-   "input_usd_per_mtok": 0.085,
-   "output_usd_per_mtok": 0.125,
+   "input_usd_per_mtok": 0.073,
+   "output_usd_per_mtok": 0.108,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
