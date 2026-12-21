@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-21 01:49",
+ "generated_at": "2026-12-21 15:20",
  "compare_day": "2026-12-21",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -8,26 +8,18 @@
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 479,
+  "feed_models": 480,
   "litellm_entries": 7635,
   "exact_match": 26,
-  "price_agree": 18,
-  "price_mismatch": 8,
+  "price_agree": 19,
+  "price_mismatch": 7,
   "bare_name_only": 236,
   "bare_name_ambiguous": 198,
-  "absent_total": 217,
-  "absent_openrouter_variants": 127,
+  "absent_total": 218,
+  "absent_openrouter_variants": 128,
   "absent_base_models": 90
  },
  "price_mismatch": [
-  {
-   "id": "minimax/minimax-m3.1-flash",
-   "litellm_key": "minimax/MiniMax-M3.1-Flash",
-   "ours_in": 0.075,
-   "ours_out": 0.3,
-   "litellm_in": 0.15,
-   "litellm_out": 0.6
-  },
   {
    "id": "scaledown/summarize",
    "litellm_key": "scaledown/summarize",
@@ -55,7 +47,7 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "litellm_key": "deepseek/deepseek-v4-pro",
-   "ours_in": 0.8812,
+   "ours_in": 0.8882,
    "ours_out": 1.5082,
    "litellm_in": 1.32,
    "litellm_out": 3.96
@@ -203,6 +195,7 @@
   "openai/gpt-6.2-sol:batch",
   "google/gemini-4-hydrogen:batch",
   "google/gemini-4-carbon:batch",
+  "thinkingmachines/inkling-2-small:tee",
   "anthropic/claude-fable-5.2:batch",
   "liquid/lfm-3-1.7b:free",
   "openai/gpt-6.1-terra-pro:batch",

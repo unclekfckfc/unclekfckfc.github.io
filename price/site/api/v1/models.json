@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-21 01:49",
- "count": 479,
+ "generated_at": "2026-12-21 15:20",
+ "count": 480,
  "currency": "USD",
  "unit": "per_million_tokens",
  "models": [
@@ -149,7 +149,7 @@
    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
    "vendor": "deepseek",
    "input_usd_per_mtok": 0.045,
-   "output_usd_per_mtok": 0.2,
+   "output_usd_per_mtok": 0.191,
    "context": 1048576,
    "modality": "text+image->text",
    "open_weight": true
@@ -635,6 +635,16 @@
    "open_weight": true
   },
   {
+   "id": "thinkingmachines/inkling-2-small:tee",
+   "name": "Thinking Machines: Inkling 2 Small (TEE)",
+   "vendor": "thinkingmachines",
+   "input_usd_per_mtok": 0.3,
+   "output_usd_per_mtok": 1.0,
+   "context": 524288,
+   "modality": "text+image->text",
+   "open_weight": true
+  },
+  {
    "id": "anthropic/claude-fable-5.2",
    "name": "Anthropic: Claude Fable 5.2",
    "vendor": "anthropic",
@@ -888,8 +898,8 @@
    "id": "minimax/minimax-m3.1-flash",
    "name": "MiniMax: MiniMax M3.1 Flash",
    "vendor": "minimax",
-   "input_usd_per_mtok": 0.075,
-   "output_usd_per_mtok": 0.3,
+   "input_usd_per_mtok": 0.15,
+   "output_usd_per_mtok": 0.6,
    "context": 1048576,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -1448,8 +1458,8 @@
    "id": "~deepseek/deepseek-pro-latest",
    "name": "DeepSeek: DeepSeek Pro Latest",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.66,
-   "output_usd_per_mtok": 1.98,
+   "input_usd_per_mtok": 1.32,
+   "output_usd_per_mtok": 3.96,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": false
@@ -1558,8 +1568,8 @@
    "id": "deepseek/deepseek-v4.1-flash",
    "name": "DeepSeek: DeepSeek V4.1 Flash",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.05,
-   "output_usd_per_mtok": 0.48,
+   "input_usd_per_mtok": 0.13,
+   "output_usd_per_mtok": 0.59,
    "context": 1048576,
    "modality": "text+image->text",
    "open_weight": true
@@ -1858,8 +1868,8 @@
    "id": "qwen/qwen3.8-27b:tee",
    "name": "Qwen: Qwen3.8 27B (TEE)",
    "vendor": "qwen",
-   "input_usd_per_mtok": 0.075,
-   "output_usd_per_mtok": 1.56,
+   "input_usd_per_mtok": 0.04,
+   "output_usd_per_mtok": 1.25,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -1918,8 +1928,8 @@
    "id": "deepseek/deepseek-v4-pro-0813",
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.66,
-   "output_usd_per_mtok": 1.98,
+   "input_usd_per_mtok": 1.32,
+   "output_usd_per_mtok": 3.96,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -1948,8 +1958,8 @@
    "id": "nvidia/nemotron-3.5-lightning",
    "name": "NVIDIA: Nemotron 3.5 Lightning",
    "vendor": "nvidia",
-   "input_usd_per_mtok": 0.02,
-   "output_usd_per_mtok": 0.096,
+   "input_usd_per_mtok": 0.025,
+   "output_usd_per_mtok": 0.1,
    "context": 262144,
    "modality": "text->text",
    "open_weight": true
@@ -2868,7 +2878,7 @@
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.8812,
+   "input_usd_per_mtok": 0.8882,
    "output_usd_per_mtok": 1.5082,
    "context": 1048576,
    "modality": "text->text",
@@ -2968,8 +2978,8 @@
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Google: Gemma 4 26B A4B ",
    "vendor": "google",
-   "input_usd_per_mtok": 0.0562,
-   "output_usd_per_mtok": 0.1688,
+   "input_usd_per_mtok": 0.075,
+   "output_usd_per_mtok": 0.225,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -3468,8 +3478,8 @@
    "id": "moonshotai/kimi-k2.5",
    "name": "MoonshotAI: Kimi K2.5",
    "vendor": "moonshotai",
-   "input_usd_per_mtok": 0.5,
-   "output_usd_per_mtok": 2.5,
+   "input_usd_per_mtok": 0.6,
+   "output_usd_per_mtok": 3.0,
    "context": 262144,
    "modality": "text+image->text",
    "open_weight": true
@@ -4168,8 +4178,8 @@
    "id": "qwen/qwen3-235b-a22b-2507",
    "name": "Qwen: Qwen3 235B A22B Instruct 2507",
    "vendor": "qwen",
-   "input_usd_per_mtok": 0.09,
-   "output_usd_per_mtok": 0.55,
+   "input_usd_per_mtok": 0.14,
+   "output_usd_per_mtok": 0.8,
    "context": 262144,
    "modality": "text->text",
    "open_weight": true
@@ -4388,8 +4398,8 @@
    "id": "google/gemma-3-4b-it",
    "name": "Google: Gemma 3 4B",
    "vendor": "google",
-   "input_usd_per_mtok": 0.04,
-   "output_usd_per_mtok": 0.05,
+   "input_usd_per_mtok": 0.05,
+   "output_usd_per_mtok": 0.1,
    "context": 131072,
    "modality": "text+image->text",
    "open_weight": true
@@ -4429,7 +4439,7 @@
    "name": "Google: Gemma 3 27B",
    "vendor": "google",
    "input_usd_per_mtok": 0.08,
-   "output_usd_per_mtok": 0.45,
+   "output_usd_per_mtok": 0.16,
    "context": 131072,
    "modality": "text+image->text",
    "open_weight": true

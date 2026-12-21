@@ -14,12 +14,12 @@ The question your users keep asking is "what would this workload cost on a cheap
 I built a small free tool that answers it in one page: monthly input tokens, output tokens,
 current model — out comes nominal cost, retry-adjusted cost, and a 70/30 routed alternative
 with the monthly and annual saving. No signup, runs entirely in the browser, data is today's
-list prices for 479 models.
+list prices for 480 models.
 
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-To show how fast the numbers move: yesterday 10 confirmed changes (only changes that still hold the next day get published). Biggest: DeepSeek: DeepSeek V4.1 Flash 1214 -77.3%; DeepSeek: DeepSeek Flash Latest -77.3%; MiniMax: MiniMax M3.1 Flash -50.0%.
+To show how fast the numbers move: yesterday 8 confirmed changes (only changes that still hold the next day get published). Biggest: DeepSeek: DeepSeek V4.1 Flash 1214 -77.3%; DeepSeek: DeepSeek Flash Latest -77.3%; Z.ai: GLM 5.1 (TEE) +33.0%.
 
 Useful for Langfuse: cost attribution is only as good as the price table behind it. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).

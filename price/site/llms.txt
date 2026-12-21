@@ -1,15 +1,15 @@
 # AI Model Price Index
 
-> 每日自动抓取并公开 479 个 AI 模型的挂牌价格（单源：OpenRouter 公开接口），
+> 每日自动抓取并公开 480 个 AI 模型的挂牌价格（单源：OpenRouter 公开接口），
 > 记录变动，并只发布“次日复核仍成立”的调价。数据以 JSON / RSS 提供，可直接引用。
 
 - 抓取日期（北京时间）：2026-12-21
-- 模型数：479
+- 模型数：480
 - 付费模型输入价中位数：$0.50 / 百万 token
 - 最低输入价：$0.0200 / 百万 token
 
 ## 数据入口
-- [全量快照 JSON](https://unclekfckfc.github.io/price/site/feed.json)：479 条，含 input/output 单价、上下文长度、厂商
+- [全量快照 JSON](https://unclekfckfc.github.io/price/site/feed.json)：480 条，含 input/output 单价、上下文长度、厂商
 - [变动 RSS](https://unclekfckfc.github.io/price/site/feed.xml)：仅含次日复核通过的调价
 - [确认清单](https://unclekfckfc.github.io/price/site/confirmed.json)：当日复核结果（含空结果）
 - [变动归档](https://unclekfckfc.github.io/price/site/changes/)：按日浏览历史
@@ -25,7 +25,7 @@
 - REST：https://unclekfckfc.github.io/price/site/openapi.json
 
 ## 页面
-- [价格总榜](https://unclekfckfc.github.io/price/site/pricing.html)：479 个模型按输入价排序
+- [价格总榜](https://unclekfckfc.github.io/price/site/pricing.html)：480 个模型按输入价排序
 - [新上架](https://unclekfckfc.github.io/price/site/new.html)：近期新增模型
 - [成本计算器](https://unclekfckfc.github.io/price/site/calculator.html)
 - [模型两两对比](https://unclekfckfc.github.io/price/site/static/compare/)：同价位/同厂/同能力对照
@@ -38,11 +38,11 @@
 
 ## 当前最低价的 20 个模型（输入价，美元/百万 token）
 - Qwen: Qwen4 35B A3B（qwen）：$0.0200 /M，输出 $0.1500 /M，上下文 1048576
-- NVIDIA: Nemotron 3.5 Lightning（nvidia）：$0.0200 /M，输出 $0.0960 /M，上下文 262144
 - inclusionAI: Ling 3.0 Flash（inclusionai）：$0.0210 /M，输出 $0.0630 /M，上下文 262144
 - Z.ai: GLM 5.3 Flash (batch)（z-ai）：$0.0230 /M，输出 $0.0680 /M，上下文 1048576
 - OpenAI: gpt-oss-20b (batch)（openai）：$0.0240 /M，输出 $0.1120 /M，上下文 131072
 - Thinking Machines: Inkling 2 Mini（thinkingmachines）：$0.0248 /M，输出 $0.0990 /M，上下文 1048576
+- NVIDIA: Nemotron 3.5 Lightning（nvidia）：$0.0250 /M，输出 $0.1000 /M，上下文 262144
 - Qwen: Qwen4 35B A3B (TEE)（qwen）：$0.0290 /M，输出 $0.1750 /M，上下文 1048576
 - Mistral: Mistral Nemo（mistralai）：$0.0290 /M，输出 $0.0300 /M，上下文 131072
 - OpenAI: gpt-oss-120b (batch)（openai）：$0.0296 /M，输出 $0.1360 /M，上下文 131072
