@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-22 03:56",
+ "generated_at": "2026-12-22 05:43",
  "compare_day": "2026-12-22",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -8,12 +8,12 @@
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 487,
-  "litellm_entries": 7640,
+  "feed_models": 488,
+  "litellm_entries": 7656,
   "exact_match": 26,
   "price_agree": 18,
   "price_mismatch": 8,
-  "bare_name_only": 236,
+  "bare_name_only": 237,
   "bare_name_ambiguous": 198,
   "absent_total": 225,
   "absent_openrouter_variants": 132,
@@ -55,8 +55,8 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "litellm_key": "deepseek/deepseek-v4-pro",
-   "ours_in": 0.7961,
-   "ours_out": 1.5652,
+   "ours_in": 0.7539,
+   "ours_out": 1.5099,
    "litellm_in": 1.32,
    "litellm_out": 3.96
   },

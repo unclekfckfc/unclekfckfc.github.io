@@ -1,9 +1,19 @@
 {
- "generated_at": "2026-12-22 03:56",
- "count": 487,
+ "generated_at": "2026-12-22 05:43",
+ "count": 488,
  "currency": "USD",
  "unit": "per_million_tokens",
  "models": [
+  {
+   "id": "openai/gpt-6.2-cyber",
+   "name": "OpenAI: GPT-6.2 Cyber",
+   "vendor": "openai",
+   "input_usd_per_mtok": 40.0,
+   "output_usd_per_mtok": 200.0,
+   "context": 1050000,
+   "modality": "text->text",
+   "open_weight": false
+  },
   {
    "id": "anthropic/claude-opus-5.6",
    "name": "Anthropic: Claude Opus 5.6",
@@ -2948,8 +2958,8 @@
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.7961,
-   "output_usd_per_mtok": 1.5652,
+   "input_usd_per_mtok": 0.7539,
+   "output_usd_per_mtok": 1.5099,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -4258,8 +4268,8 @@
    "id": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
    "name": "Venice: Uncensored",
    "vendor": "cognitivecomputations",
-   "input_usd_per_mtok": 0.2,
-   "output_usd_per_mtok": 0.9,
+   "input_usd_per_mtok": 0.1,
+   "output_usd_per_mtok": 0.45,
    "context": 128000,
    "modality": "text->text",
    "open_weight": true
