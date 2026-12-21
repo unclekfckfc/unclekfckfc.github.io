@@ -1,0 +1,199 @@
+{
+ "schema": "radar-reads-v1",
+ "date": "20261221",
+ "fetched_at": "2026-12-21T02:22:08Z",
+ "source": "api.github.com/repos/{owner}/{repo} · stargazers_count",
+ "count": 27,
+ "repos": {
+  "ccch1mneyyy/dsh-Go": {
+   "stars": 67387,
+   "forks": 2565,
+   "open_issues": 1899,
+   "pushed_at": "2026-12-20T23:03:46Z",
+   "archived": false
+  },
+  "microsoft/TokenEconomizer": {
+   "stars": 9539,
+   "forks": 697,
+   "open_issues": 37,
+   "pushed_at": "2026-12-18T23:52:36Z",
+   "archived": false
+  },
+  "AienTech/dossier": {
+   "stars": 6235,
+   "forks": 1231,
+   "open_issues": 24,
+   "pushed_at": "2026-12-13T22:17:12Z",
+   "archived": false
+  },
+  "Ebony-Vinyl/dsh-our-free-model": {
+   "stars": 100280,
+   "forks": 2918,
+   "open_issues": 96,
+   "pushed_at": "2026-12-20T13:05:11Z",
+   "archived": false
+  },
+  "jev-chat/jev-chat-jarvis": {
+   "stars": 8700,
+   "forks": 1364,
+   "open_issues": 34,
+   "pushed_at": "2026-11-05T17:34:41Z",
+   "archived": false
+  },
+  "kuafuai/andee": {
+   "stars": 4317,
+   "forks": 298,
+   "open_issues": 24,
+   "pushed_at": "2026-11-28T02:19:47Z",
+   "archived": false
+  },
+  "yetone/magpie": {
+   "stars": 50751,
+   "forks": 4814,
+   "open_issues": 7387,
+   "pushed_at": "2026-12-21T02:17:12Z",
+   "archived": false
+  },
+  "BaaRai/ARTEX": {
+   "stars": 47794,
+   "forks": 17233,
+   "open_issues": 272,
+   "pushed_at": "2026-12-21T01:19:10Z",
+   "archived": false
+  },
+  "walidboulanouar/freefall": {
+   "stars": 36332,
+   "forks": 6172,
+   "open_issues": 2211,
+   "pushed_at": "2026-12-18T07:10:27Z",
+   "archived": false
+  },
+  "Jakeschincariol/replica-skill": {
+   "stars": 12669,
+   "forks": 2307,
+   "open_issues": 61,
+   "pushed_at": "2026-10-03T12:07:53Z",
+   "archived": false
+  },
+  "KKKKhazix/AIHOT": {
+   "stars": 12384,
+   "forks": 2825,
+   "open_issues": 0,
+   "pushed_at": "2026-12-20T18:55:25Z",
+   "archived": false
+  },
+  "wangzan101/Mika": {
+   "stars": 11870,
+   "forks": 2643,
+   "open_issues": 31,
+   "pushed_at": "2026-12-20T18:25:16Z",
+   "archived": false
+  },
+  "mdiri-ai/SoduWork": {
+   "stars": 10436,
+   "forks": 1053,
+   "open_issues": 90,
+   "pushed_at": "2026-12-20T12:47:41Z",
+   "archived": false
+  },
+  "alesha-pro/llm.asm": {
+   "stars": 9227,
+   "forks": 1376,
+   "open_issues": 71,
+   "pushed_at": "2026-12-20T21:36:11Z",
+   "archived": false
+  },
+  "vercel-labs/ui": {
+   "stars": 9178,
+   "forks": 351,
+   "open_issues": 254,
+   "pushed_at": "2026-12-20T02:59:40Z",
+   "archived": false
+  },
+  "HKUDS/Game-Anything": {
+   "stars": 8697,
+   "forks": 838,
+   "open_issues": 12,
+   "pushed_at": "2026-12-20T15:57:22Z",
+   "archived": false
+  },
+  "51bodila/all-uncensored-ai": {
+   "stars": 8265,
+   "forks": 896,
+   "open_issues": 71,
+   "pushed_at": "2026-12-18T20:22:39Z",
+   "archived": false
+  },
+  "n8n-io/nod": {
+   "stars": 7845,
+   "forks": 1165,
+   "open_issues": 475,
+   "pushed_at": "2026-12-21T01:10:40Z",
+   "archived": false
+  },
+  "QingYunA/answer-me-with-html": {
+   "stars": 7057,
+   "forks": 484,
+   "open_issues": 10,
+   "pushed_at": "2026-12-18T08:05:12Z",
+   "archived": false
+  },
+  "jiwoochris/artex-global": {
+   "stars": 6724,
+   "forks": 4784,
+   "open_issues": 21,
+   "pushed_at": "2026-11-19T15:55:08Z",
+   "archived": false
+  },
+  "onehumanbeing/esp32-iphone-agent": {
+   "stars": 6316,
+   "forks": 868,
+   "open_issues": 34,
+   "pushed_at": "2026-12-20T18:59:05Z",
+   "archived": false
+  },
+  "modelflare-ai/AnyModelBot": {
+   "stars": 5406,
+   "forks": 145,
+   "open_issues": 1,
+   "pushed_at": "2026-12-20T07:35:46Z",
+   "archived": false
+  },
+  "pierridotite/mobile-agent-testers": {
+   "stars": 5100,
+   "forks": 625,
+   "open_issues": 11,
+   "pushed_at": "2026-12-20T03:05:04Z",
+   "archived": false
+  },
+  "nano-muse/nanoMuse": {
+   "stars": 4752,
+   "forks": 604,
+   "open_issues": 231,
+   "pushed_at": "2026-12-20T03:22:22Z",
+   "archived": false
+  },
+  "SoMarkAI/OXR": {
+   "stars": 4707,
+   "forks": 331,
+   "open_issues": 33,
+   "pushed_at": "2026-11-06T14:20:38Z",
+   "archived": false
+  },
+  "XinaTian/MROffice": {
+   "stars": 4405,
+   "forks": 207,
+   "open_issues": 2,
+   "pushed_at": "2026-12-20T16:27:28Z",
+   "archived": false
+  },
+  "mw00/project-maya": {
+   "stars": 4323,
+   "forks": 655,
+   "open_issues": 444,
+   "pushed_at": "2026-12-21T00:49:11Z",
+   "archived": false
+  }
+ },
+ "note": "当日当场星数；只覆盖受关注仓库，不是全榜快照。"
+}
