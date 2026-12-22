@@ -3,7 +3,7 @@
 - 为什么找它：做模型路由，需要一个可引用的第二方价格口径来支撑比价页
 - 触达入口：官网表单 / X
 - 语言：英文
-- 生成时间：2026-12-22
+- 生成时间：2026-12-23
 
 ```
 Subject: A free 30-second cost report your users can run themselves
@@ -14,12 +14,12 @@ The question your users keep asking is "what would this workload cost on a cheap
 I built a small free tool that answers it in one page: monthly input tokens, output tokens,
 current model — out comes nominal cost, retry-adjusted cost, and a 70/30 routed alternative
 with the monthly and annual saving. No signup, runs entirely in the browser, data is today's
-list prices for 488 models.
+list prices for 487 models.
 
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-To show how fast the numbers move: yesterday 10 confirmed changes (only changes that still hold the next day get published). Biggest: DeepSeek: DeepSeek V4.1 Flash +160.0%; MiniMax: MiniMax M3.1 Flash +100.0%; DeepSeek: DeepSeek V4 Pro 0813 +100.0%.
+To show how fast the numbers move: yesterday 8 confirmed changes (only changes that still hold the next day get published). Biggest: Z.ai: GLM Flash Latest +161.9%; Z.ai: GLM 5.3 Flash +161.9%; OpenAI: gpt-oss-120b +143.2%.
 
 Useful for Requesty: a second-party price source gives your routing comparisons something citable. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).

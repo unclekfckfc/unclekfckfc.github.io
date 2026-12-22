@@ -1,25 +1,33 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-22 15:37",
- "compare_day": "2026-12-22",
+ "generated_at": "2026-12-23 01:40",
+ "compare_day": "2026-12-23",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
   "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 488,
-  "litellm_entries": 7679,
+  "feed_models": 487,
+  "litellm_entries": 7686,
   "exact_match": 26,
-  "price_agree": 19,
-  "price_mismatch": 7,
-  "bare_name_only": 239,
-  "bare_name_ambiguous": 198,
-  "absent_total": 223,
-  "absent_openrouter_variants": 132,
+  "price_agree": 18,
+  "price_mismatch": 8,
+  "bare_name_only": 237,
+  "bare_name_ambiguous": 197,
+  "absent_total": 224,
+  "absent_openrouter_variants": 133,
   "absent_base_models": 91
  },
  "price_mismatch": [
+  {
+   "id": "minimax/minimax-m3.1-flash",
+   "litellm_key": "minimax/MiniMax-M3.1-Flash",
+   "ours_in": 0.075,
+   "ours_out": 0.3,
+   "litellm_in": 0.15,
+   "litellm_out": 0.6
+  },
   {
    "id": "scaledown/summarize",
    "litellm_key": "scaledown/summarize",
@@ -47,8 +55,8 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "litellm_key": "deepseek/deepseek-v4-pro",
-   "ours_in": 0.8882,
-   "ours_out": 1.5082,
+   "ours_in": 0.8164,
+   "ours_out": 1.5381,
    "litellm_in": 1.32,
    "litellm_out": 3.96
   },
@@ -200,6 +208,7 @@
   "thinkingmachines/inkling-2-small:tee",
   "anthropic/claude-fable-5.2:batch",
   "liquid/lfm-3-1.7b:free",
+  "particle-ai/particle-1:free",
   "openai/gpt-6.1-terra-pro:batch",
   "openai/gpt-6.1-terra:batch",
   "moonshotai/kimi-k3.1-pro:tee",
