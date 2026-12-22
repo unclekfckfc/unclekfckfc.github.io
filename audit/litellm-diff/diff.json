@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-23 01:40",
+ "generated_at": "2026-12-23 03:56",
  "compare_day": "2026-12-23",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -8,16 +8,16 @@
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 487,
-  "litellm_entries": 7686,
+  "feed_models": 488,
+  "litellm_entries": 7692,
   "exact_match": 26,
   "price_agree": 18,
   "price_mismatch": 8,
-  "bare_name_only": 237,
-  "bare_name_ambiguous": 197,
-  "absent_total": 224,
-  "absent_openrouter_variants": 133,
-  "absent_base_models": 91
+  "bare_name_only": 236,
+  "bare_name_ambiguous": 196,
+  "absent_total": 226,
+  "absent_openrouter_variants": 134,
+  "absent_base_models": 92
  },
  "price_mismatch": [
   {
@@ -55,8 +55,8 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "litellm_key": "deepseek/deepseek-v4-pro",
-   "ours_in": 0.8164,
-   "ours_out": 1.5381,
+   "ours_in": 0.764,
+   "ours_out": 1.5028,
    "litellm_in": 1.32,
    "litellm_out": 3.96
   },
@@ -91,6 +91,7 @@
   "meta/muse-glimmer-1.5",
   "nex-agi/nex-ic",
   "juice/juice-1",
+  "scaledown/toolcall-fast",
   "inclusionai/lingsante-3.1-air-vl",
   "inclusionai/ling-3.2-air",
   "upstage/solar-mini-4-5",
@@ -179,10 +180,11 @@
   "google/gemma-2-27b-it"
  ],
  "absent_variants": [
+  "anthropic/claude-opus-5.6:batch",
+  "anthropic/claude-sonnet-5.6:batch",
   "prime-intellect/intellect-4:free",
   "google/gemini-helium:batch",
   "~google/gemini-helium-latest",
-  "scaledown/toolcall-fast:free",
   "deepseek/deepseek-v4.1-flash-1214:tee",
   "deepseek/deepseek-v4.1-flash-1214:batch",
   "openai/gpt-6.3-astra:batch",
