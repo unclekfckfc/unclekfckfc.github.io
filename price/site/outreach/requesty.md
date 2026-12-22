@@ -19,7 +19,7 @@ list prices for 488 models.
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-To show how fast the numbers move: yesterday 6 confirmed changes (only changes that still hold the next day get published). Biggest: DeepSeek: DeepSeek V4.1 Flash +160.0%; Qwen: Qwen3 235B A22B Instruct 2507 +55.6%; Qwen: Qwen3.8 27B (TEE) -46.7%.
+To show how fast the numbers move: yesterday 10 confirmed changes (only changes that still hold the next day get published). Biggest: DeepSeek: DeepSeek V4.1 Flash +160.0%; MiniMax: MiniMax M3.1 Flash +100.0%; DeepSeek: DeepSeek V4 Pro 0813 +100.0%.
 
 Useful for Requesty: a second-party price source gives your routing comparisons something citable. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).

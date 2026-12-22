@@ -6,12 +6,12 @@
 - 生成时间：2026-12-22
 
 ```
-主题：2026-12-22 已复核的 AI 模型调价（6 条）+ 一个可复算的成本样例
+主题：2026-12-22 已复核的 AI 模型调价（10 条）+ 一个可复算的成本样例
 
 你好，
 
 我维护一个 AI 模型价格库，每天自动抓 488 个模型的挂牌价，变动只发布「次日复核仍成立」的条目，
-避免把源站短时抖动写成「降价」。价格动得有多快：昨天有 6 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：DeepSeek: DeepSeek V4.1 Flash +160.0%；Qwen: Qwen3 235B A22B Instruct 2507 +55.6%；Qwen: Qwen3.8 27B (TEE) -46.7%。
+避免把源站短时抖动写成「降价」。价格动得有多快：昨天有 10 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：DeepSeek: DeepSeek V4.1 Flash +160.0%；MiniMax: MiniMax M3.1 Flash +100.0%；DeepSeek: DeepSeek V4 Pro 0813 +100.0%。
 
   变动归档（按日）：https://unclekfckfc.github.io/price/site/changes/
   已复核变动（JSON）：https://unclekfckfc.github.io/price/site/confirmed.json

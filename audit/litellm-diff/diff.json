@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-22 05:43",
+ "generated_at": "2026-12-22 15:37",
  "compare_day": "2026-12-22",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -9,25 +9,17 @@
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
   "feed_models": 488,
-  "litellm_entries": 7656,
+  "litellm_entries": 7679,
   "exact_match": 26,
-  "price_agree": 18,
-  "price_mismatch": 8,
-  "bare_name_only": 237,
+  "price_agree": 19,
+  "price_mismatch": 7,
+  "bare_name_only": 239,
   "bare_name_ambiguous": 198,
-  "absent_total": 225,
+  "absent_total": 223,
   "absent_openrouter_variants": 132,
-  "absent_base_models": 93
+  "absent_base_models": 91
  },
  "price_mismatch": [
-  {
-   "id": "minimax/minimax-m3.1-flash",
-   "litellm_key": "minimax/MiniMax-M3.1-Flash",
-   "ours_in": 0.075,
-   "ours_out": 0.3,
-   "litellm_in": 0.15,
-   "litellm_out": 0.6
-  },
   {
    "id": "scaledown/summarize",
    "litellm_key": "scaledown/summarize",
@@ -55,8 +47,8 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "litellm_key": "deepseek/deepseek-v4-pro",
-   "ours_in": 0.7539,
-   "ours_out": 1.5099,
+   "ours_in": 0.8882,
+   "ours_out": 1.5082,
    "litellm_in": 1.32,
    "litellm_out": 3.96
   },
@@ -86,8 +78,6 @@
   }
  ],
  "absent_base_models": [
-  "anthropic/claude-opus-5.6",
-  "anthropic/claude-sonnet-5.6",
   "subquadratic/subq-savant-1.5",
   "prime-intellect/intellect-4",
   "meta/muse-glimmer-1.5",

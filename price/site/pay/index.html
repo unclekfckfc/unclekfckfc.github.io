@@ -7,7 +7,7 @@
 </head><body style="background:#0B0F14;color:#E6EDF7;font:15px/1.75 system-ui,-apple-system,Segoe UI,sans-serif;max-width:900px;margin:0 auto;padding:40px 20px">
 <p><a style="color:#5AB0FF;text-decoration:none" href="/price/site/">← 返回价格库</a></p>
 <h1>付款</h1>
-<p>价格是公开的，不用谈。数据每天 2026-12-22 05:43 更新，当前 488 个模型。三档都是固定金额，付款前可以先要样例。</p>
+<p>价格是公开的，不用谈。数据每天 2026-12-22 15:37 更新，当前 488 个模型。三档都是固定金额，付款前可以先要样例。</p>
 <div style="background:#121821;border:1px solid #1E2733;border-radius:10px;padding:16px 18px;margin:12px 0">
 <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
 <strong style="font-size:17px">数据授权</strong>
@@ -66,5 +66,4 @@ fetch('https://br-witty-goat-8c4caec3.supabase.aidap-global.cn-beijing.volces.co
 headers:{'apikey':'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Authorization':'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZS1wbGF0Zm9ybSIsInJvbGUiOiJhbm9uIiwiZXhwIjozNjk0ODc3MjEwfQ.oe0fUebJkvBX1nOaOOt6ZWmZmLVj-rEMd-1LXttsjuA','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
 .then(function(x){m.textContent=x.ok?'已记录，有涨价第一个告诉你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
-.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script><div data-bill-link="1" style="max-width:1080px;margin:0 auto;padding:14px 20px 26px;border-top:1px solid #1C2533;color:#8A99AC;font-size:13px;line-height:1.7">算清你的 AI 月账单：<a href="https://unclekfckfc.github.io/bill/" style="color:#7DD3FC">AI 月账单计算器 →</a>（选模型、填月用量，看含重试的真实成本与更便宜的替代）</div>
-</body></html>
+.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script></body></html>
