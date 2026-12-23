@@ -3,21 +3,21 @@
 - 为什么找它：客户端模型列表需要价格提示
 - 触达入口：GitHub issue
 - 语言：中文
-- 生成时间：2026-12-23
+- 生成时间：2026-12-24
 
 ```
 主题：LobeChat 的用户常问「换个模型能省多少」，这有个 30 秒出答案的免费工具
 
 你好，
 
-我维护一个 AI 模型价格库（488 个模型挂牌价，每日抓取、次日复核后发布），并做了一个免费的自助成本报告页：
+我维护一个 AI 模型价格库（489 个模型挂牌价，每日抓取、次日复核后发布），并做了一个免费的自助成本报告页：
 填月输入 token、月输出 token、当前模型三个数，直接出名义成本、含重试成本、分层路由替代方案，
 以及每月/每年能省多少。不用注册，全程在浏览器本地计算，数据是当日真实挂牌价。
 
   免费报告：https://unclekfckfc.github.io/audit/report/
   脱敏样例（公式在页脚）：https://unclekfckfc.github.io/audit/case/
 
-价格动得有多快：昨天有 4 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：OpenAI: gpt-oss-120b +143.2%；Venice: Uncensored -50.0%；Google: Gemma 3 4B -20.0%。
+价格动得有多快：昨天有 6 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Thinking Machines: Inkling 2 Mini +141.9%；Qwen: Qwen3.5-35B-A3B +130.8%；Z.ai: GLM Flash Latest -31.8%。
 
 对 LobeChat 的用处：客户端模型列表需要价格提示。同样的数字也有每日 JSON 源（CC BY 4.0，可免费引用）：https://unclekfckfc.github.io/price/site/feed.json。
 报告页本身免费；需要我替团队把账算完并给落地建议时，才有付费的成本体检。
