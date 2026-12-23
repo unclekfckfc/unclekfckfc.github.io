@@ -6,12 +6,12 @@
 - 生成时间：2026-12-23
 
 ```
-主题：2026-12-23 已复核的 AI 模型调价（8 条）+ 一个可复算的成本样例
+主题：2026-12-23 已复核的 AI 模型调价（4 条）+ 一个可复算的成本样例
 
 你好，
 
 我维护一个 AI 模型价格库，每天自动抓 488 个模型的挂牌价，变动只发布「次日复核仍成立」的条目，
-避免把源站短时抖动写成「降价」。价格动得有多快：昨天有 8 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Z.ai: GLM Flash Latest +161.9%；Z.ai: GLM 5.3 Flash +161.9%；OpenAI: gpt-oss-120b +143.2%。
+避免把源站短时抖动写成「降价」。价格动得有多快：昨天有 4 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：OpenAI: gpt-oss-120b +143.2%；Venice: Uncensored -50.0%；Google: Gemma 3 4B -20.0%。
 
   变动归档（按日）：https://unclekfckfc.github.io/price/site/changes/
   已复核变动（JSON）：https://unclekfckfc.github.io/price/site/confirmed.json

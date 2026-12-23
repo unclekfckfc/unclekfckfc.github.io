@@ -19,7 +19,7 @@ list prices for 488 models.
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-To show how fast the numbers move: yesterday 8 confirmed changes (only changes that still hold the next day get published). Biggest: Z.ai: GLM Flash Latest +161.9%; Z.ai: GLM 5.3 Flash +161.9%; OpenAI: gpt-oss-120b +143.2%.
+To show how fast the numbers move: yesterday 4 confirmed changes (only changes that still hold the next day get published). Biggest: OpenAI: gpt-oss-120b +143.2%; Venice: Uncensored -50.0%; Google: Gemma 3 4B -20.0%.
 
 Useful for OpenRouter: this is a cross-check of your own public catalog, not a pitch. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).

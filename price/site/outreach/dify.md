@@ -17,7 +17,7 @@
   免费报告：https://unclekfckfc.github.io/audit/report/
   脱敏样例（公式在页脚）：https://unclekfckfc.github.io/audit/case/
 
-价格动得有多快：昨天有 8 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Z.ai: GLM Flash Latest +161.9%；Z.ai: GLM 5.3 Flash +161.9%；OpenAI: gpt-oss-120b +143.2%。
+价格动得有多快：昨天有 4 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：OpenAI: gpt-oss-120b +143.2%；Venice: Uncensored -50.0%；Google: Gemma 3 4B -20.0%。
 
 对 Dify 的用处：应用编排里要选模型，用户天天问价格。同样的数字也有每日 JSON 源（CC BY 4.0，可免费引用）：https://unclekfckfc.github.io/price/site/feed.json。
 报告页本身免费；需要我替团队把账算完并给落地建议时，才有付费的成本体检。
