@@ -1,0 +1,68 @@
+{
+ "schema": "radar-verdict-v1",
+ "issue": "20261224",
+ "baseline_at": "2026-12-24T02:21:06Z",
+ "top_n": 20,
+ "horizon_days": 7,
+ "rules": {
+  "daily": "stars / max(1, days since created_at)",
+  "pace": "delta >= max(50, round(0.65 * daily * 7))",
+  "halve": "delta < max(50, round(0.5 * daily * 7))",
+  "remain": "rank <= 20 in the due-date snapshot",
+  "dropout": "rank > 20 or missing in the due-date snapshot",
+  "delta": "stars_at_due - baseline_stars",
+  "settle": "读 due_at 当日 reads/<YYYYMMDD>.json 的 stars；缺当日读数时取运行日快照并标 late=true，window_days 记录实际窗口，不按 7 天口径冒充"
+ },
+ "judgments": [
+  {
+   "id": "20261221-1",
+   "type": "pace",
+   "repo": "ccch1mneyyy/dsh-Go",
+   "baseline_stars": 67387,
+   "issued_at": "2026-12-21T02:21:28Z",
+   "due_at": "2026-12-28",
+   "horizon_days": 7,
+   "target_delta": 5379,
+   "check": "delta >= 5379"
+  },
+  {
+   "id": "20261221-2",
+   "type": "remain",
+   "repo": "microsoft/TokenEconomizer",
+   "baseline_stars": 9539,
+   "issued_at": "2026-12-21T02:21:28Z",
+   "due_at": "2026-12-28",
+   "horizon_days": 7,
+   "check": "rank <= 20"
+  },
+  {
+   "id": "20261221-3",
+   "type": "dropout",
+   "repo": "AienTech/dossier",
+   "baseline_stars": 6235,
+   "issued_at": "2026-12-21T02:21:28Z",
+   "due_at": "2026-12-28",
+   "horizon_days": 7,
+   "check": "rank > 20 or absent"
+  },
+  {
+   "id": "20261221-4",
+   "type": "halve",
+   "repo": "Ebony-Vinyl/dsh-our-free-model",
+   "baseline_stars": 100280,
+   "issued_at": "2026-12-21T02:21:28Z",
+   "due_at": "2026-12-28",
+   "horizon_days": 7,
+   "target_delta": 3988,
+   "check": "delta < 3988"
+  }
+ ],
+ "results": [],
+ "results_note": "本期没有新结算，results 为空——本期是加更，判断沿用上期、核对窗口未开。上期结算的判定结果在 radar/ledger/20261221.json 的 results 数组里，累计成绩在 radar/history.html。",
+ "reads_source": "https://api.github.com/repos/{owner}/{repo} · stargazers_count",
+ "reads_published": "radar/reads/<YYYYMMDD>.json",
+ "reads_note": "read_source=due_read 的条，reads_file 指向已公开的当日读数文件，打开即可对 stars_judged；read_source=snapshot_at_run 的条没有当日文件（GitHub 不提供历史星数，缺的那天补不回来），reads_file 留空——这类条的 stars_judged 可在当期 radar/board.html 的同名行核对（同一份快照的数），别把运行日快照当成到期日读数。本期若一条 due_read 都没有，radar/reads/ 下就暂时没有文件——那不是链接坏了，是真的没有当日读数。",
+ "verify": "取 due_at 当日 reads/<YYYYMMDD>.json（缺则用 due_at 之后首个运行日的快照）里的 stars，减去 baseline_stars 得 delta_window，再逐条比对 judgments 的 check；results 里已写的 verdict / stars_judged / window_days 可被同样步骤复算。",
+ "judgments_sha256": "e6f83c6269a4c2bf4bc8ce59c3cff844c329a66c0b8ee73afc09c965727a0189",
+ "results_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+}
