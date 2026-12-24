@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-25 02:12",
+ "generated_at": "2026-12-25 03:34",
  "source": "OpenRouter public models API",
  "currency": "USD",
  "unit": "per 1,000,000 tokens",
- "count": 488,
+ "count": 489,
  "models": [
   {
    "id": "tencent/hy4.1-flash",
@@ -202,6 +202,17 @@
    "modality": "text+image->text",
    "open_weight": false,
    "created": 1797368414
+  },
+  {
+   "id": "scaledown/toolcall-fast",
+   "name": "ScaleDown: Toolcall Fast",
+   "vendor": "scaledown",
+   "input_per_mtok_usd": 0.04,
+   "output_per_mtok_usd": 0.0,
+   "context": 100000,
+   "modality": "text->text",
+   "open_weight": false,
+   "created": 1797356898
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1214",
@@ -3386,8 +3397,8 @@
    "id": "google/gemma-4-26b-a4b-it",
    "name": "Google: Gemma 4 26B A4B ",
    "vendor": "google",
-   "input_per_mtok_usd": 0.075,
-   "output_per_mtok_usd": 0.225,
+   "input_per_mtok_usd": 0.0638,
+   "output_per_mtok_usd": 0.1913,
    "context": 262144,
    "modality": "text+image+video->text",
    "open_weight": true,
