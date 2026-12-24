@@ -42,7 +42,7 @@ FOOT = ('<div data-foot="sub" style="margin:34px 0 0;padding-top:14px;border-top
         f' · <a style="color:#5AB0FF;text-decoration:none" href="{PREFIX}/stats/">访问数据</a></div>')
 
 SUB = """<div data-sub="form" style="margin:26px 0 0;padding:16px 18px;border:1px solid #1E2733;border-radius:10px;background:#0E141C">
-<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">价格真变了才发一封，多数日子没有；也可以只订阅 RSS，不用留邮箱</div>
+<div style="color:#C9D6E5;font-size:14px;margin-bottom:10px">价格真变了才发一封，多数日子没有；也可以 <a href="__FEED__">订阅 RSS</a>，不用留邮箱</div>
 <form id="subf" style="display:flex;gap:8px;flex-wrap:wrap;margin:0">
 <input id="sube" type="email" required placeholder="you@example.com" style="flex:1 1 220px;padding:9px 12px;border-radius:8px;border:1px solid #2A3A4E;background:#0A0F16;color:#E6EDF6;font-size:14px">
 <button type="submit" style="padding:9px 16px;border-radius:8px;border:0;background:#2563EB;color:#fff;font-size:14px;cursor:pointer">免费收提醒</button>
@@ -57,8 +57,8 @@ var r='';try{var q=(new URLSearchParams(location.search).get('src')||'').slice(0
 fetch('__BASE__/rest/v1/subscribers',{method:'POST',keepalive:true,
 headers:{'apikey':'__KEY__','Authorization':'Bearer __KEY__','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
-.then(function(x){m.textContent=x.ok?'已记录，有涨价第一个告诉你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
-.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script>""".replace('__BASE__', BASE).replace('__KEY__', KEY)
+.then(function(x){m.textContent=x.ok?'已记录，通道开通后按名单通知你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
+.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script>""".replace('__BASE__', BASE).replace('__KEY__', KEY).replace('__FEED__', PREFIX + '/feed.xml')
 
 SHARE = """<script data-share="calc">(function(){
 var q=new URLSearchParams(location.search);
