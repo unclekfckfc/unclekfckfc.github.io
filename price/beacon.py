@@ -58,8 +58,7 @@ fetch('__BASE__/rest/v1/subscribers',{method:'POST',keepalive:true,
 headers:{'apikey':'__KEY__','Authorization':'Bearer __KEY__','Content-Type':'application/json','Prefer':'return=minimal'},
 body:JSON.stringify({email:v,path:location.pathname,ref:r,ua:(navigator.userAgent||'').slice(0,120)})})
 .then(function(x){m.textContent=x.ok?'已记录，有涨价第一个告诉你':(x.status===409?'这个邮箱已经订过了':'提交失败，稍后再试');if(x.ok)i.value='';})
-.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script>
-"".replace('__BASE__', BASE).replace('__KEY__', KEY)
+.catch(function(){m.textContent='网络错误，稍后再试';});});})();</script>""".replace('__BASE__', BASE).replace('__KEY__', KEY)
 
 SHARE = """<script data-share="calc">(function(){
 var q=new URLSearchParams(location.search);
