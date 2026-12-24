@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-24 15:29",
- "count": 490,
+ "generated_at": "2026-12-25 01:26",
+ "count": 489,
  "currency": "USD",
  "unit": "per_million_tokens",
  "models": [
@@ -218,8 +218,8 @@
    "id": "deepseek/deepseek-v4.1-flash-1214:batch",
    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.035,
-   "output_usd_per_mtok": 0.133,
+   "input_usd_per_mtok": 0.024,
+   "output_usd_per_mtok": 0.091,
    "context": 1048576,
    "modality": "text+image->text",
    "open_weight": true
@@ -368,8 +368,8 @@
    "id": "amazon/ergo-1.0:batch",
    "name": "Amazon Ergo (batch)",
    "vendor": "amazon",
-   "input_usd_per_mtok": 0.5,
-   "output_usd_per_mtok": 1.33,
+   "input_usd_per_mtok": 0.485,
+   "output_usd_per_mtok": 1.466,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -1008,8 +1008,8 @@
    "id": "minimax/minimax-m3.1-flash",
    "name": "MiniMax: MiniMax M3.1 Flash",
    "vendor": "minimax",
-   "input_usd_per_mtok": 0.15,
-   "output_usd_per_mtok": 0.6,
+   "input_usd_per_mtok": 0.075,
+   "output_usd_per_mtok": 0.3,
    "context": 1048576,
    "modality": "text+image+video->text",
    "open_weight": true
@@ -1568,8 +1568,8 @@
    "id": "~deepseek/deepseek-pro-latest",
    "name": "DeepSeek: DeepSeek Pro Latest",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 1.32,
-   "output_usd_per_mtok": 3.96,
+   "input_usd_per_mtok": 0.66,
+   "output_usd_per_mtok": 1.98,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": false
@@ -2058,8 +2058,8 @@
    "id": "deepseek/deepseek-v4-pro-0813",
    "name": "DeepSeek: DeepSeek V4 Pro 0813",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 1.32,
-   "output_usd_per_mtok": 3.96,
+   "input_usd_per_mtok": 0.66,
+   "output_usd_per_mtok": 1.98,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -2182,16 +2182,6 @@
    "output_usd_per_mtok": 0.144,
    "context": 1048576,
    "modality": "text->text",
-   "open_weight": true
-  },
-  {
-   "id": "thinkingmachines/inkling-small",
-   "name": "Thinking Machines: Inkling Small",
-   "vendor": "thinkingmachines",
-   "input_usd_per_mtok": 0.45,
-   "output_usd_per_mtok": 1.2,
-   "context": 524288,
-   "modality": "text+image+audio->text",
    "open_weight": true
   },
   {
@@ -2998,8 +2988,8 @@
    "id": "deepseek/deepseek-v4-pro",
    "name": "DeepSeek: DeepSeek V4 Pro 0423",
    "vendor": "deepseek",
-   "input_usd_per_mtok": 0.89,
-   "output_usd_per_mtok": 1.5016,
+   "input_usd_per_mtok": 0.8789,
+   "output_usd_per_mtok": 1.5146,
    "context": 1048576,
    "modality": "text->text",
    "open_weight": true
@@ -4808,8 +4798,8 @@
    "id": "meta-llama/llama-3.1-8b-instruct",
    "name": "Meta: Llama 3.1 8B Instruct",
    "vendor": "meta-llama",
-   "input_usd_per_mtok": 0.05,
-   "output_usd_per_mtok": 0.08,
+   "input_usd_per_mtok": 0.02,
+   "output_usd_per_mtok": 0.04,
    "context": 131072,
    "modality": "text->text",
    "open_weight": true

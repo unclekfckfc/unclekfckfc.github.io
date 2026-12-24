@@ -3,15 +3,15 @@
 - 为什么找它：技术选型类选题需要横向价格数据
 - 触达入口：官网
 - 语言：中文
-- 生成时间：2026-12-24
+- 生成时间：2026-12-25
 
 ```
-主题：2026-12-24 已复核的 AI 模型调价（4 条）+ 一个可复算的成本样例
+主题：2026-12-25 已复核的 AI 模型调价（12 条）+ 一个可复算的成本样例
 
 你好，
 
-我维护一个 AI 模型价格库，每天自动抓 490 个模型的挂牌价，变动只发布「次日复核仍成立」的条目，
-避免把源站短时抖动写成「降价」。价格动得有多快：昨天有 4 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：Z.ai: GLM Flash Latest -31.8%；Z.ai: GLM 5.3 Flash -31.8%；Qwen: Qwen3 Next 80B A3B Instruct -10.0%。
+我维护一个 AI 模型价格库，每天自动抓 489 个模型的挂牌价，变动只发布「次日复核仍成立」的条目，
+避免把源站短时抖动写成「降价」。价格动得有多快：昨天有 12 条通过次日复核的调价（只有第二天仍成立的才发布）。幅度最大：MoonshotAI: Kimi Pro Latest -78.7%；MoonshotAI: Kimi K3.1 Pro -78.7%；DeepSeek: DeepSeek V4.1 Flash 1214 (TEE) -61.8%。
 
   变动归档（按日）：https://unclekfckfc.github.io/price/site/changes/
   已复核变动（JSON）：https://unclekfckfc.github.io/price/site/confirmed.json
