@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-25 01:59",
+ "generated_at": "2026-12-25 02:12",
  "compare_day": "2026-12-25",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -8,16 +8,16 @@
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 489,
+  "feed_models": 488,
   "litellm_entries": 7774,
   "exact_match": 26,
   "price_agree": 17,
   "price_mismatch": 9,
   "bare_name_only": 236,
   "bare_name_ambiguous": 195,
-  "absent_total": 227,
+  "absent_total": 226,
   "absent_openrouter_variants": 135,
-  "absent_base_models": 92
+  "absent_base_models": 91
  },
  "price_mismatch": [
   {
@@ -100,7 +100,6 @@
   "meta/muse-glimmer-1.5",
   "nex-agi/nex-ic",
   "juice/juice-1",
-  "scaledown/toolcall-fast",
   "inclusionai/lingsante-3.1-air-vl",
   "inclusionai/ling-3.2-air",
   "upstage/solar-mini-4-5",

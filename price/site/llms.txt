@@ -1,15 +1,15 @@
 # AI Model Price Index
 
-> 每日自动抓取并公开 489 个 AI 模型的挂牌价格（单源：OpenRouter 公开接口），
+> 每日自动抓取并公开 488 个 AI 模型的挂牌价格（单源：OpenRouter 公开接口），
 > 记录变动，并只发布“次日复核仍成立”的调价。数据以 JSON / RSS 提供，可直接引用。
 
 - 抓取日期（北京时间）：2026-12-25
-- 模型数：489
+- 模型数：488
 - 付费模型输入价中位数：$0.50 / 百万 token
 - 最低输入价：$0.0200 / 百万 token
 
 ## 数据入口
-- [全量快照 JSON](https://unclekfckfc.github.io/price/site/feed.json)：489 条，含 input/output 单价、上下文长度、厂商
+- [全量快照 JSON](https://unclekfckfc.github.io/price/site/feed.json)：488 条，含 input/output 单价、上下文长度、厂商
 - [变动 RSS](https://unclekfckfc.github.io/price/site/feed.xml)：仅含次日复核通过的调价
 - [确认清单](https://unclekfckfc.github.io/price/site/confirmed.json)：当日复核结果（含空结果）
 - [变动归档](https://unclekfckfc.github.io/price/site/changes/)：按日浏览历史
@@ -25,7 +25,7 @@
 - REST：https://unclekfckfc.github.io/price/site/openapi.json
 
 ## 页面
-- [价格总榜](https://unclekfckfc.github.io/price/site/pricing.html)：489 个模型按输入价排序
+- [价格总榜](https://unclekfckfc.github.io/price/site/pricing.html)：488 个模型按输入价排序
 - [新上架](https://unclekfckfc.github.io/price/site/new.html)：近期新增模型
 - [成本计算器](https://unclekfckfc.github.io/price/site/calculator.html)
 - [模型两两对比](https://unclekfckfc.github.io/price/site/static/compare/)：同价位/同厂/同能力对照

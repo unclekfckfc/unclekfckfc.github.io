@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-25 01:59",
- "count": 489,
+ "generated_at": "2026-12-25 02:12",
+ "count": 488,
  "currency": "USD",
  "unit": "per_million_tokens",
  "models": [
@@ -182,16 +182,6 @@
    "output_usd_per_mtok": 22.0,
    "context": 32000,
    "modality": "text+image->text",
-   "open_weight": false
-  },
-  {
-   "id": "scaledown/toolcall-fast",
-   "name": "ScaleDown: Toolcall Fast",
-   "vendor": "scaledown",
-   "input_usd_per_mtok": 0.04,
-   "output_usd_per_mtok": 0.0,
-   "context": 100000,
-   "modality": "text->text",
    "open_weight": false
   },
   {

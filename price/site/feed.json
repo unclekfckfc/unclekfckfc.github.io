@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-25 01:59",
+ "generated_at": "2026-12-25 02:12",
  "source": "OpenRouter public models API",
  "currency": "USD",
  "unit": "per 1,000,000 tokens",
- "count": 489,
+ "count": 488,
  "models": [
   {
    "id": "tencent/hy4.1-flash",
@@ -202,17 +202,6 @@
    "modality": "text+image->text",
    "open_weight": false,
    "created": 1797368414
-  },
-  {
-   "id": "scaledown/toolcall-fast",
-   "name": "ScaleDown: Toolcall Fast",
-   "vendor": "scaledown",
-   "input_per_mtok_usd": 0.04,
-   "output_per_mtok_usd": 0.0,
-   "context": 100000,
-   "modality": "text->text",
-   "open_weight": false,
-   "created": 1797356898
   },
   {
    "id": "deepseek/deepseek-v4.1-flash-1214",
