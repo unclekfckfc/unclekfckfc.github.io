@@ -42,9 +42,9 @@
 - DeepSeek: DeepSeek Flash Latest（deepseek）：$0.0200 /M，输出 $0.1000 /M，上下文 1048576
 - Meta: Llama 3.1 8B Instruct（meta-llama）：$0.0200 /M，输出 $0.0400 /M，上下文 131072
 - Z.ai: GLM 5.3 Flash (batch)（z-ai）：$0.0230 /M，输出 $0.0680 /M，上下文 1048576
-- DeepSeek: DeepSeek V4.1 Flash 1214 (batch)（deepseek）：$0.0240 /M，输出 $0.0910 /M，上下文 1048576
 - OpenAI: gpt-oss-20b (batch)（openai）：$0.0240 /M，输出 $0.1120 /M，上下文 131072
 - Thinking Machines: Inkling 2 Mini（thinkingmachines）：$0.0248 /M，输出 $0.0990 /M，上下文 1048576
+- DeepSeek: DeepSeek V4.1 Flash 1214 (batch)（deepseek）：$0.0250 /M，输出 $0.1500 /M，上下文 1048576
 - NVIDIA: Nemotron 3.5 Lightning（nvidia）：$0.0250 /M，输出 $0.1000 /M，上下文 262144
 - Qwen: Qwen4 35B A3B (TEE)（qwen）：$0.0290 /M，输出 $0.1750 /M，上下文 1048576
 - Mistral: Mistral Nemo（mistralai）：$0.0290 /M，输出 $0.0300 /M，上下文 131072
