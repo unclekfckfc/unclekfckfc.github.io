@@ -85,11 +85,11 @@ def card(name, price, per, env, bullets, slug):
 
 CTA_MARK = 'data-cta="sub"'
 CTA = ('<div data-cta="sub" style="margin:16px 0 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+       '<a href="{base}/subscribe/" style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 16px;border-radius:8px;'
+       'text-decoration:none;font-size:14px">免费收价格变动提醒</a>'
        '<a href="https://raw.githubusercontent.com/unclekfckfc/ai-model-prices/main/data/models.csv" '
-       'style="display:inline-block;background:#1F6FEB;color:#fff;padding:10px 16px;border-radius:8px;'
-       'text-decoration:none;font-size:14px">免费下载 CSV</a>'
-       '<a href="{base}/subscribe/" style="display:inline-block;border:1px solid #2B3A4D;color:#E6EDF7;'
-       'padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px">订阅每日变更 ¥68/月</a>'
+       'style="display:inline-block;border:1px solid #2B3A4D;color:#E6EDF7;'
+       'padding:10px 16px;border-radius:8px;text-decoration:none;font-size:14px">免费下载 CSV</a>'
        '<span style="font-size:13px;color:#8A99AC">变更只在次日复核通过后发布，不把小时级抖动当调价。</span>'
        '</div>')
 
@@ -117,27 +117,29 @@ def build_subscribe():
     page = f"""<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>订阅 AI 模型价格表 · 免费 CSV / ¥68 每月变更摘要</title>
-<meta name="description" content="{count} 个 AI 模型的每日挂牌价，免费 CSV 直接下载；¥68/月 订阅含变更摘要与定制导出。变更只在次日复核通过后发布。">
+<title>AI 模型价格表 · 免费价格提醒与 CSV</title>
+<meta name="description" content="{count} 个 AI 模型的每日挂牌价，免费 CSV / JSON 直接下载；留邮箱免费接收价格变动提醒，¥68/月 变更摘要为可选升级。变更只在次日复核通过后发布。">
 <link rel="canonical" href="{SITE}/subscribe/">
 </head><body style="{DARK}">
 <p><a style="{A}" href="{BASE}/">← 返回价格库</a></p>
-<h1>先免费拿，再决定要不要订阅</h1>
+<h1>先免费拿，需要再升级</h1>
 {SUB_BLOCK}
-<p>{count} 个模型，单位是每百万 token 的美元价，每天重新抓取。下面两条路都不用注册。</p>
+<p>{count} 个模型，单位是每百万 token 的美元价，每天重新抓取。下面都不用注册。</p>
 
 <div style="{CARD}">
 <strong style="font-size:17px">一、免费</strong>
 <ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
+<li>留邮箱：哪家涨价、哪家降价，及时通知你（见上方表单）</li>
 <li>全量 CSV / JSON，链接固定不变，可以直接写进脚本</li>
 <li>每天更新，变动记录公开可查</li>
 </ul>
 <a style="{BTN}" href="{csv_url}">下载 CSV</a>
 <a style="margin-left:12px;font-size:13px;{A}" href="{BASE}/api/v1/models.json">或取 JSON</a>
+<p style="margin:6px 0 0;color:#8A99AC;font-size:12px">邮件提醒通道准备中；先留邮箱，开通后按名单通知，不发广告。</p>
 </div>
 
 <div style="{CARD}">
-<strong style="font-size:17px">二、¥68/月 订阅</strong>
+<strong style="font-size:17px">二、¥68/月 升级（可选）</strong>
 <ul style="margin:10px 0 12px;padding-left:20px;color:#C6D2E1">
 <li>变更摘要（价格真变了才发，多数日子没有）：本周谁涨价、谁降价、幅度多少</li>
 <li>定制导出：按你的字段和口径出表，48 小时内交付</li>
