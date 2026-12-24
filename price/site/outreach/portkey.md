@@ -14,12 +14,12 @@ The question your users keep asking is "what would this workload cost on a cheap
 I built a small free tool that answers it in one page: monthly input tokens, output tokens,
 current model — out comes nominal cost, retry-adjusted cost, and a 70/30 routed alternative
 with the monthly and annual saving. No signup, runs entirely in the browser, data is today's
-list prices for 489 models.
+list prices for 490 models.
 
   Free report: https://unclekfckfc.github.io/audit/report/
   Worked example (anonymized, formula in the footer): https://unclekfckfc.github.io/audit/case/
 
-To show how fast the numbers move: yesterday 6 confirmed changes (only changes that still hold the next day get published). Biggest: Thinking Machines: Inkling 2 Mini +141.9%; Qwen: Qwen3.5-35B-A3B +130.8%; Z.ai: GLM Flash Latest -31.8%.
+To show how fast the numbers move: yesterday 4 confirmed changes (only changes that still hold the next day get published). Biggest: Z.ai: GLM Flash Latest -31.8%; Z.ai: GLM 5.3 Flash -31.8%; Qwen: Qwen3 Next 80B A3B Instruct -10.0%.
 
 Useful for Portkey: "how much would I save on a cheaper model" is the question your users keep asking. If you'd rather answer that question inside your own product,
 the same numbers are available as a daily feed: https://unclekfckfc.github.io/price/site/feed.json (CC BY 4.0, free to cite).

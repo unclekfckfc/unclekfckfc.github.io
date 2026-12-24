@@ -1,6 +1,6 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-24 03:38",
+ "generated_at": "2026-12-24 15:29",
  "compare_day": "2026-12-24",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
@@ -8,12 +8,12 @@
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 489,
-  "litellm_entries": 7757,
+  "feed_models": 490,
+  "litellm_entries": 7770,
   "exact_match": 26,
   "price_agree": 18,
   "price_mismatch": 8,
-  "bare_name_only": 236,
+  "bare_name_only": 237,
   "bare_name_ambiguous": 196,
   "absent_total": 227,
   "absent_openrouter_variants": 135,
@@ -21,12 +21,12 @@
  },
  "price_mismatch": [
   {
-   "id": "minimax/minimax-m3.1-flash",
-   "litellm_key": "minimax/MiniMax-M3.1-Flash",
-   "ours_in": 0.075,
-   "ours_out": 0.3,
-   "litellm_in": 0.15,
-   "litellm_out": 0.6
+   "id": "tencent/hy4-flash",
+   "litellm_key": "tencent/hy4-flash",
+   "ours_in": 0.035,
+   "ours_out": 0.1405,
+   "litellm_in": 0.07,
+   "litellm_out": 0.281
   },
   {
    "id": "scaledown/summarize",
@@ -55,8 +55,8 @@
   {
    "id": "deepseek/deepseek-v4-pro",
    "litellm_key": "deepseek/deepseek-v4-pro",
-   "ours_in": 0.7454,
-   "ours_out": 1.5157,
+   "ours_in": 0.89,
+   "ours_out": 1.5016,
    "litellm_in": 1.32,
    "litellm_out": 3.96
   },
@@ -86,6 +86,7 @@
   }
  ],
  "absent_base_models": [
+  "tencent/hy4.1-flash",
   "subquadratic/subq-savant-1.5",
   "prime-intellect/intellect-4",
   "meta/muse-glimmer-1.5",
@@ -102,7 +103,6 @@
   "openai/gpt-6.2-astra-pro",
   "openai/gpt-6.2-sol-pro",
   "inclusionai/ling-3.2-flash",
-  "baidu/ernie-5.5-flash-preview",
   "baidu/ernie-light-dt-1.0-intl",
   "meta/muse-ember",
   "anthropic/claude-mythos-5.2",

@@ -1,11 +1,11 @@
 === X ===
-2026-12-23 确认调价 6 条（3 降 3 涨）
+2026-12-23 确认调价 4 条（3 降 1 涨）
 Z.ai: GLM Flash Latest $0.11→$0.07（-31.8%）；Z.ai: GLM 5.3 Flash $0.11→$0.07（-31.8%）；Qwen: Qwen3 Next 80B A3B Instruct $0.10→$0.09（-10.0%）
 次日复核过才发，源站短时波动不算。
 https://unclekfckfc.github.io/price/site/changes/
 
 === 即刻 ===
-2026-12-23 确认调价 6 条
+2026-12-23 确认调价 4 条
 
 Z.ai: GLM Flash Latest $0.11→$0.07（-31.8%）；Z.ai: GLM 5.3 Flash $0.11→$0.07（-31.8%）；Qwen: Qwen3 Next 80B A3B Instruct $0.10→$0.09（-10.0%）
 
@@ -14,7 +14,7 @@ Z.ai: GLM Flash Latest $0.11→$0.07（-31.8%）；Z.ai: GLM 5.3 Flash $0.11→$
 变动归档：https://unclekfckfc.github.io/price/site/changes/
 
 === HN ===
-Confirmed LLM price changes, 2026-12-23 (6 models)
+Confirmed LLM price changes, 2026-12-23 (4 models)
 
 Z.ai: GLM Flash Latest $0.11→$0.07（-31.8%）；Z.ai: GLM 5.3 Flash $0.11→$0.07（-31.8%）；Qwen: Qwen3 Next 80B A3B Instruct $0.10→$0.09（-10.0%）
 
