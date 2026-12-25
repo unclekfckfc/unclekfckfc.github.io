@@ -1,19 +1,19 @@
 {
  "schema": "litellm-costmap-diff-v1",
- "generated_at": "2026-12-25 15:43",
- "compare_day": "2026-12-25",
+ "generated_at": "2026-12-26 01:23",
+ "compare_day": "2026-12-26",
  "sources": {
   "ours": "https://unclekfckfc.github.io/price/site/feed.json",
   "litellm": "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json"
  },
  "method": "key normalization: lowercase, strip openrouter/ prefix; exact key match first; bare-name match reported separately as ambiguous; price compare per 1M tokens with 0.1% tolerance",
  "counts": {
-  "feed_models": 489,
-  "litellm_entries": 7916,
+  "feed_models": 490,
+  "litellm_entries": 7917,
   "exact_match": 26,
-  "price_agree": 18,
-  "price_mismatch": 8,
-  "bare_name_only": 236,
+  "price_agree": 17,
+  "price_mismatch": 9,
+  "bare_name_only": 237,
   "bare_name_ambiguous": 195,
   "absent_total": 227,
   "absent_openrouter_variants": 135,
@@ -27,6 +27,14 @@
    "ours_out": 0.1405,
    "litellm_in": 0.07,
    "litellm_out": 0.281
+  },
+  {
+   "id": "minimax/minimax-m3.1-flash",
+   "litellm_key": "minimax/MiniMax-M3.1-Flash",
+   "ours_in": 0.075,
+   "ours_out": 0.3,
+   "litellm_in": 0.15,
+   "litellm_out": 0.6
   },
   {
    "id": "scaledown/summarize",
