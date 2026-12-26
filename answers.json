@@ -1,13 +1,13 @@
 {
   "schema": "llm-cost-answers-v1",
-  "generated_at": "2026-12-25T09:30:22Z",
-  "as_of": "2026-12-25",
+  "generated_at": "2026-12-26T09:04:55Z",
+  "as_of": "2026-12-26",
   "generator": ".github/workflows/answers-daily.yml",
   "dataset": {
-    "models": 489,
-    "with_input_and_output_price": 459,
-    "context_ge_100k": 431,
-    "context_ge_1m": 262,
+    "models": 491,
+    "with_input_and_output_price": 461,
+    "context_ge_100k": 433,
+    "context_ge_1m": 264,
     "price_unit": "USD per 1M tokens",
     "monthly_basis": "per-100M-token and per-500k-token monthly mixes",
     "source": "OpenRouter public pricing; daily rebuild",
@@ -17,28 +17,28 @@
   "answers": [
     {
       "q": "How much does 100 million tokens per month cost?",
-      "a": "Depends on the mix. Median $73.20 at 9:1, $104.00 at 7:3, $170.00 at 3:7. Cheapest observed $2.20.",
+      "a": "Depends on the mix. Median $73.20 at 9:1, $104.00 at 7:3, $168.75 at 3:7. Cheapest observed $2.20.",
       "numbers": {
         "mix_9_1_median": 73.2,
         "mix_7_3_median": 104.0,
-        "mix_3_7_median": 170.0,
+        "mix_3_7_median": 168.75,
         "cheapest_9_1": 2.2
       }
     },
     {
       "q": "How much does 500k tokens per month cost?",
-      "a": "Median $0.52 at 7:3, $0.37 at 9:1, $0.85 at 3:7. Range across models at 7:3: $0.01 to $44.00.",
+      "a": "Median $0.52 at 7:3, $0.37 at 9:1, $0.84 at 3:7. Range across models at 7:3: $0.01 to $44.00.",
       "numbers": {
         "mix_9_1_median": 0.37,
         "mix_7_3_median": 0.52,
-        "mix_3_7_median": 0.85,
+        "mix_3_7_median": 0.84,
         "min_7_3": 0.01,
         "max_7_3": 44.0
       }
     },
     {
       "q": "Why do two models with similar headline prices produce very different bills?",
-      "a": "Pricing has two numbers. Across 459 models the output/input multiplier ranges 1.00 to 82.81, median 5.00.",
+      "a": "Pricing has two numbers. Across 461 models the output/input multiplier ranges 1.00 to 82.81, median 5.00.",
       "numbers": {
         "ratio_min": 1.0,
         "ratio_max": 82.8125,
@@ -47,11 +47,11 @@
     },
     {
       "q": "Which model has the cheapest input price?",
-      "a": "DeepSeek: DeepSeek V4.1 Flash 1214 at $0.0130 per 1M input tokens (output $0.2100). Cheapest input does not mean cheapest total: output-heavy workloads can invert this.",
+      "a": "DeepSeek: DeepSeek V4.1 Flash 1214 at $0.0200 per 1M input tokens (output $0.1000). Cheapest input does not mean cheapest total: output-heavy workloads can invert this.",
       "numbers": {
         "model": "deepseek/deepseek-v4.1-flash-1214",
-        "input": 0.013,
-        "output": 0.21
+        "input": 0.02,
+        "output": 0.1
       }
     },
     {
@@ -66,12 +66,12 @@
     },
     {
       "q": "Why do long-context (100k+) calls get expensive?",
-      "a": "Cost grows with input tokens. 431 of 459 priced models expose >=100k context; 388 of 489 expose >=200k and 262 expose >=1M. One call carrying 1M input tokens costs from $0.0130 to $40.00.",
+      "a": "Cost grows with input tokens. 433 of 461 priced models expose >=100k context; 390 of 491 expose >=200k and 264 expose >=1M. One call carrying 1M input tokens costs from $0.0200 to $40.00.",
       "numbers": {
-        "models_context_ge_100k": 431,
-        "models_context_ge_200k": 388,
-        "models_context_ge_1m": 262,
-        "models_total": 489
+        "models_context_ge_100k": 433,
+        "models_context_ge_200k": 390,
+        "models_context_ge_1m": 264,
+        "models_total": 491
       }
     },
     {
