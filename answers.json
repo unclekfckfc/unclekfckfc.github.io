@@ -1,7 +1,7 @@
 {
   "schema": "llm-cost-answers-v1",
-  "generated_at": "2026-12-27T09:27:27Z",
-  "as_of": "2026-12-27",
+  "generated_at": "2026-12-28T10:23:29Z",
+  "as_of": "2026-12-28",
   "generator": ".github/workflows/answers-daily.yml",
   "dataset": {
     "models": 496,
@@ -17,21 +17,21 @@
   "answers": [
     {
       "q": "How much does 100 million tokens per month cost?",
-      "a": "Depends on the mix. Median $72.00 at 9:1, $99.55 at 7:3, $163.85 at 3:7. Cheapest observed $2.20.",
+      "a": "Depends on the mix. Median $72.00 at 9:1, $99.55 at 7:3, $162.75 at 3:7. Cheapest observed $2.20.",
       "numbers": {
         "mix_9_1_median": 72.0,
         "mix_7_3_median": 99.55,
-        "mix_3_7_median": 163.85,
+        "mix_3_7_median": 162.75,
         "cheapest_9_1": 2.2
       }
     },
     {
       "q": "How much does 500k tokens per month cost?",
-      "a": "Median $0.50 at 7:3, $0.36 at 9:1, $0.82 at 3:7. Range across models at 7:3: $0.01 to $44.00.",
+      "a": "Median $0.50 at 7:3, $0.36 at 9:1, $0.81 at 3:7. Range across models at 7:3: $0.01 to $44.00.",
       "numbers": {
         "mix_9_1_median": 0.36,
         "mix_7_3_median": 0.5,
-        "mix_3_7_median": 0.82,
+        "mix_3_7_median": 0.81,
         "min_7_3": 0.01,
         "max_7_3": 44.0
       }
