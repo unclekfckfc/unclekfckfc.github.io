@@ -1,7 +1,7 @@
 {
   "schema": "llm-cost-answers-v1",
-  "generated_at": "2026-12-29T10:00:30Z",
-  "as_of": "2026-12-29",
+  "generated_at": "2026-12-30T09:53:34Z",
+  "as_of": "2026-12-30",
   "generator": ".github/workflows/answers-daily.yml",
   "dataset": {
     "models": 491,
@@ -17,12 +17,12 @@
   "answers": [
     {
       "q": "How much does 100 million tokens per month cost?",
-      "a": "Depends on the mix. Median $70.00 at 9:1, $97.00 at 7:3, $155.00 at 3:7. Cheapest observed $1.95.",
+      "a": "Depends on the mix. Median $70.00 at 9:1, $97.00 at 7:3, $155.00 at 3:7. Cheapest observed $2.20.",
       "numbers": {
         "mix_9_1_median": 70.0,
         "mix_7_3_median": 97.0,
         "mix_3_7_median": 155.0,
-        "cheapest_9_1": 1.95
+        "cheapest_9_1": 2.2
       }
     },
     {
@@ -47,11 +47,11 @@
     },
     {
       "q": "Which model has the cheapest input price?",
-      "a": "DeepSeek: DeepSeek V4.1 Flash 1214 at $0.0150 per 1M input tokens (output $0.0600). Cheapest input does not mean cheapest total: output-heavy workloads can invert this.",
+      "a": "Meta: Llama 3.1 8B Instruct at $0.0200 per 1M input tokens (output $0.0400). Cheapest input does not mean cheapest total: output-heavy workloads can invert this.",
       "numbers": {
-        "model": "deepseek/deepseek-v4.1-flash-1214",
-        "input": 0.015,
-        "output": 0.06
+        "model": "meta-llama/llama-3.1-8b-instruct",
+        "input": 0.02,
+        "output": 0.04
       }
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "q": "Why do long-context (100k+) calls get expensive?",
-      "a": "Cost grows with input tokens. 435 of 461 priced models expose >=100k context; 389 of 491 expose >=200k and 261 expose >=1M. One call carrying 1M input tokens costs from $0.0150 to $40.00.",
+      "a": "Cost grows with input tokens. 435 of 461 priced models expose >=100k context; 389 of 491 expose >=200k and 261 expose >=1M. One call carrying 1M input tokens costs from $0.0200 to $40.00.",
       "numbers": {
         "models_context_ge_100k": 435,
         "models_context_ge_200k": 389,
